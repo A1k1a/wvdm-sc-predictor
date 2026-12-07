@@ -3,6 +3,7 @@ title: "wvdm-sc-predictor: Heuristic Multi-Scale Electromagnetic Microcavity & 3
 message: "If you use or build upon this software, please cite it using the metadata below. Note: This project was developed with the assistance of Gemini 4 Carbon and Gemini 4 Neon from an initial human conceptual seed."
 type: software
 version: 0.4.1
+doi: "10.5281/zenodo.24954184"
 date-released: "2026-12-07"
 license: MIT
 url: "https://github.com/A1k1a/wvdm-sc-predictor"

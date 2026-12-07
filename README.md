@@ -1,6 +1,7 @@
 # `wvdm-sc-predictor`
 
 [![CI Verification](https://github.com/A1k1a/wvdm-sc-predictor/actions/workflows/ci.yml/badge.svg)](https://github.com/A1k1a/wvdm-sc-predictor/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24954184.svg)](https://doi.org/10.5281/zenodo.24954184)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/A1k1a/wvdm-sc-predictor/blob/main/notebooks/wvdm_interactive_quickstart.ipynb)
 [![Gradio Web UI](https://img.shields.io/badge/Gradio-Interactive%20Demo-FF7C00.svg)](./app.py)
 [![Preprint PDF](https://img.shields.io/badge/Paper-7--Page%20PDF%20%26%20LaTeX-B31B1B.svg)](./paper/wvdm_superconductivity_paper.pdf)
@@ -230,6 +231,6 @@ wvdm-sc-predictor/
 
 ## 8. Citation, Acknowledgments & License
 
-* **Citation**: Click **"Cite this repository"** on the GitHub sidebar (powered by [`CITATION.cff`](./CITATION.cff)), or cite the accompanying preprint [`paper/wvdm_superconductivity_paper.pdf`](./paper/wvdm_superconductivity_paper.pdf). Archival DOI metadata is pre-configured in [`.zenodo.json`](./.zenodo.json).
+* **Citation**: Click **"Cite this repository"** on the GitHub sidebar (powered by [`CITATION.cff`](./CITATION.cff), archival **Zenodo DOI: [`10.5281/zenodo.24954184`](https://doi.org/10.5281/zenodo.24954184)**), or cite the accompanying preprint [`paper/wvdm_superconductivity_paper.pdf`](./paper/wvdm_superconductivity_paper.pdf).
 * **AI Co-Development**: Formulated, engineered, calibrated, validated, and documented with the assistance of **Gemini 4 Carbon** and **Gemini 4 Neon** from an initial human conceptual seed by **A1k1a**.
 * **License**: Released under the [MIT License](./LICENSE).
