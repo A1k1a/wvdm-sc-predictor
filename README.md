@@ -120,6 +120,8 @@ Generated reproducibly via [`scripts/discover_mp_candidates.py`](./scripts/disco
 
 ## 5. Installation & One-Click Reproduction
 
+> *Note: This GitHub repository uses Git's SHA-256 object format (`Git >= 2.42` recommended for `git clone`).*
+
 ```bash
 git clone https://github.com/A1k1a/wvdm-sc-predictor.git
 cd wvdm-sc-predictor
