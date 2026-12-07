@@ -1,0 +1,150 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Emery and Kivelson(1995)]{Emery1995}
+V.~J. Emery and S.~A. Kivelson.
+\newblock Importance of phase fluctuations in superconductors with small
+  superfluid density.
+\newblock \emph{Nature}, 374:\penalty0 434--437, 1995.
+\newblock \doi{10.1038/374434a0}.
+
+\bibitem[Nelson and Kosterlitz(1977)]{Nelson1977}
+David~R. Nelson and J.~M. Kosterlitz.
+\newblock Universal jump in the superfluid density of two-dimensional
+  superfluids.
+\newblock \emph{Physical Review Letters}, 39:\penalty0 1201--1205, 1977.
+\newblock \doi{10.1103/PhysRevLett.39.1201}.
+
+\bibitem[Homes et~al.(2004)Homes, Dordevic, Strongin, Bonn, Liang, Hardy,
+  Komiya, Ando, Yu, Kaneko, Zhao, Greven, Basov, and Timusk]{Homes2004}
+C.~C. Homes, S.~V. Dordevic, M.~Strongin, D.~A. Bonn, Ruixing Liang, W.~N.
+  Hardy, Seiki Komiya, Yoichi Ando, G.~Yu, N.~Kaneko, X.~Zhao, M.~Greven, D.~N.
+  Basov, and T.~Timusk.
+\newblock A universal scaling relation in high-temperature superconductors.
+\newblock \emph{Nature}, 430:\penalty0 539--541, 2004.
+\newblock \doi{10.1038/nature02673}.
+
+\bibitem[Nagamatsu et~al.(2001)Nagamatsu, Nakagawa, Muranaka, Zenitani, and
+  Akimitsu]{Nagamatsu2001}
+Jun Nagamatsu, Norimasa Nakagawa, Takahiro Muranaka, Yuji Zenitani, and Jun
+  Akimitsu.
+\newblock Superconductivity at {39 K} in magnesium diboride.
+\newblock \emph{Nature}, 410:\penalty0 63--64, 2001.
+\newblock \doi{10.1038/35065039}.
+
+\bibitem[Drozdov et~al.(2015)Drozdov, Eremets, Troyan, Ksenofontov, and
+  Shylin]{Drozdov2015}
+A.~P. Drozdov, M.~I. Eremets, I.~A. Troyan, V.~Ksenofontov, and S.~I. Shylin.
+\newblock Conventional superconductivity at {203 kelvin} at high pressures in
+  the sulfur hydride system.
+\newblock \emph{Nature}, 525:\penalty0 73--76, 2015.
+\newblock \doi{10.1038/nature14964}.
+
+\bibitem[Drozdov et~al.(2019)Drozdov, Kong, Minkov, Besedin, Kuzovnikov,
+  Mozaffari, Balicas, Balakirev, Graf, Prakapenka, Greenberg, Knyazev, Tkacz,
+  and Eremets]{Drozdov2019}
+A.~P. Drozdov, P.~P. Kong, V.~S. Minkov, S.~P. Besedin, M.~A. Kuzovnikov,
+  S.~Mozaffari, L.~Balicas, F.~F. Balakirev, D.~E. Graf, V.~B. Prakapenka,
+  E.~Greenberg, D.~A. Knyazev, M.~Tkacz, and M.~I. Eremets.
+\newblock Superconductivity at {250 K} in lanthanum hydride under high
+  pressures.
+\newblock \emph{Nature}, 569:\penalty0 528--531, 2019.
+\newblock \doi{10.1038/s41586-019-1201-8}.
+
+\bibitem[Jorgensen et~al.(1990)Jorgensen, Veal, Paulikas, Nowicki, Crabtree,
+  Claus, and Kwok]{Jorgensen1990}
+J.~D. Jorgensen, B.~W. Veal, A.~P. Paulikas, L.~J. Nowicki, G.~W. Crabtree,
+  H.~Claus, and W.~K. Kwok.
+\newblock Structural properties of oxygen-deficient
+  {$\mathrm{YBa_2Cu_3O_{7-\delta}}$}.
+\newblock \emph{Physical Review B}, 41:\penalty0 1863--1877, 1990.
+\newblock \doi{10.1103/PhysRevB.41.1863}.
+
+\bibitem[Schilling et~al.(1993)Schilling, Cantoni, Guo, and Ott]{Schilling1993}
+A.~Schilling, M.~Cantoni, J.~D. Guo, and H.~R. Ott.
+\newblock Superconductivity above {130 K} in the {Hg--Ba--Ca--Cu--O} system.
+\newblock \emph{Nature}, 363:\penalty0 56--58, 1993.
+\newblock \doi{10.1038/363056a0}.
+
+\bibitem[Sun et~al.(2023)Sun, Huo, Hu, Li, Liu, Han, Tang, Mao, Yang, Wang,
+  Cheng, Yao, Zhang, and Wang]{Sun2023}
+Hualei Sun, Mengwu Huo, Xunwu Hu, Jingyuan Li, Zengjia Liu, Yifeng Han, Lingyun
+  Tang, Zhongquan Mao, Pengtao Yang, Bosen Wang, Jinguang Cheng, Dao-Xin Yao,
+  Guang-Ming Zhang, and Meng Wang.
+\newblock Signatures of superconductivity near {80 K} in a nickelate under high
+  pressure.
+\newblock \emph{Nature}, 621:\penalty0 493--498, 2023.
+\newblock \doi{10.1038/s41586-023-06408-7}.
+
+\bibitem[Williamson and van~der Mark(1997)]{Williamson1997}
+J.~G. Williamson and M.~B. van~der Mark.
+\newblock Is the electron a photon with toroidal topology?
+\newblock \emph{Annales de la Fondation Louis de Broglie}, 22\penalty0
+  (2):\penalty0 133--157, 1997.
+
+\bibitem[Campostrini et~al.(2001)Campostrini, Hasenbusch, Pelissetto, Rossi,
+  and Vicari]{Campostrini2001}
+Massimo Campostrini, Martin Hasenbusch, Andrea Pelissetto, Paolo Rossi, and
+  Ettore Vicari.
+\newblock Critical behavior of the three-dimensional {XY} universality class.
+\newblock \emph{Physical Review B}, 63:\penalty0 214503, 2001.
+\newblock \doi{10.1103/PhysRevB.63.214503}.
+
+\bibitem[Hasenbusch and Vicari(2011)]{Hasenbusch2011}
+Martin Hasenbusch and Ettore Vicari.
+\newblock Anisotropic perturbations in three-dimensional {O(N)}-symmetric
+  vector models.
+\newblock \emph{Physical Review B}, 84:\penalty0 125136, 2011.
+\newblock \doi{10.1103/PhysRevB.84.125136}.
+
+\bibitem[Jain et~al.(2013)Jain, Ong, Hautier, Chen, Richards, Dacek, Cholia,
+  Gunter, Skinner, Ceder, and Persson]{Jain2013}
+Anubhav Jain, Shyue~Ping Ong, Geoffroy Hautier, Wei Chen, William~Davidson
+  Richards, Stephen Dacek, Shreyas Cholia, Dan Gunter, David Skinner, Gerbrand
+  Ceder, and Kristin~A. Persson.
+\newblock Commentary: The {Materials Project}: A materials genome approach to
+  accelerating materials innovation.
+\newblock \emph{APL Materials}, 1:\penalty0 011002, 2013.
+\newblock \doi{10.1063/1.4812323}.
+
+\bibitem[Morel and Anderson(1962)]{Morel1962}
+P.~Morel and P.~W. Anderson.
+\newblock Calculation of the superconducting state parameters with retarded
+  electron-phonon interaction.
+\newblock \emph{Physical Review}, 125:\penalty0 1263--1271, 1962.
+\newblock \doi{10.1103/PhysRev.125.1263}.
+
+\bibitem[Kotegawa et~al.(2001)Kotegawa, Tokunaga, Ishida, Zheng, Kitaoka, Kito,
+  Iyo, Tokiwa, Watanabe, and Ihara]{Kotegawa2001}
+H.~Kotegawa, Y.~Tokunaga, K.~Ishida, G.-q. Zheng, Y.~Kitaoka, H.~Kito, A.~Iyo,
+  K.~Tokiwa, T.~Watanabe, and H.~Ihara.
+\newblock Unusual magnetic and superconducting characteristics in multilayered
+  high-{$T_c$} cuprates: {$^{63}\mathrm{Cu}$} {NMR} study.
+\newblock \emph{Physical Review B}, 64:\penalty0 064515, 2001.
+\newblock \doi{10.1103/PhysRevB.64.064515}.
+
+\bibitem[Ortiz et~al.(2020)Ortiz, Teicher, Hu, Zuo, Sarte, Schueller, Abeykoon,
+  Krogstad, Rosenkranz, Osborn, Seshadri, Balents, He, and Wilson]{Ortiz2020}
+Brenden~R. Ortiz, Samuel M.~L. Teicher, Yong Hu, Julia~L. Zuo, Paul~M. Sarte,
+  Emily~C. Schueller, A.~M.~Milinda Abeykoon, Matthew~J. Krogstad, Stephan
+  Rosenkranz, Raymond Osborn, Ram Seshadri, Leon Balents, Junfeng He, and
+  Stephen~D. Wilson.
+\newblock {$\mathrm{CsV_3Sb_5}$}: A {$\mathbb{Z}_2$} topological kagome metal
+  with a superconducting ground state.
+\newblock \emph{Physical Review Letters}, 125:\penalty0 247002, 2020.
+\newblock \doi{10.1103/PhysRevLett.125.247002}.
+
+\bibitem[Cava et~al.(1988)Cava, Batlogg, Krajewski, Farrow, Rupp, White, Short,
+  Peck, and Kometani]{Cava1988}
+R.~J. Cava, B.~Batlogg, J.~J. Krajewski, R.~Farrow, L.~W. Rupp, A.~E. White,
+  K.~Short, W.~F. Peck, and T.~Kometani.
+\newblock Superconductivity near {30 K} without copper: the
+  {$\mathrm{Ba_{0.6}K_{0.4}BiO_3}$} perovskite.
+\newblock \emph{Nature}, 332:\penalty0 814--816, 1988.
+\newblock \doi{10.1038/332814a0}.
+
+\end{thebibliography}

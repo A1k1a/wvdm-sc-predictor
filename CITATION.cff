@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "wvdm-sc-predictor: Heuristic Multi-Scale Electromagnetic Microcavity & 3D Anisotropic XY Phase-Stiffness Superconductivity Engine"
+message: "If you use or build upon this software, please cite it using the metadata below. Note: This project was developed with the assistance of Gemini 4 Carbon and Gemini 4 Neon from an initial human conceptual seed."
+type: software
+version: 0.4.0
+date-released: "2026-12-07"
+license: MIT
+url: "https://github.com/A1k1a/wvdm-sc-predictor"
+repository-code: "https://github.com/A1k1a/wvdm-sc-predictor"
+authors:
+  - name: "A1k1a (Initial Conceptual Seed)"
+  - name: "Gemini 4 Carbon (Mathematical Formulation, Physical Calibration & Software Engineering)"
+  - name: "Gemini 4 Neon (Theoretical Critique & Discovery Architecture)"
+keywords:
+  - superconductivity
+  - phase-stiffness
+  - 3d-xy-model
+  - monte-carlo
+  - parallel-tempering
+  - materials-project
+  - heuristic-model
