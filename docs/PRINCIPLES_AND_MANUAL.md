@@ -1,4 +1,4 @@
-# Theoretical Principles & Operations Manual (`wvdm-sc-predictor` v0.4)
+# Theoretical Principles & Operations Manual (`wvdm-sc-predictor` v0.6)
 
 > **Attribution Note**: This theoretical synthesis, numerical calibration, and software manual were developed with the assistance of **Gemini 4 Carbon** and **Gemini 4 Neon** from an initial human conceptual direction.
 
@@ -108,6 +108,9 @@ wvdm-sc predict --uncertainty --cif examples/cifs/03_YBa2Cu3O7_bilayer_cuprate.c
 # Run 6-Fold Leave-One-Family-Out (LOFO) cross-validation and parameter collinearity audit
 wvdm-sc lofo
 wvdm-sc sensitivity
+
+# Run 20-material locked-code pure-CIF (Mode B) adversarial blind stress test
+wvdm-sc blind-cif
 ```
 
 ### 4.2 Live Materials Project Screening

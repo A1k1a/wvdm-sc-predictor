@@ -8,6 +8,7 @@ from .benchmarks import (
     compute_validation_metrics,
     get_canonical_benchmarks,
     get_holdout_validation_set,
+    get_pure_mode_b_blind_manifest,
     scan_la3ni2o7_bond_angle_curve,
 )
 from .feature_extractor import extract_from_file
@@ -78,9 +79,12 @@ def _run_suite_table(
     if len(exps) >= 3:
         m = compute_validation_metrics(preds, exps)
         print(
-            f"Validation Summary (N={int(m['n_systems'])} measured, {int(m['n_negative_controls'])} negative controls): "
-            f"FPR = {m['false_positive_rate_pct']:.1f}% | Spearman rho = {m['spearman_rho']:.4f} | "
-            f"MAE = {m['mae_k']:.1f} K | R^2 = {m['r2_score']:.4f}"
+            f"Validation Summary (N={int(m['n_systems'])}: {int(m['n_superconductors'])} SC + "
+            f"{int(m['n_negative_controls'])} Neg Controls):\n"
+            f"  Classification: FPR = {m['false_positive_rate_pct']:.1f}% | "
+            f"FNR = {m['false_negative_rate_pct']:.1f}% | Balanced Acc = {m['balanced_accuracy_pct']:.1f}%\n"
+            f"  Regression    : All-Sample MAE = {m['mae_k']:.2f} K | "
+            f"SC-Only MAE = {m['sc_only_mae_k']:.2f} K | Spearman rho = {m['spearman_rho']:.4f} | R^2 = {m['r2_score']:.4f}"
         )
     return 0
 
@@ -91,10 +95,77 @@ def cmd_benchmark(args: argparse.Namespace) -> int:
 
 def cmd_holdout(args: argparse.Namespace) -> int:
     return _run_suite_table(
-        "WvdM-SC-Predictor v0.4 — Out-of-Sample Holdout Validation",
+        "WvdM-SC-Predictor — Out-of-Sample Holdout Validation (Mode A)",
         get_holdout_validation_set(),
         args,
     )
+
+
+def cmd_blind_cif(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    manifest = get_pure_mode_b_blind_manifest()
+    repo_root = Path(__file__).resolve().parent.parent
+    kernel = WvdMPairingKernel()
+    sim = WvdMPhaseLockingSimulator(device=args.device)
+
+    print(
+        f"[20-Material Locked-Code Pure-CIF (Mode B) Adversarial Blind Benchmark] "
+        f"Device: {sim.device_str} | alpha_WvdM = {kernel.alpha_wvdm}"
+    )
+    print("Protocol: Raw .cif crystal files -> extract_from_file() ONLY (zero manual electronic/dielectric inputs)")
+    print("-" * 124)
+    print(
+        f"{'#':>2} | {'Formula':<14} | {'MP ID':<10} | {'SG':<8} | {'Archetype':<15} | "
+        f"{'WMRI':>5} | {'Mode-B Tc':>9} | {'Exp Tc':>8} | {'Classification Outcome'}"
+    )
+    print("-" * 124)
+
+    preds: List[float] = []
+    exps: List[float] = []
+    for item in manifest["entries"]:
+        cif_path = repo_root / item["cif_relpath"]
+        mat = extract_from_file(str(cif_path), name=f"{item['formula']} ({item['material_id']})")
+        cb = kernel.evaluate(mat)
+        res = sim.simulate(
+            mat,
+            cb,
+            grid_size=(args.lx, args.lx, args.lz),
+            n_equil=args.sweeps,
+            n_meas=args.sweeps,
+            method=args.method,
+            seed=42,
+        )
+        pred_tc = float(res.predicted_tc_k)
+        exp_tc = float(item["exp_tc_k"])
+        preds.append(pred_tc)
+        exps.append(exp_tc)
+
+        if exp_tc <= 0.01:
+            outcome = "TN (Correct 0 K)" if pred_tc <= 1.0 else "FP (False Positive)"
+        else:
+            outcome = "FN (Missed SC)" if pred_tc <= 0.5 else "TP (Detected SC)"
+
+        print(
+            f"{int(item['index']):2d} | {item['formula']:<14} | {item['material_id']:<10} | "
+            f"{item['spacegroup']:<8} | {mat.archetype:<15} | {cb.wmri_score:5.2f} | "
+            f"{pred_tc:7.1f} K | {exp_tc:6.1f} K | {outcome}"
+        )
+
+    print("-" * 124)
+    m = compute_validation_metrics(preds, exps)
+    det_pairs = [(p, e) for p, e in zip(preds, exps) if e > 0.01 and p > 0.5]
+    det_mae = (sum(abs(p - e) for p, e in det_pairs) / len(det_pairs)) if det_pairs else 0.0
+    print(
+        f"Pure-CIF Mode-B Summary (N={int(m['n_systems'])}: {int(m['n_superconductors'])} Unseen SC + "
+        f"{int(m['n_negative_controls'])} Hard Non-SC Controls):\n"
+        f"  Classification: FPR = {m['false_positive_rate_pct']:.1f}% | "
+        f"FNR = {m['false_negative_rate_pct']:.1f}% | Balanced Accuracy = {m['balanced_accuracy_pct']:.1f}%\n"
+        f"  Regression    : All-Sample MAE = {m['mae_k']:.2f} K | "
+        f"SC-Only MAE (incl. FN) = {m['sc_only_mae_k']:.2f} K | "
+        f"Detected-SC MAE = {det_mae:.2f} K | Spearman rho = {m['spearman_rho']:.4f}"
+    )
+    return 0
 
 
 def cmd_angle_scan(args: argparse.Namespace) -> int:
@@ -172,26 +243,28 @@ def cmd_lofo(args: argparse.Namespace) -> int:
         f"LOFO Fold alpha = {res['lofo_alpha_mean']:.6f} ± {res['lofo_alpha_std']:.6f} "
         f"(CV = {res['lofo_alpha_cv_pct']:.2f}%)"
     )
-    print("-" * 116)
+    print("-" * 126)
     print(
         f"{'Held-Out Physical Family':<28} | {'Train':>5} | {'Test(Neg)':>9} | {'Fold alpha*':>11} | "
-        f"{'Base MAE':>9} | {'LOFO MAE':>9} | {'LOFO FPR':>9}"
+        f"{'Base MAE':>9} | {'LOFO All':>9} | {'LOFO SC-Only':>12} | {'LOFO FPR':>8}"
     )
-    print("-" * 116)
+    print("-" * 126)
     for f in res["folds"]:
         t_str = f"{f.n_test} ({f.n_test_neg})"
         print(
             f"{f.family:<28} | {f.n_train:>5} | {t_str:>9} | {f.calibrated_alpha:11.6f} | "
-            f"{f.baseline_mae_k:7.2f} K | {f.lofo_mae_k:7.2f} K | {f.lofo_fpr_pct:7.1f} %"
+            f"{f.baseline_mae_k:7.2f} K | {f.lofo_mae_k:7.2f} K | {f.lofo_sc_only_mae_k:10.2f} K | {f.lofo_fpr_pct:6.1f} %"
         )
-    print("-" * 116)
+    print("-" * 126)
     mb = res["pooled_baseline_metrics"]
     ml = res["pooled_lofo_metrics"]
     print(
         f"Pooled Baseline (alpha=0.00755): FPR={mb['false_positive_rate_pct']:.1f}% | "
-        f"Spearman rho={mb['spearman_rho']:.4f} | MAE={mb['mae_k']:.2f} K | R^2={mb['r2_score']:.4f}\n"
+        f"All MAE={mb['mae_k']:.2f} K | SC-Only MAE={mb['sc_only_mae_k']:.2f} K | "
+        f"Spearman rho={mb['spearman_rho']:.4f} | R^2={mb['r2_score']:.4f}\n"
         f"Pooled Out-of-Family LOFO     : FPR={ml['false_positive_rate_pct']:.1f}% | "
-        f"Spearman rho={ml['spearman_rho']:.4f} | MAE={ml['mae_k']:.2f} K | R^2={ml['r2_score']:.4f}"
+        f"All MAE={ml['mae_k']:.2f} K | SC-Only MAE={ml['sc_only_mae_k']:.2f} K | "
+        f"Spearman rho={ml['spearman_rho']:.4f} | R^2={ml['r2_score']:.4f}"
     )
     return 0
 
@@ -260,6 +333,12 @@ def main(argv: List[str] = None) -> int:
     p_hold.add_argument("--lz", type=int, default=12)
     p_hold.add_argument("--sweeps", type=int, default=140)
     p_hold.set_defaults(func=cmd_holdout)
+
+    p_bcif = sub.add_parser("blind-cif", help="Run 20-material locked-code pure-CIF (Mode B) adversarial blind benchmark")
+    p_bcif.add_argument("--lx", type=int, default=16)
+    p_bcif.add_argument("--lz", type=int, default=12)
+    p_bcif.add_argument("--sweeps", type=int, default=140)
+    p_bcif.set_defaults(func=cmd_blind_cif)
 
     p_ang = sub.add_parser("angle-scan", help="Simulate La3Ni2O7 pressure / apical bond-angle phase diagram")
     p_ang.add_argument("--lx", type=int, default=16)

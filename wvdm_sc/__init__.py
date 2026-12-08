@@ -33,4 +33,4 @@ __all__ = [
     "run_sensitivity_identifiability_audit",
     "quantify_material_uncertainty",
 ]
-__version__ = "0.5.0"
+__version__ = "0.6.0"

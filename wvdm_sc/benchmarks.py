@@ -74,32 +74,55 @@ def get_holdout_validation_set(json_path: Optional[Path] = None) -> List[Crystal
     return _load_json_entries(path, "Out-of-Sample Holdout (data/holdout_validation.json)")
 
 
+def get_pure_mode_b_blind_manifest(json_path: Optional[Path] = None) -> Dict[str, object]:
+    """Load the 20-material locked-code pure-CIF (`Mode B`) adversarial blind manifest."""
+    path = json_path or _resolve_data_file("blind_mode_b_20.json")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def compute_validation_metrics(
     pred_tcs: List[float], exp_tcs: List[float]
 ) -> Dict[str, float]:
-    """Compute False Positive Rate (FPR), Spearman rho, MAE (K), and R^2 on measured systems."""
+    """Compute separated classification (FPR, FNR, Balanced Acc) and regression (All MAE & SC-Only MAE) metrics."""
     preds = np.asarray(pred_tcs, dtype=np.float64)
     exps = np.asarray(exp_tcs, dtype=np.float64)
 
     neg_mask = exps <= 0.01
+    pos_mask = ~neg_mask
     n_neg = int(np.sum(neg_mask))
-    false_positives = int(np.sum(preds[neg_mask] > 1.0)) if n_neg > 0 else 0
-    fpr = (false_positives / n_neg) if n_neg > 0 else 0.0
+    n_pos = int(np.sum(pos_mask))
 
-    mae = float(np.mean(np.abs(preds - exps)))
-    rmse = float(np.sqrt(np.mean((preds - exps) ** 2)))
+    false_positives = int(np.sum(preds[neg_mask] > 1.0)) if n_neg > 0 else 0
+    false_negatives = int(np.sum(preds[pos_mask] <= 0.5)) if n_pos > 0 else 0
+    fpr = (false_positives / n_neg) if n_neg > 0 else 0.0
+    fnr = (false_negatives / n_pos) if n_pos > 0 else 0.0
+    tpr = 1.0 - fnr
+    tnr = 1.0 - fpr
+    bal_acc = 0.5 * (tpr + tnr) if (n_pos > 0 and n_neg > 0) else (tpr if n_pos > 0 else tnr)
+
+    mae_all = float(np.mean(np.abs(preds - exps)))
+    rmse_all = float(np.sqrt(np.mean((preds - exps) ** 2)))
+    sc_only_mae = float(np.mean(np.abs(preds[pos_mask] - exps[pos_mask]))) if n_pos > 0 else 0.0
+    sc_only_rmse = float(np.sqrt(np.mean((preds[pos_mask] - exps[pos_mask]) ** 2))) if n_pos > 0 else 0.0
+
     ss_res = float(np.sum((preds - exps) ** 2))
     ss_tot = float(np.sum((exps - np.mean(exps)) ** 2))
     r2 = 1.0 - (ss_res / max(ss_tot, 1e-9))
-    rho, _ = spearmanr(preds, exps)
+    rho_val, _ = spearmanr(preds, exps)
+    rho = float(rho_val) if np.isfinite(rho_val) else 0.0
 
     return {
         "n_systems": float(len(exps)),
+        "n_superconductors": float(n_pos),
         "n_negative_controls": float(n_neg),
         "false_positive_rate_pct": round(fpr * 100.0, 2),
-        "spearman_rho": round(float(rho), 4),
-        "mae_k": round(mae, 2),
-        "rmse_k": round(rmse, 2),
+        "false_negative_rate_pct": round(fnr * 100.0, 2),
+        "balanced_accuracy_pct": round(bal_acc * 100.0, 2),
+        "spearman_rho": round(rho, 4),
+        "mae_k": round(mae_all, 2),
+        "rmse_k": round(rmse_all, 2),
+        "sc_only_mae_k": round(sc_only_mae, 2),
+        "sc_only_rmse_k": round(sc_only_rmse, 2),
         "r2_score": round(r2, 4),
     }
 

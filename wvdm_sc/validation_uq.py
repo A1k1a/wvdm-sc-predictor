@@ -61,6 +61,8 @@ class LOFOFoldResult:
     calibrated_alpha: float
     baseline_mae_k: float
     lofo_mae_k: float
+    baseline_sc_only_mae_k: float
+    lofo_sc_only_mae_k: float
     baseline_rmse_k: float
     lofo_rmse_k: float
     lofo_fpr_pct: float
@@ -298,8 +300,12 @@ def run_lofo_cross_validation(
         base_np = np.asarray(f_base)
         lofo_np = np.asarray(f_lofo)
         neg_mask = exps_np <= 0.01
+        pos_mask = ~neg_mask
         n_neg = int(np.sum(neg_mask))
+        n_pos = int(np.sum(pos_mask))
         fpr_pct = (100.0 * float(np.sum(lofo_np[neg_mask] > 1.0)) / n_neg) if n_neg > 0 else 0.0
+        base_sc_mae = float(np.mean(np.abs(base_np[pos_mask] - exps_np[pos_mask]))) if n_pos > 0 else 0.0
+        lofo_sc_mae = float(np.mean(np.abs(lofo_np[pos_mask] - exps_np[pos_mask]))) if n_pos > 0 else 0.0
 
         fold_results.append(
             LOFOFoldResult(
@@ -310,6 +316,8 @@ def run_lofo_cross_validation(
                 calibrated_alpha=alpha_fold,
                 baseline_mae_k=round(float(np.mean(np.abs(base_np - exps_np))), 2),
                 lofo_mae_k=round(float(np.mean(np.abs(lofo_np - exps_np))), 2),
+                baseline_sc_only_mae_k=round(base_sc_mae, 2),
+                lofo_sc_only_mae_k=round(lofo_sc_mae, 2),
                 baseline_rmse_k=round(float(np.sqrt(np.mean((base_np - exps_np) ** 2))), 2),
                 lofo_rmse_k=round(float(np.sqrt(np.mean((lofo_np - exps_np) ** 2))), 2),
                 lofo_fpr_pct=round(fpr_pct, 2),

@@ -21,7 +21,7 @@
   <img src="./docs/assets/phase_locking_3d_xy.gif" alt="3D Anisotropic XY Vortex-Antivortex Annihilation and Macroscopic Superconducting Phase Locking in YBa2Cu3O7" width="96%">
 </p>
 <p align="center">
-  <em><b>Top:</b> (a) Single-parameter (α<sub>WvdM</sub> = 0.00755) T<sub>c</sub> parity across 21 measured materials (8 untuned blind holdout systems circled in gold: Holdout R² = 0.96, FPR = 0.0%); (b) pressure-driven apical Ni–O–Ni bond-angle phase switch (166° → 180°) in bilayer La₃Ni₂O₇ vs. Nature 2023 experiment.<br>
+  <em><b>Top:</b> (a) Multi-family T<sub>c</sub> parity across 21 measured materials using 1 calibrated energy scale (α<sub>WvdM</sub> = 0.00755) + fixed constitutive kernel (8 untuned holdout systems circled in gold: Holdout R² = 0.96, All-Sample MAE = 7.3 K, SC-Only MAE = 11.7 K, FPR = 0.0%); (b) pressure-driven apical Ni–O–Ni bond-angle phase switch (166° → 180°) in bilayer La₃Ni₂O₇ vs. Nature 2023 experiment.<br>
   <b>Bottom:</b> Real-time 3D anisotropic XY Monte Carlo cooling of YBa₂Cu₃O₇ (170 K → 8 K), showing thermal vortex (+1, cyan) / antivortex (−1, rose) annihilation and macroscopic Meissner stiffness jump across T<sub>c</sub> ≈ 92.5 K.</em>
 </p>
 
@@ -45,19 +45,40 @@
 
 `wvdm-sc-predictor` bridges crystal coordination geometry and macroscopic superfluid electrodynamics through a two-stage mapping motivated by the Williamson–van der Mark toroidal photon soliton hypothesis ([*Ann. Fond. Louis de Broglie* **22**, 133 (1997)](https://fondationlouisdebroglie.org/)) and anchored in standard condensed-matter phase-stiffness theory ([Emery & Kivelson, *Nature* **374**, 434 (1995)](https://doi.org/10.1038/374434a0)):
 
-1. **Microscopic Evanescent Microcavity Pairing Kernel**: Conduction carriers near the Fermi level *E*<sub>F</sub> carry a spatial beat-wave envelope half-wavelength and couple across polarizable bridging anions via evanescent cavity locking *J*<sub>ev</sub>, Lorentzian bond-angle radiative bending transmission *T*<sub>wg</sub>(*φ*), dual-mode Thomas–Fermi / Morel–Anderson retarded Coulomb repulsion, and ferromagnetic / open-shell 4*f* pair-breaking guards:
+1. **Microscopic Evanescent Microcavity Pairing Kernel** ([`wvdm_sc/kernel.py`](./wvdm_sc/kernel.py)): Conduction carriers near the Fermi level *E*<sub>F</sub> carry a spatial beat-wave envelope half-wavelength and couple across polarizable bridging anions via evanescent cavity locking *J*<sub>ev</sub>, bent-bridge radiative transmission *T*<sub>wg</sub>(*φ*), dual-mode Thomas–Fermi / Morel–Anderson retarded Coulomb repulsion, and ferromagnetic / open-shell 4*f* pair-breaking guards:
 
 $$
-\xi_{\mathrm{env}} = \frac{\pi \hbar}{\sqrt{2 m^* E_F}}, \qquad \mathcal{T}_{\mathrm{wg}}(\phi) = \left[ 1 + \left( \frac{\pi - \phi}{\Delta\phi_0} \right)^2 \right]^{-2}, \qquad K_{ij} = \max\!\left(0,\; J_{\mathrm{ev},ij} - V_{\mathrm{Coulomb},ij}^{\mathrm{renorm}}\right)
+\xi_{\mathrm{env}} = \frac{\pi \hbar}{\sqrt{2 m^* E_F}}, \qquad \mathcal{T}_{\mathrm{wg}}(\phi) = \frac{\cos^4(\pi - \phi)}{1 + 28 \sin^2(\pi - \phi)}, \qquad K_{\mathrm{eff},ij} = f_s \, n_{\mathrm{occ}} \, \mathcal{C}_{\mathrm{CDW}} \max\!\left(0,\; J_{\mathrm{ev},ij} + |V_{\mathrm{mag},ij}| - V_{\mathrm{Coulomb},ij}^{\mathrm{renorm}}\right)
 $$
 
-2. **Exact Isomorphism to the 3D Anisotropic XY / Lawrence–Doniach Model**: Regardless of single-electron ontological interpretation, the resulting coarse-grained real-space phase Hamiltonian with alternating intra-bilayer (*K*<sub>z,intra</sub>) and inter-reservoir (*K*<sub>z,inter</sub>) couplings is strictly isomorphic to a 3D anisotropic Josephson array:
+2. **Exact Isomorphism to the 3D Anisotropic XY / Lawrence–Doniach Model** ([`wvdm_sc/simulator.py`](./wvdm_sc/simulator.py)): Regardless of single-electron ontological interpretation, the resulting coarse-grained real-space phase Hamiltonian with alternating intra-bilayer (*K*<sub>z,intra</sub>) and inter-reservoir (*K*<sub>z,inter</sub>) couplings is strictly isomorphic to a 3D anisotropic Josephson array:
 
 $$
 \mathcal{H}_{\mathrm{XY}} = -\sum_{\langle i,j \rangle_{ab}} K_{xy}(z)\cos(\theta_i - \theta_j) - \sum_{i, z \in \mathrm{intra}} K_{z,\mathrm{intra}}\cos(\theta_{i,z} - \theta_{i,z+1}) - \sum_{i, z \in \mathrm{inter}} K_{z,\mathrm{inter}}\cos(\theta_{i,z} - \theta_{i,z+1})
 $$
 
 3. **Fast GPU/CPU Parallel-Tempering Helicity Solver**: Combining bipartite checkerboard microcanonical over-relaxation (*z* ≈ 1), Metropolis thermalization, and replica exchange across 64 temperatures yields the thermodynamic helicity modulus Υ<sub>μ</sub>(*T*), critical temperature *T*<sub>c</sub>, and dual-axis zero-temperature London penetration depths λ<sub>ab</sub>(0) and λ<sub>c</sub>(0) in seconds.
+
+> [!IMPORTANT]
+> **Epistemological Scope & Parameter Transparency**
+> 1. **Downstream Statistical Mechanics ≠ Microscopic Soliton Proof**: The 3D XY parallel-tempering solver rigorously validates *Emery–Kivelson superfluid phase-stiffness scaling* given coarse-grained couplings *K*<sub>ij</sub>; empirical *T*<sub>c</sub> accuracy demonstrates that the upstream geometric-dielectric constitutive law captures dominant superexchange/polaritonic energy scales, **not** that individual electrons literally possess toroidal-photon internal ontology.
+> 2. **Parameter Accounting (No Hidden "Magic Numbers")**: This is **not** a parameter-free *ab-initio* theory. Rather, **one global coupling scale** (`α_WvdM = 0.00755`, calibrated once on `YBa₂Cu₃O₇`) is combined with **fixed phenomenological constitutive constants** held invariant across all material families (tabulated in full below and in [`docs/PRINCIPLES_AND_MANUAL.md`](./docs/PRINCIPLES_AND_MANUAL.md)).
+
+### 2.1 Complete Table of Fixed Phenomenological Constitutive Constants
+
+| Symbol / Code Constant | Fixed Value | Code Location | Physical Role in Constitutive Kernel |
+| :--- | :---: | :--- | :--- |
+| `ALPHA_WVDM_CALIBRATED` | `0.00755` | `kernel.py:L17` | **Sole calibrated global energy scale** (locked once to `YBa₂Cu₃O₇` *T*<sub>c</sub> = 93.0 K) |
+| `r_core_a` | `0.35 Å` | `kernel.py:L27` | Short-range Coulomb & dipole core regularization radius |
+| Bending-loss coefficient | `28.0` | `kernel.py:L36` | Radiative leakage denominator in *T*<sub>wg</sub>(*φ*) = cos⁴(π−*φ*) / [1 + 28 sin²(π−*φ*)] |
+| Dielectric cavity exponent | `0.60` (ref `4.0`) | `kernel.py:L116` | Optical cavity confinement factor (ε<sub>∞</sub> / 4.0)<sup>0.60</sup> |
+| Beat-window saturation | `1.8 eV` | `kernel.py:L139` | Retardation saturation scale in ℏω<sub>dB</sub> = *E*<sub>F</sub> / (1 + *E*<sub>F</sub> / 1.8 eV) |
+| Bond Debye–Waller scale | `26.0 K` | `kernel.py:L107` | Smooth thermal cavity-wall jitter factor exp(−26 K / Θ<sub>bond</sub>) |
+| Morel–Anderson log coeff. | `2.2` (`0.15 eV`) | `kernel.py:L183` | Coulomb retardation factor 1 + 2.2 ln(1 + *E*<sub>F</sub> / 0.15 eV) |
+| Hubbard–Mott heavy-*d* penalty | `0.0138 eV` | `kernel.py:L188` | Short-range repulsion active only for correlated bands (*m*\*/m<sub>e</sub> > 1.02) |
+| Emery–Kivelson dilution | `0.18 eV` | `kernel.py:L203` | Superfluid stiffness fraction *f*<sub>s</sub> = *E*<sub>F</sub> / [*E*<sub>F</sub> + 0.18(*m*\*/m<sub>e</sub>)] |
+| Trilayer inner-plane weight | `0.52` | `simulator.py:L64` | Electrostatic underdoping factor for inner planes (*n*<sub>p</sub> ≥ 3, e.g., `Hg-1223`) |
+| `SPECIES_ELECTRONIC_PRIORS` | Lookup table | `feature_extractor.py:L50` | Chemical-family priors (*m*\*/m<sub>e</sub>, *E*<sub>F</sub>, χ<sub>m</sub>) used **only in Mode B** when DFT band inputs are absent |
 
 Full derivations and algorithmic details are documented in **[`docs/PRINCIPLES_AND_MANUAL.md`](./docs/PRINCIPLES_AND_MANUAL.md)** and **[`paper/wvdm_superconductivity_paper.pdf`](./paper/wvdm_superconductivity_paper.pdf)**.
 
@@ -78,7 +99,7 @@ To prevent conflating literature-parameter regression with structure-only discov
 
 ### 4.1 Calibration & Cross-Family Regression Set (`wvdm-sc benchmark`)
 
-With α<sub>WvdM</sub> = 0.00755 calibrated once against optimal YBa₂Cu₃O₇ (*T*<sub>c</sub> = 93.0 K), the 13 measured benchmark systems in [`data/benchmarks.json`](./data/benchmarks.json) achieve **0.0% False-Positive Rate (3/3 negative controls at 0.0 K)**, **Spearman ρ = 0.96**, and **R² = 0.98**:
+With α<sub>WvdM</sub> = 0.00755 calibrated once against optimal YBa₂Cu₃O₇ (*T*<sub>c</sub> = 93.0 K), the 13 measured benchmark systems in [`data/benchmarks.json`](./data/benchmarks.json) (10 superconductors + 3 zero-*T*<sub>c</sub> negative controls) achieve **FPR = 0.0% (3/3 controls at 0.0 K)**, **FNR = 0.0%**, **All-Sample MAE = 4.6 K**, **SC-Only MAE (10 superconductors only) = 5.9 K**, **Spearman ρ = 0.99**, and **R² = 0.99**:
 
 | Material System | Cavity Archetype | Native Rules | `WMRI` | Pred *T*<sub>c</sub> | Exp *T*<sub>c</sub> | λ<sub>ab</sub>(0) | λ<sub>c</sub>(0) |
 | :--- | :--- | :---: | ---: | ---: | ---: | ---: | ---: |
@@ -98,7 +119,7 @@ With α<sub>WvdM</sub> = 0.00755 calibrated once against optimal YBa₂Cu₃O₇
 
 ### 4.2 Strict Out-of-Sample Holdout Blind Validation (`wvdm-sc holdout`)
 
-Evaluated with **zero parameter changes** on 8 unseen literature compounds ([`data/holdout_validation.json`](./data/holdout_validation.json))—including ferromagnetic BCC `Fe`, undoped Mott parents, **Cu-free non-magnetic polar perovskite Ba₀.₆K₀.₄BiO₃**, extreme-anisotropy `Bi-2212`, and cubic `H3S`—achieving **FPR = 0.0%**, **Spearman ρ = 0.95**, **MAE = 8.1 K**, and **R² = 0.96**:
+Evaluated with **zero parameter changes** on 8 unseen literature compounds ([`data/holdout_validation.json`](./data/holdout_validation.json): 5 superconductors + 3 negative controls)—including ferromagnetic BCC `Fe`, undoped Mott parents, **Cu-free non-magnetic polar perovskite Ba₀.₆K₀.₄BiO₃**, extreme-anisotropy `Bi-2212`, and cubic `H3S`—achieving **FPR = 0.0%**, **FNR = 0.0%**, **All-Sample MAE = 7.3 K**, **SC-Only MAE (5 superconductors only, undiluted by 0 K controls) = 11.7 K**, **Spearman ρ = 0.95**, and **R² = 0.96**:
 
 | Holdout Material (Untuned) | Mechanism / Control Role | `WMRI` | Pred *T*<sub>c</sub> | Exp *T*<sub>c</sub> | λ<sub>ab</sub>(0) | λ<sub>c</sub>(0) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -136,17 +157,42 @@ $$
 \mathcal{L}(\alpha) = \frac{1}{N_{\mathrm{SC}}} \sum_{i \in \mathrm{SC}} \left[ \ln\!\left(\frac{T_{c,i}^{\mathrm{pred}}(\alpha) + T_0}{T_{c,i}^{\mathrm{exp}} + T_0}\right) \right]^2 + \lambda_{\mathrm{fp}} \sum_{j \in \mathrm{Neg}} \left(T_{c,j}^{\mathrm{pred}}(\alpha)\right)^2 + \lambda_{\mathrm{margin}} \sum_{j \in \mathrm{Neg}} \max\!\left(0,\; J_{\mathrm{tot},j}(\alpha) - 0.92\,V_{C,j}\right)^2
 $$
 
-| Held-Out Physical Family (Blind Test Fold) | Train *N* | Test *N* (Neg) | Learned Fold α\* | Baseline MAE | Out-of-Family LOFO MAE | Out-of-Family FPR |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `Cuprates` (`YBCO`, `Hg-1223`, `Bi-2212`, `LSCO`, `La2CuO4`) | 16 | 5 (1) | `0.006926` | 3.40 K | **7.42 K** | **0.0%** |
-| `Nickelates` (`La3Ni2O7` 15 GPa & 0 GPa, `La2NiO4`) | 18 | 3 (2) | `0.007028` | 1.53 K | **2.50 K** | **0.0%** |
-| `Iron-Pnictide-Chalcogenide` (`Ba0.6K0.4Fe2As2`, `FeSe`, `Fe`) | 18 | 3 (1) | `0.006732` | 3.00 K | **6.87 K** | **0.0%** |
-| `Polyhydride-Clathrates` (`LaH10` 170 GPa, `H3S` 200 GPa) | 19 | 2 (0) | `0.006926` | 13.55 K | **37.05 K** | **0.0%** |
-| `Covalent-Boride-Carbon-A15` (`MgB2`, `CaC6`, `Nb3Sn`) | 18 | 3 (0) | `0.007630` | 15.03 K | **16.53 K** | **0.0%** |
-| `Polar-Kagome-SimpleMetal` (`BKBO`, `LaOBiS2`, `CsV3Sb5`, `Cu`, `Au`) | 16 | 5 (2) | `0.007130` | 2.72 K | **1.68 K** | **0.0%** |
-| **Pooled Cross-Family Generalization (All 21 Systems)** | — | **21 (6)** | **`0.00706 ± 0.00031` (CV = 4.36%)** | **5.54 K (R² = 0.986)** | **9.40 K (R² = 0.955, ρ = 0.973)** | **0.0%** |
+| Held-Out Physical Family (Blind Test Fold) | Train *N* | Test *N* (Neg) | Learned Fold α\* | Base All MAE | LOFO All MAE | **LOFO SC-Only MAE** | LOFO FPR |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `Cuprates` (`YBCO`, `Hg-1223`, `Bi-2212`, `LSCO`, `La2CuO4`) | 16 | 5 (1) | `0.006926` | 3.40 K | 7.42 K | **9.28 K** | **0.0%** |
+| `Nickelates` (`La3Ni2O7` 15 GPa & 0 GPa, `La2NiO4`) | 18 | 3 (2) | `0.007028` | 1.53 K | 2.50 K | **7.50 K** | **0.0%** |
+| `Iron-Pnictide-Chalcogenide` (`Ba0.6K0.4Fe2As2`, `FeSe`, `Fe`) | 18 | 3 (1) | `0.006732` | 3.00 K | 6.87 K | **10.30 K** | **0.0%** |
+| `Polyhydride-Clathrates` (`LaH10` 170 GPa, `H3S` 200 GPa) | 19 | 2 (0) | `0.006926` | 13.55 K | 37.05 K | **37.05 K** | **0.0%** |
+| `Covalent-Boride-Carbon-A15` (`MgB2`, `CaC6`, `Nb3Sn`) | 18 | 3 (0) | `0.007630` | 15.03 K | 16.53 K | **16.53 K** | **0.0%** |
+| `Polar-Kagome-SimpleMetal` (`BKBO`, `LaOBiS2`, `CsV3Sb5`, `Cu`, `Au`) | 16 | 5 (2) | `0.007130` | 2.72 K | 1.68 K | **2.80 K** | **0.0%** |
+| **Pooled Cross-Family Generalization (All 21 Systems)** | — | **21 (6)** | **`0.00706 ± 0.00031` (CV = 4.36%)** | **5.54 K (SC: 7.76 K)** | **9.40 K (R² = 0.955)** | **13.16 K** | **0.0%** |
 
-* **Why 1 Global Parameter Beats a 4-Parameter Power Law**: Expanding α into α<sub>eff</sub> = α₀ (*E*<sub>F</sub>)<sup>*a*</sup> (*m*\*)<sup>*b*</sup> (ε)<sup>*c*</sup> introduces severe Jacobian collinearity with the existing microscopic kernel (`cond(JᵀJ) = 33.6`, pairwise column cosine similarity `0.789`), degrading out-of-family 6-Fold LOFO MAE from **9.57 K (1-parameter)** to **15.05 K (4-parameter overfitting, +57% worse)**.
+* **Why 1 Global Parameter Beats a 4-Parameter Power Law**: Expanding α into α<sub>eff</sub> = α₀ (*E*<sub>F</sub>)<sup>*a*</sup> (*m*\*)<sup>*b*</sup> (ε)<sup>*c*</sup> introduces severe Jacobian collinearity with the existing microscopic kernel (`cond(JᵀJ) = 33.6`, pairwise column cosine similarity `0.789`), degrading out-of-family 6-Fold LOFO All-Sample MAE from **9.57 K (1-parameter)** to **15.05 K (4-parameter overfitting, +57% worse)**.
+
+### 4.5 Adversarial Pure-`.cif` (`Mode B`) 20-Material Blind Stress Test & Failure-Mode Analysis (`wvdm-sc blind-cif`)
+
+What happens when we strip away **all** literature/DFT electronic inputs (`Mode A`) and feed **only raw `.cif` crystal coordinates** from Materials Project (`examples/blind_mode_b_cifs/`, [`data/blind_mode_b_20.json`](./data/blind_mode_b_20.json)) into `extract_from_file()` with **locked code and zero tuning** across 10 unseen superconductors and 10 devil's-advocate paramagnetic/SDW metals?
+
+| # | Formula (`MP ID`, SG) | Physical Role | Extracted Archetype | Mode-B Pred *T*<sub>c</sub> | Exp *T*<sub>c</sub> | Verdict & Root Physical Cause |
+| --: | :--- | :--- | :--- | ---: | ---: | :--- |
+| 1–5 | `Ag`, `Na`, `Pd`, `Pt`, `Cr` | Paramagnetic / SDW unbridged metals | `Unbridged-Metal` | **0.0 K** *(all 5)* | 0.0 K | **5/5 True Negatives** — Close-packed 90°/120° bonds have zero bridge cavity Q |
+| 6 | `CaB6` (`mp-865`, *Pm-3m*) | Isostructural non-SC hexaboride | `Coaxial-Ring` | **78.0 K** | 0.0 K | **False Positive** — `.cif` lacks valence count / band gap (`Ca²⁺B₆²⁻` is a semimetal/insulator) |
+| 7 | `SrVO3` (`mp-18717`, *Pm-3m*) | Correlated 3*d*¹ 180° perovskite metal | `Linear-Bridge` | **131.5 K** | 0.0 K | **False Positive** — `.cif` cannot distinguish *t*<sub>2g</sub> π-states from *e*<sub>g</sub> σ-waveguide orbitals |
+| 8 | `SrRuO3` (`mp-22390`, *Pnma*) | Itinerant FM 3D perovskite | `Linear-Bridge` | **5.9 K** | 0.0 K | **False Positive** — Raw `.cif` omits FM moment (*M* ≈ 1.6 μ<sub>B</sub>; caught when MP `magnetization` is supplied) |
+| 9–10 | `BaFe2As2`, `LaFeAsO` | Undoped 122 / 1111 SDW parents | `Linear-Bridge` | **17.0 K / 12.6 K** | 0.0 K | **False Positives** — Room-T `.cif` omits low-*T* stripe SDW Fermi-surface gapping (doped cousins reach 26–38 K) |
+| 11 | `Sr2RuO4` (`mp-4596`, *I4/mmm*) | 214 layered perovskite ruthenate | `Linear-Bridge` | **24.6 K** | 1.5 K | **True Positive (Overestimated)** — *t*<sub>2g</sub> triplet/nodal sensitivity not resolved from geometry |
+| 12 | `YB6` (`mp-2203`, *Pm-3m*) | Boron-octahedra hexaboride | `Coaxial-Ring` | **225.0 K** | 7.1 K | **True Positive (Overestimated)** — 3D B₆ framework misclassified as `LaH10`-like covalent clathrate |
+| 13, 16 | `Pb` (*Fm-3m*), `Nb` (*Im-3m*) | Elemental FCC / BCC BCS metals | `Unbridged` | **0.0 K / 0.0 K** | 7.2 / 9.2 K | **False Negatives** — Close-packed elemental BCS phononic pairing lies outside bridged-cavity scope |
+| 14, 15, 18 | `NbSe2`, `MgCNi3`, `YPd2B2C` | Acute-angle TMD / antiperovskite | `Linear-Bridge` | **0.0 K** *(all 3)* | 7.2–23.0 K | **False Negatives** — Acute (~82°) or multi-center bonds require DFT DOS rather than 180° bridge rule |
+| 17 | `LiFeAs` (`mp-21471`, *P4/nmm*) | Stoichiometric 111 iron pnictide | `Linear-Bridge` | **20.2 K** | 18.0 K | **Accurate True Positive** — Within **2.2 K** from raw crystal coordinates alone |
+| 19 | `YBa2Cu4O8` (`mp-6790`, *Cmmm*) | Stoichiometric Y-124 bilayer cuprate | `Linear-Bridge` | **49.0 K** | 80.0 K | **True Positive** — Captures stoichiometric bilayer cuprate pairing without manual tuning |
+| 20 | `Tl2Ba2CaCu2O8` (`mp-6885`, *I4/mmm*) | Stoichiometric Tl-2212 bilayer cuprate | `Linear-Bridge` | **93.6 K** | 108.0 K | **Accurate True Positive** — Captures >90 K bilayer cuprate directly from `.cif` |
+
+**Summary of Locked-Code Pure-`.cif` Stress Test (`N = 20`)**: `Balanced Accuracy = 50.0%` (`5/10 TP`, `5/10 TN`, `FPR = 50.0%`, `FNR = 50.0%`, `All-Sample MAE = 29.4 K`, `SC-Only MAE = 34.3 K`). Comparing `Mode A` (`R² = 0.986, FPR = 0.0%, SC-Only MAE = 7.8 K`) against raw-`.cif` `Mode B` establishes four clear **Domain-of-Applicability Boundaries**:
+1. **Out of Scope for Elemental / Acute-Angle BCS Metals (`Pb`, `Nb`, `2H-NbSe2`)**: Close-packed elemental superconductors share identical `.cif` geometry with `Cu`/`Ag`/`Pt` and are governed by local BCS electron–phonon amplitude rather than bridged microcavity stiffness.
+2. **Valence-Count & Band-Gap Blindness (`CaB6` vs. `YB6`)**: Raw `.cif` coordinates do not encode closed-shell band insulation (`Ca²⁺B₆²⁻`); always filter Mode B candidates with DFT `band_gap` / `DOS(E_F)` (as `scripts/discover_mp_candidates.py` does via Materials Project summary data).
+3. **Unrecorded Magnetic / SDW Instabilities (`SrRuO3`, undoped `BaFe2As2`, `LaFeAsO`)**: Room-temperature `.cif` files lack ferromagnetic moments and low-temperature SDW gapping; spin-polarized DFT magnetization checks are mandatory.
+4. **Orbital Symmetry (*e*<sub>g</sub> σ vs. *t*<sub>2g</sub> π in `SrVO3`)**: 180° *M*–O–*M* geometry is a *necessary* waveguide condition, not a *sufficient* substitute for *e*<sub>g</sub>/*p*<sub>σ</sub> band hybridization.
 
 ---
 
@@ -171,10 +217,13 @@ Generated reproducibly via [`scripts/discover_mp_candidates.py`](./scripts/disco
 | `mp-1216727` | `Tl9SnTe6` | `I4/mcm` | `SOC-Locked` | 0.0 meV | 0.68 | **16.0 K** | **15.2 K** `[9.6, 22.0] K` | `100.0%` | `0.0%` | ε<sub>∞</sub> — Heavy-*Z* polar telluride cage; hole doping |
 | `mp-1025070` | `YCo2B2C` | `I4/mmm` | `Linear-Bridge` | 27.7 meV | 0.16 | **5.3 K** | **5.5 K** `[0.0, 21.5] K` | `67.6%` | `0.0%` | *m*\*/m<sub>e</sub> — Near Mott threshold; measure band mass via ARPES/DFT |
 
-### 5.2 List B: High-*T*<sub>c</sub> Engineered Microcavity Heterostructures (Theoretical Upper-Bound Designs)
+### 5.2 List B: Theoretical Upper-Bound Microcavity Toy Constructs (Unverified Extrapolations)
 
-* **`BaB3C3` Coaxial Clathrate Cage (`Target 2`, Pred *T*<sub>c</sub> ≈ 249 K)**: Rigid *sp*²/*sp*³ boron–carbon cage framework combining bond Debye scale Θ<sub>bond</sub> > 1000 K with 3D coaxial channel connectivity.
-* **`La0.7Sr0.3OBiSe2 / ENZ` Polar Quantum Well (`Target 1`, Pred *T*<sub>c</sub> ≈ 263 K)**: Heavily gated polar BiSe₂ bilayer clad with a THz epsilon-near-zero (InSb / SrTiO₃) polaritonic overlayer to suppress 2D BKT phase fluctuations. *(Requires DFPT imaginary-phonon and interfacial band-alignment verification prior to synthesis claims.)*
+> [!WARNING]
+> **Do Not Use Directly for Experimental Synthesis Expenditure**: The two entries below are *parametric upper-bound extrapolations* constructed to ask what `kernel.py` predicts in the theoretical limit of extreme Debye rigidity + THz polaritonic cladding. Unlike List A (`mp-*` crystals with *E*<sub>hull</sub> ≤ 28 meV/atom), **neither construct has undergone *ab-initio* DFT structural relaxation, DFPT imaginary-phonon dynamical stability testing, or Eliashberg electron–phonon verification**.
+
+* **`BaB3C3` Coaxial Clathrate Construct (`Target 2` Toy Limit, Extrapolated *T*<sub>c</sub> ≈ 249 K)**: Hypothetical *sp*²/*sp*³ boron–carbon cage assuming Θ<sub>bond</sub> > 1000 K and 3D coaxial connectivity without Peierls distortion.
+* **`La0.7Sr0.3OBiSe2 / ENZ` Polar Quantum-Well Construct (`Target 1` Toy Limit, Extrapolated *T*<sub>c</sub> ≈ 263 K)**: Hypothetical heavily gated BiSe₂ bilayer clad with an idealized lossless THz epsilon-near-zero overlayer.
 
 ---
 
@@ -199,10 +248,11 @@ python verify_all.py
 ### Individual CLI Commands
 
 ```bash
-wvdm-sc benchmark      # 15-system literature-cited benchmark table
-wvdm-sc holdout        # 8-system untuned out-of-sample holdout validation
+wvdm-sc benchmark      # 15-system literature-cited benchmark table (All & SC-Only MAE)
+wvdm-sc holdout        # 8-system untuned out-of-sample holdout validation (All & SC-Only MAE)
 wvdm-sc lofo           # 6-Fold Leave-One-Family-Out cross-validation across all 21 systems
 wvdm-sc sensitivity    # Parameter elasticity & 4-parameter collinearity / overfitting audit
+wvdm-sc blind-cif      # 20-material locked-code pure-CIF (Mode B) adversarial blind stress test
 wvdm-sc angle-scan     # La3Ni2O7 apical bond-angle switching phase curve
 wvdm-sc predict --uncertainty --cif examples/cifs/03_YBa2Cu3O7_bilayer_cuprate.cif
 

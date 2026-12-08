@@ -198,10 +198,10 @@ def generate_hero_parity_and_switch(assets_dir: Path, kernel: WvdMPairingKernel,
     )
 
     stats_box = (
-        f"Single Locked Coupling: α_WvdM = 0.00755\n"
-        f"• Blind Holdout (n = 8):   R² = {hold_metrics['r2_score']:.2f}  |  ρ = {hold_metrics['spearman_rho']:.2f}\n"
-        f"• All Measured (n = 21):   R² = {all_metrics['r2_score']:.2f}  |  MAE = {all_metrics['mae_k']:.1f} K\n"
-        f"• False-Positive Rate:     0.0% (0 / 6 controls)"
+        f"1 Calibrated Scale (α_WvdM = 0.00755) + Fixed Kernel\n"
+        f"• Blind Holdout (n = 8):   R² = {hold_metrics['r2_score']:.2f} | All MAE = {hold_metrics['mae_k']:.1f} K (SC-Only: {hold_metrics['sc_only_mae_k']:.1f} K)\n"
+        f"• All Measured (n = 21):   R² = {all_metrics['r2_score']:.2f} | All MAE = {all_metrics['mae_k']:.1f} K (SC-Only: {all_metrics['sc_only_mae_k']:.1f} K)\n"
+        f"• False-Positive Rate:     0.0% (0 / 6 controls) | FNR: 0.0%"
     )
     ax1.text(
         0.035,
