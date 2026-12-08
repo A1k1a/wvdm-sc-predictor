@@ -102,8 +102,12 @@ python verify_all.py
 # Unit tests only
 pytest tests/ -v
 
-# Predict from one or more CIF / POSCAR files (Mode B)
-wvdm-sc predict --cif examples/cifs/03_YBa2Cu3O7_bilayer_cuprate.cif
+# Predict from one or more CIF / POSCAR files with Mode-B Monte Carlo Uncertainty Quantification
+wvdm-sc predict --uncertainty --cif examples/cifs/03_YBa2Cu3O7_bilayer_cuprate.cif
+
+# Run 6-Fold Leave-One-Family-Out (LOFO) cross-validation and parameter collinearity audit
+wvdm-sc lofo
+wvdm-sc sensitivity
 ```
 
 ### 4.2 Live Materials Project Screening

@@ -16,6 +16,11 @@ from .models import CrystalMicrocavityParams
 from .report import build_diagnostic_report, format_markdown_report
 from .screening import MaterialsProjectScreener
 from .simulator import WvdMPhaseLockingSimulator
+from .validation_uq import (
+    quantify_material_uncertainty,
+    run_lofo_cross_validation,
+    run_sensitivity_identifiability_audit,
+)
 
 
 def _run_suite_table(
@@ -134,7 +139,85 @@ def cmd_predict(args: argparse.Namespace) -> int:
         res = sim.simulate(mat, cb, method=args.method)
         rep = build_diagnostic_report(mat, cb, res)
         print(format_markdown_report(rep))
+        if getattr(args, "uncertainty", False):
+            uq = quantify_material_uncertainty(
+                mat,
+                n_samples=args.uq_samples,
+                device=args.device,
+            )
+            print(
+                f"\n### Parameter & Calibration Uncertainty Quantification ({uq.input_mode}, M={uq.n_samples})\n"
+                f"- Nominal Point Tc (alpha=0.00755): {uq.nominal_tc_k:.1f} K\n"
+                f"- Posterior Median & 95% Credible Interval: {uq.median_tc_k:.1f} K  "
+                f"[95% CI: {uq.ci95_low_k:.1f} .. {uq.ci95_high_k:.1f} K]  "
+                f"(Mean ± SD: {uq.mean_tc_k:.1f} ± {uq.std_tc_k:.1f} K)\n"
+                f"- Superconducting Probability P(Tc > 1 K): {uq.prob_superconducting_pct:.1f}%  |  "
+                f"Liquid-N2 Probability P(Tc > 77 K): {uq.prob_above_ln2_77k_pct:.1f}%\n"
+                f"- Dominant Uncertainty Driver: {uq.dominant_driver} ({uq.driver_variance_share_pct:.1f}% variance share)"
+            )
         print("\n" + "=" * 92 + "\n")
+    return 0
+
+
+def cmd_lofo(args: argparse.Namespace) -> int:
+    res = run_lofo_cross_validation(
+        device=args.device,
+        grid_size=(args.lx, args.lx, args.lz),
+        sweeps=args.sweeps,
+    )
+    print(
+        f"[6-Fold Leave-One-Family-Out (LOFO) Cross-Validation Across All 21 Measured Systems]\n"
+        f"Baseline YBCO-Locked alpha = {res['baseline_alpha']:.6f} | "
+        f"Joint All-21 alpha* = {res['joint_all21_alpha']:.6f} | "
+        f"LOFO Fold alpha = {res['lofo_alpha_mean']:.6f} ± {res['lofo_alpha_std']:.6f} "
+        f"(CV = {res['lofo_alpha_cv_pct']:.2f}%)"
+    )
+    print("-" * 116)
+    print(
+        f"{'Held-Out Physical Family':<28} | {'Train':>5} | {'Test(Neg)':>9} | {'Fold alpha*':>11} | "
+        f"{'Base MAE':>9} | {'LOFO MAE':>9} | {'LOFO FPR':>9}"
+    )
+    print("-" * 116)
+    for f in res["folds"]:
+        t_str = f"{f.n_test} ({f.n_test_neg})"
+        print(
+            f"{f.family:<28} | {f.n_train:>5} | {t_str:>9} | {f.calibrated_alpha:11.6f} | "
+            f"{f.baseline_mae_k:7.2f} K | {f.lofo_mae_k:7.2f} K | {f.lofo_fpr_pct:7.1f} %"
+        )
+    print("-" * 116)
+    mb = res["pooled_baseline_metrics"]
+    ml = res["pooled_lofo_metrics"]
+    print(
+        f"Pooled Baseline (alpha=0.00755): FPR={mb['false_positive_rate_pct']:.1f}% | "
+        f"Spearman rho={mb['spearman_rho']:.4f} | MAE={mb['mae_k']:.2f} K | R^2={mb['r2_score']:.4f}\n"
+        f"Pooled Out-of-Family LOFO     : FPR={ml['false_positive_rate_pct']:.1f}% | "
+        f"Spearman rho={ml['spearman_rho']:.4f} | MAE={ml['mae_k']:.2f} K | R^2={ml['r2_score']:.4f}"
+    )
+    return 0
+
+
+def cmd_sensitivity(args: argparse.Namespace) -> int:
+    audit = run_sensitivity_identifiability_audit(device=args.device)
+    print("[Parameter Sensitivity Elasticity & Multi-Parameter Collinearity Audit]")
+    print("-" * 96)
+    print(
+        f"{'Physical Parameter / Mechanism':<44} | {'Mean dlnTc/dlnP':>16} | "
+        f"{'Mean |Elasticity|':>17} | {'Max |Elasticity|':>16}"
+    )
+    print("-" * 96)
+    for row in audit["sensitivities"]:
+        print(
+            f"{row['parameter']:<44} | {row['mean_elasticity']:+16.3f} | "
+            f"{row['mean_abs_elasticity']:17.3f} | {row['max_abs_elasticity']:16.3f}"
+        )
+    print("-" * 96)
+    print(
+        f"Collinearity Diagnostic for 4-Param Power Law [alpha_eff = alpha_0 * E_F^a * (m*)^b * eps^c]:\n"
+        f"  - Fisher Information Condition Number cond(J^T J) : {audit['power_law_4param_fim_condition_number']:.1f} (Ill-conditioned)\n"
+        f"  - Max Pairwise Jacobian Column Cosine Similarity  : {audit['power_law_4param_max_cosine_collinearity']:.4f}\n"
+        f"  - Out-of-Family 6-Fold LOFO MAE (1-Param Single α): {audit['lofo_1param_mae_k']:.2f} K\n"
+        f"  - Out-of-Family 6-Fold LOFO MAE (4-Param PowerLaw): {audit['lofo_4param_powerlaw_mae_k']:.2f} K (Overfits)"
+    )
     return 0
 
 
@@ -186,7 +269,18 @@ def main(argv: List[str] = None) -> int:
     p_pred = sub.add_parser("predict", help="Predict Tc from CIF/POSCAR files or Materials Project IDs")
     p_pred.add_argument("--cif", nargs="+", help="One or more CIF / POSCAR structure file paths")
     p_pred.add_argument("--mp-ids", nargs="+", help="One or more Materials Project IDs (e.g. mp-20674)")
+    p_pred.add_argument("--uncertainty", action="store_true", help="Run Monte Carlo parameter + calibration UQ")
+    p_pred.add_argument("--uq-samples", type=int, default=250, help="Number of Monte Carlo UQ draws (default: 250)")
     p_pred.set_defaults(func=cmd_predict)
+
+    p_lofo = sub.add_parser("lofo", help="Run 6-Fold Leave-One-Family-Out (LOFO) cross-validation across 21 systems")
+    p_lofo.add_argument("--lx", type=int, default=16)
+    p_lofo.add_argument("--lz", type=int, default=12)
+    p_lofo.add_argument("--sweeps", type=int, default=140)
+    p_lofo.set_defaults(func=cmd_lofo)
+
+    p_sens = sub.add_parser("sensitivity", help="Run parameter sensitivity & 4-param collinearity audit")
+    p_sens.set_defaults(func=cmd_sensitivity)
 
     p_scr = sub.add_parser("screen", help="Element-agnostic Pure-WvdM Materials Project discovery scan")
     p_scr.add_argument(

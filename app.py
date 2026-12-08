@@ -23,6 +23,7 @@ from wvdm_sc.benchmarks import get_canonical_benchmarks
 from wvdm_sc.feature_extractor import extract_from_file
 from wvdm_sc.kernel import K_B_EV, WvdMPairingKernel
 from wvdm_sc.simulator import WvdMPhaseLockingSimulator
+from wvdm_sc.validation_uq import quantify_material_uncertainty
 
 REPO_ROOT = Path(__file__).resolve().parent
 PRESET_MAP = {
@@ -96,6 +97,7 @@ def predict_crystal(
     lam_c_str = f"{res.lambda_c0_nm:.0f} nm" if np.isfinite(res.lambda_c0_nm) else "∞"
     exp_str = f"{mat.exp_tc_k:.1f} K" if mat.exp_tc_k is not None else "Unmeasured / Blind"
     twg_max = max(cb.waveguide_trans_xy, cb.waveguide_trans_z) * 100.0
+    uq = quantify_material_uncertainty(mat, n_samples=200)
 
     summary_md = f"""### Prediction Summary — {mat.formula or mat.name}
 * **Input Source**: {source_note}
@@ -103,7 +105,8 @@ def predict_crystal(
 
 | Metric | Predicted Value | Physical Interpretation |
 | :--- | :--- | :--- |
-| **Critical Temperature *T*<sub>c</sub>** | **{res.predicted_tc_k:.1f} K** (95% CI: `[{res.tc_ci_low_k:.1f}, {res.tc_ci_high_k:.1f}] K`) | Macroscopic 3D XY superfluid phase-locking onset (Exp: `{exp_str}`) |
+| **Critical Temperature *T*<sub>c</sub>** | **{res.predicted_tc_k:.1f} K** (MC 95% CI: `[{res.tc_ci_low_k:.1f}, {res.tc_ci_high_k:.1f}] K`) | Macroscopic 3D XY superfluid phase-locking onset (Exp: `{exp_str}`) |
+| **Prior & Calibration UQ ({uq.input_mode.split()[0]} {uq.input_mode.split()[1]})** | **Median {uq.median_tc_k:.1f} K** (`95% CI: [{uq.ci95_low_k:.1f}, {uq.ci95_high_k:.1f}] K`) | *P*(*T*<sub>c</sub> > 1 K) = `{uq.prob_superconducting_pct:.0f}%` · *P*(*T*<sub>c</sub> > 77 K) = `{uq.prob_above_ln2_77k_pct:.0f}%` · Driver: `{uq.dominant_driver.split()[0]}` |
 | **Pair-Formation Scale *T*\\*** | `{cb.pseudogap_t_star_k:.1f} K` | Local microcavity pairing crossover (*T*\\* ≥ *T*<sub>c</sub>) |
 | **Microcavity Index (WMRI)** | `{cb.wmri_score:.2f}` | Dimension- & coordination-weighted resonance figure of merit |
 | **London Penetration Depth λ<sub>ab</sub>(0) / λ<sub>c</sub>(0)** | `{lam_ab_str}` / `{lam_c_str}` | Zero-temperature Meissner magnetic screening lengths |

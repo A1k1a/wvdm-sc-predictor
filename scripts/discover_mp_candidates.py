@@ -26,6 +26,7 @@ from wvdm_sc.kernel import WvdMPairingKernel  # noqa: E402
 from wvdm_sc.report import generate_experimental_recommendations  # noqa: E402
 from wvdm_sc.screening import load_mp_api_key  # noqa: E402
 from wvdm_sc.simulator import WvdMPhaseLockingSimulator  # noqa: E402
+from wvdm_sc.validation_uq import quantify_material_uncertainty  # noqa: E402
 
 
 def resolve_api_key() -> str:
@@ -138,6 +139,7 @@ def main() -> int:
             sim_res = sim.simulate(params, cb, grid_size=(18, 18, 12), n_equil=160, n_meas=160)
             if sim_res.predicted_tc_k >= 4.0:
                 recs = generate_experimental_recommendations(params, cb, sim_res)
+                uq = quantify_material_uncertainty(params, n_samples=250, mode_override="B")
                 selected.append(
                     {
                         "material_id": params.material_id,
@@ -156,6 +158,11 @@ def main() -> int:
                         "pseudogap_t_star_k": cb.pseudogap_t_star_k,
                         "predicted_tc_k": sim_res.predicted_tc_k,
                         "tc_ci_95_k": [sim_res.tc_ci_low_k, sim_res.tc_ci_high_k],
+                        "uq_mode_b_median_tc_k": uq.median_tc_k,
+                        "uq_mode_b_ci_95_k": [uq.ci95_low_k, uq.ci95_high_k],
+                        "prob_superconducting_pct": uq.prob_superconducting_pct,
+                        "prob_above_ln2_77k_pct": uq.prob_above_ln2_77k_pct,
+                        "dominant_uncertainty_driver": uq.dominant_driver,
                         "lambda_ab0_nm": sim_res.lambda_ab0_nm,
                         "pairing_symmetry": cb.pairing_symmetry,
                         "cdw_risk_level": cb.cdw_risk_level,
@@ -170,7 +177,7 @@ def main() -> int:
 
     selected.sort(key=lambda x: x["predicted_tc_k"], reverse=True)
     out_payload = {
-        "schema_version": "0.4.0",
+        "schema_version": "0.5.0",
         "mode": "Mode B — Structure-Only Heuristic Pre-Screening from Live Materials Project Entries (Cu/Ni/Fe-Free, E_hull <= 30 meV/atom)",
         "disclaimer": "Heuristic pre-screening candidates generated with fixed alpha_WvdM = 0.00755. Prior to synthesis claims, candidates should undergo ab-initio DFPT phonon stability and electronic-structure verification.",
         "candidates": selected,

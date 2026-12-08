@@ -11,6 +11,13 @@ from .models import (
 )
 from .kernel import ALPHA_WVDM_CALIBRATED, WvdMPairingKernel
 from .simulator import WvdMPhaseLockingSimulator
+from .validation_uq import (
+    LOFOFoldResult,
+    UncertaintySummary,
+    quantify_material_uncertainty,
+    run_lofo_cross_validation,
+    run_sensitivity_identifiability_audit,
+)
 
 __all__ = [
     "ALPHA_WVDM_CALIBRATED",
@@ -20,5 +27,10 @@ __all__ = [
     "DiagnosticReport",
     "WvdMPairingKernel",
     "WvdMPhaseLockingSimulator",
+    "LOFOFoldResult",
+    "UncertaintySummary",
+    "run_lofo_cross_validation",
+    "run_sensitivity_identifiability_audit",
+    "quantify_material_uncertainty",
 ]
-__version__ = "0.4.1"
+__version__ = "0.5.0"

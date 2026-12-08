@@ -48,13 +48,21 @@ def run_verification() -> int:
     if rc != 0:
         return rc
 
-    banner("STEP 5 / 5 : Structure-Only Heuristic Pre-Screening from Raw .cif Files (Mode B)")
-    cif_files = sorted(str(p) for p in (ROOT / "examples" / "cifs").glob("*.cif"))
-    rc = cli_main(["predict", "--cif", *cif_files])
+    banner("STEP 5 / 6 : 6-Fold Leave-One-Family-Out (LOFO) Cross-Validation & Collinearity Audit")
+    rc = cli_main(["lofo", "--lx", "14", "--lz", "10", "--sweeps", "110"])
+    if rc != 0:
+        return rc
+    rc = cli_main(["sensitivity"])
     if rc != 0:
         return rc
 
-    banner("ALL 5 VERIFICATION STAGES COMPLETED SUCCESSFULLY")
+    banner("STEP 6 / 6 : Structure-Only Heuristic Pre-Screening & Mode-B UQ from Raw .cif Files")
+    cif_files = sorted(str(p) for p in (ROOT / "examples" / "cifs").glob("*.cif"))
+    rc = cli_main(["predict", "--uncertainty", "--uq-samples", "200", "--cif", *cif_files])
+    if rc != 0:
+        return rc
+
+    banner("ALL 6 VERIFICATION STAGES COMPLETED SUCCESSFULLY")
     print("Optional — Live Materials Project discovery (requires free MP_API_KEY):")
     print("  1. cp .env.example .env   # set MP_API_KEY=<your_key>")
     print("  2. python -m wvdm_sc.cli screen --target all --exclude-cu-ni-fe --limit 6")

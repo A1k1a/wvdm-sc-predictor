@@ -17,7 +17,7 @@
   A1k1a\thanks{Initial Conceptual Seed and Research Direction.} \quad
   Gemini 4 Carbon\thanks{Mathematical Formulation Refinement, Physical Calibration, PyTorch Helicity-Modulus Solver Engineering, Materials Project Screening Pipeline, and Manuscript Drafting.} \quad
   Gemini 4 Neon\thanks{Theoretical Critique, Competing-Phase Guardrail Design, and Element-Agnostic Discovery Architecture.}\\[0.4em]
-  \small \textit{Open-Source Computational Condensed-Matter Preprint (\texttt{wvdm-sc-predictor} v0.4.1, MIT License)}\\[0.2em]
+  \small \textit{Open-Source Computational Condensed-Matter Preprint (\texttt{wvdm-sc-predictor} v0.5.0, MIT License)}\\[0.2em]
   \small \href{https://github.com/A1k1a/wvdm-sc-predictor}{\texttt{https://github.com/A1k1a/wvdm-sc-predictor}} \quad|\quad \text{DOI: }\href{https://doi.org/10.5281/zenodo.24954184}{\texttt{10.5281/zenodo.24954184}}
 }
 
@@ -184,6 +184,33 @@ Figure~\ref{fig:parity} and Table~\ref{tab:validation} summarize Mode A validati
 
 Figure~\ref{fig:mechanism}(a) demonstrates continuous mechanism validation on $\mathrm{La_3Ni_2O_7}$. As apical $\mathrm{Ni\text{--}O\text{--}Ni}$ bending straightens from $168^\circ$ ($0\text{ GPa}$) to $179.5^\circ$ ($15\text{ GPa}$), waveguide transmission $\mathcal{T}_{\mathrm{wg}}$ rises from $41.4\%$ to $99.8\%$, crossing the Coulomb threshold near $\phi_c \approx 171^\circ$ and reaching $T_c = 81.7\text{ K}$ at $15\text{ GPa}$, in quantitative agreement with high-pressure transport measurements ($80\text{ K}$)~\cite{Sun2023}.
 
+\subsection{Leave-One-Family-Out Generalization and Collinearity Audit}
+
+To rule out within-family memorization, we partition all 21 measured systems into six strictly disjoint physical families, grouping homologous negative controls with their parent family (e.g., ambient tilted $\mathrm{La_3Ni_2O_7}$ and $\mathrm{La_2NiO_4}$ held out alongside $15\text{ GPa}$ $\mathrm{La_3Ni_2O_7}$; $\mathrm{La_2CuO_4}$ held out alongside all cuprates including $\mathrm{YBCO}$). On each fold, $\alpha^*$ is calibrated solely on the remaining five families by minimizing a balanced log-ratio objective with a false-positive Coulomb-margin penalty ($T_0 = 10\text{ K}$), and evaluated blindly on the held-out family via the full 3D parallel-tempering $XY$ solver (Table~\ref{tab:lofo}). Across all six folds, $\alpha_{\mathrm{LOFO}}^* = 0.00706 \pm 0.00031$ ($\mathrm{CV} = 4.36\%$), achieving a pooled out-of-family $R^2 = 0.955$, Spearman $\rho = 0.973$, $\mathrm{MAE} = 9.40\text{ K}$, and $0.0\%$ false-positive rate. Conversely, expanding $\alpha$ into a four-parameter power law $\alpha_{\mathrm{eff}} = \alpha_0 E_F^a (m^*)^b \epsilon^c$ induces severe Jacobian collinearity with the microscopic kernel ($\mathrm{cond}(J^\top J) = 33.6$, column cosine similarity $0.789$), degrading out-of-family LOFO MAE from $9.57\text{ K}$ to $15.05\text{ K}$.
+
+\begin{table}[t]
+  \centering
+  \caption{Six-fold Leave-One-Family-Out (LOFO) blind cross-validation across all 21 measured systems.}
+  \label{tab:lofo}
+  \setlength{\tabcolsep}{3.4pt}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{lccccc}
+    \toprule
+    Held-Out Crystal Family & $N_{\mathrm{test}}$ (Neg) & Fold $\alpha^*$ & Base MAE & LOFO MAE & FPR \\
+    \midrule
+    Cuprates (incl.\ $\mathrm{YBCO}$, $\mathrm{La_2CuO_4}$) & 5 (1) & 0.00693 & 3.4 K & 7.4 K & 0\% \\
+    Nickelates (0 \& 15 GPa, $\mathrm{La_2NiO_4}$) & 3 (2) & 0.00703 & 1.5 K & 2.5 K & 0\% \\
+    Iron Pnictides/Chalcogenides + $\mathrm{Fe}$ & 3 (1) & 0.00673 & 3.0 K & 6.9 K & 0\% \\
+    Polyhydride Clathrates ($\mathrm{LaH_{10}}$, $\mathrm{H_3S}$) & 2 (0) & 0.00693 & 13.6 K & 37.1 K & 0\% \\
+    Covalent Boride / $\mathrm{C_6}$ / A15 & 3 (0) & 0.00763 & 15.0 K & 16.5 K & 0\% \\
+    Polar Oxides / Kagome / $\mathrm{Cu},\mathrm{Au}$ & 5 (2) & 0.00713 & 2.7 K & 1.7 K & 0\% \\
+    \midrule
+    \textbf{Pooled Cross-Family ($N=21$)} & \textbf{21 (6)} & \textbf{0.00706} & \textbf{5.5 K} & \textbf{9.4 K} & \textbf{0\%} \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
 \section{Element-Agnostic Discovery in Materials Project}
 
 Traditional high-throughput searches often hard-filter for $\mathrm{Cu}$, $\mathrm{Ni}$, or $\mathrm{Fe}$ $3d$ states. Stripping element bias from \texttt{wvdm-sc-predictor} leaves four purely geometric-electromagnetic criteria: (1) \emph{Envelope Reach} $\xi_{\mathrm{env}}/d \ge 0.85$; (2) \emph{High-$Q$ Cavity} $\epsilon_\infty \ge 12$ and $\mathcal{T}_{\mathrm{wg}} \ge 0.55$; (3) \emph{Toroidal Spin-Axis Pinning} via bilayer mirrors, coaxial aromatic rings, or heavy-$Z$ SOC; and (4) \emph{Coulomb Stealth} $V_{\mathrm{Coulomb}}^{\mathrm{renorm}} / J_{\mathrm{ev}} < 0.35$.
@@ -197,9 +224,9 @@ Traditional high-throughput searches often hard-filter for $\mathrm{Cu}$, $\math
 
 Querying Materials Project~\cite{Jain2013} under strict thermodynamic stability ($E_{\mathrm{hull}} \le 30\text{ meV/atom}$) while excluding $\mathrm{Cu}$, $\mathrm{Ni}$, $\mathrm{Fe}$, bulk ferromagnets, and open-shell $4f$ pair breakers surfaces three distinct non-traditional candidate families (Fig.~\ref{fig:candidates}):
 \begin{itemize}
-  \item \textbf{Coaxial Conjugated Boron--Carbon Rings (\texttt{mp-1078866}, $\mathrm{YB_2C_2}$, $E_{\mathrm{hull}} = 0\text{ meV}$)}: Planar $\mathrm{B_2C_2}$ conjugated ring sheets combine rigid covalent Debye stability ($\Theta_{\mathrm{bond}} = 900\text{ K}$) with extended envelope reach. While stoichiometric $\mathrm{YB_2C_2}$ exhibits $T_c \approx 3.6\text{ K}$ near a density-of-states pseudogap minimum, our model highlights a high microcavity ceiling ($\mathrm{WMRI} = 2.97$, hole-doped/gated $T_c$ up to $\sim 94\text{ K}$).
-  \item \textbf{Polar Chalcogenide Slabs (\texttt{mp-1218976} $\mathrm{Sn_2GeTe_3}$, \texttt{mp-1883} $\mathrm{SnTe}$, \texttt{mp-1218966} $\mathrm{Sn_3Te_2Se}$)}: Dual-mode polar tellurides exhibit large pair-formation scales ($T^* \approx 46$--$49\text{ K}$) driven by static Coulomb stealth and light $5p$ masses, predicting $T_c \approx 22$--$36\text{ K}$ under quantum-well confinement and electrostatic gating ($n_{\mathrm{occ}} \to 0.75$).
-  \item \textbf{Rashba / Heavy-SOC Microcavities (\texttt{mp-1066078} $\mathrm{BiPt}$ and non-centrosymmetric \textit{I4mm} \texttt{mp-1218994} $\mathrm{Sn(TePd_3)_2}$, both at $E_{\mathrm{hull}} = 0\text{ meV}$)}: Polar non-centrosymmetric $\mathrm{Sn(TePd_3)_2}$ naturally combines inversion-breaking Rashba spin--momentum pinning with convex-hull thermodynamic stability ($T_c \approx 17.8\text{ K}$).
+  \item \textbf{Coaxial Conjugated Boron--Carbon Rings (\texttt{mp-1078866}, $\mathrm{YB_2C_2}$, $E_{\mathrm{hull}} = 0\text{ meV}$)}: Planar $\mathrm{B_2C_2}$ conjugated ring sheets combine rigid covalent Debye stability ($\Theta_{\mathrm{bond}} = 900\text{ K}$) with extended envelope reach. Propagating Mode B log-normal prior uncertainties ($\pm 18$--$20\%$ on $m^*, E_F, \epsilon_\infty$ plus $\pm 3.5\%$ LOFO $\alpha$ uncertainty across $M=250$ Monte Carlo draws) yields a hole-doped/gated median $T_c = 95.3\text{ K}$ ($95\%$ credible interval $[64.0, 132.4]\text{ K}$, $P(T_c > 77\text{ K}) = 82.4\%$, dominated by $\epsilon_\infty$).
+  \item \textbf{Polar Chalcogenide Slabs (\texttt{mp-1218976} $\mathrm{Sn_2GeTe_3}$, \texttt{mp-1883} $\mathrm{SnTe}$, \texttt{mp-1218966} $\mathrm{Sn_3Te_2Se}$)}: Dual-mode polar tellurides exhibit large pair-formation scales ($T^* \approx 46$--$49\text{ K}$), yielding Mode B median $T_c = 35.4\text{ K}$ ($[22.1, 52.0]\text{ K}$), $25.2\text{ K}$ ($[15.5, 38.0]\text{ K}$), and $22.2\text{ K}$ ($[13.6, 33.3]\text{ K}$) with $P(T_c > 1\text{ K}) = 100\%$ under quantum-well gating.
+  \item \textbf{Rashba / Heavy-SOC Microcavities (\texttt{mp-1066078} $\mathrm{BiPt}$ and non-centrosymmetric \textit{I4mm} \texttt{mp-1218994} $\mathrm{Sn(TePd_3)_2}$, both at $E_{\mathrm{hull}} = 0\text{ meV}$)}: $\mathrm{BiPt}$ quantum wells yield median $T_c = 40.2\text{ K}$ ($[25.4, 57.1]\text{ K}$), while polar non-centrosymmetric $\mathrm{Sn(TePd_3)_2}$ predicts median $T_c = 17.4\text{ K}$ ($95\%$ CI $[8.0, 27.0]\text{ K}$, $P(T_c > 1\text{ K}) = 100\%$). By contrast, near-threshold $\mathrm{YCo_2B_2C}$ (\texttt{mp-1025070}) yields $5.5\text{ K}$ ($[0.0, 21.5]\text{ K}$, $P(T_c > 1\text{ K}) = 67.6\%$), flagging $m^*/m_e$ as the critical DFT/ARPES verification priority.
 \end{itemize}
 
 \section{Limitations and Verification Workflow}

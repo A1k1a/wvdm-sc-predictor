@@ -128,6 +128,26 @@ Apical Angle |  Approx P |  T_wg(z) | K_xy (meV) | K_z,in (meV) |   WMRI |   Pre
    180.0 deg |  15.7 GPa |    1.000 |       4.11 |         6.03 |   2.22 |    85.4 K | #####################
 ```
 
+### 4.4 6-Fold Leave-One-Family-Out (LOFO) Cross-Validation & Collinearity Proof (`wvdm-sc lofo`, `wvdm-sc sensitivity`)
+
+To verify that the single parameter α<sub>WvdM</sub> does not merely interpolate within known crystal families, all 21 measured systems are partitioned into **6 strictly disjoint physical families** with homologous negative controls held out together with their parent family (e.g., ambient tilted `La3Ni2O7` and `La2NiO4` held out alongside 15 GPa `La3Ni2O7`; `La2CuO4` held out alongside all superconducting cuprates including `YBCO`). On each fold, α\* is optimized exclusively on the remaining 5 families via a balanced log-ratio + false-positive-margin loss:
+
+$$
+\mathcal{L}(\alpha) = \frac{1}{N_{\mathrm{SC}}} \sum_{i \in \mathrm{SC}} \left[ \ln\!\left(\frac{T_{c,i}^{\mathrm{pred}}(\alpha) + T_0}{T_{c,i}^{\mathrm{exp}} + T_0}\right) \right]^2 + \lambda_{\mathrm{fp}} \sum_{j \in \mathrm{Neg}} \left(T_{c,j}^{\mathrm{pred}}(\alpha)\right)^2 + \lambda_{\mathrm{margin}} \sum_{j \in \mathrm{Neg}} \max\!\left(0,\; J_{\mathrm{tot},j}(\alpha) - 0.92\,V_{C,j}\right)^2
+$$
+
+| Held-Out Physical Family (Blind Test Fold) | Train *N* | Test *N* (Neg) | Learned Fold α\* | Baseline MAE | Out-of-Family LOFO MAE | Out-of-Family FPR |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `Cuprates` (`YBCO`, `Hg-1223`, `Bi-2212`, `LSCO`, `La2CuO4`) | 16 | 5 (1) | `0.006926` | 3.40 K | **7.42 K** | **0.0%** |
+| `Nickelates` (`La3Ni2O7` 15 GPa & 0 GPa, `La2NiO4`) | 18 | 3 (2) | `0.007028` | 1.53 K | **2.50 K** | **0.0%** |
+| `Iron-Pnictide-Chalcogenide` (`Ba0.6K0.4Fe2As2`, `FeSe`, `Fe`) | 18 | 3 (1) | `0.006732` | 3.00 K | **6.87 K** | **0.0%** |
+| `Polyhydride-Clathrates` (`LaH10` 170 GPa, `H3S` 200 GPa) | 19 | 2 (0) | `0.006926` | 13.55 K | **37.05 K** | **0.0%** |
+| `Covalent-Boride-Carbon-A15` (`MgB2`, `CaC6`, `Nb3Sn`) | 18 | 3 (0) | `0.007630` | 15.03 K | **16.53 K** | **0.0%** |
+| `Polar-Kagome-SimpleMetal` (`BKBO`, `LaOBiS2`, `CsV3Sb5`, `Cu`, `Au`) | 16 | 5 (2) | `0.007130` | 2.72 K | **1.68 K** | **0.0%** |
+| **Pooled Cross-Family Generalization (All 21 Systems)** | — | **21 (6)** | **`0.00706 ± 0.00031` (CV = 4.36%)** | **5.54 K (R² = 0.986)** | **9.40 K (R² = 0.955, ρ = 0.973)** | **0.0%** |
+
+* **Why 1 Global Parameter Beats a 4-Parameter Power Law**: Expanding α into α<sub>eff</sub> = α₀ (*E*<sub>F</sub>)<sup>*a*</sup> (*m*\*)<sup>*b*</sup> (ε)<sup>*c*</sup> introduces severe Jacobian collinearity with the existing microscopic kernel (`cond(JᵀJ) = 33.6`, pairwise column cosine similarity `0.789`), degrading out-of-family 6-Fold LOFO MAE from **9.57 K (1-parameter)** to **15.05 K (4-parameter overfitting, +57% worse)**.
+
 ---
 
 ## 5. Element-Agnostic Candidate Predictions (`Cu/Ni/Fe`-Free & Magnetic-4*f*-Free)
@@ -136,20 +156,20 @@ Apical Angle |  Approx P |  T_wg(z) | K_xy (meV) | K_z,in (meV) |   WMRI |   Pre
   <img src="./docs/assets/mp_discovery_candidates.png" alt="Element-Agnostic Materials Project Superconductor Candidates" width="94%">
 </p>
 
-### 5.1 List A: Falsifiable Existing-Crystal Candidates from Materials Project (`Mode B`)
+### 5.1 List A: Falsifiable Existing-Crystal Candidates from Materials Project (`Mode B` + Monte Carlo UQ)
 
-Generated reproducibly via [`scripts/discover_mp_candidates.py`](./scripts/discover_mp_candidates.py) and stored in [`data/predicted_candidates_mp.json`](./data/predicted_candidates_mp.json). Every crystal below exists in Materials Project with ***E*<sub>hull</sub> ≤ 28 meV/atom** (five directly on the 0.0 meV/atom convex hull), contains **zero Cu, Ni, Fe and zero magnetic 4*f* rare earths**, and specifies the experimental gating/doping route needed to unlock superfluid stiffness:
+Generated reproducibly via [`scripts/discover_mp_candidates.py`](./scripts/discover_mp_candidates.py) and stored in [`data/predicted_candidates_mp.json`](./data/predicted_candidates_mp.json). Every crystal below exists in Materials Project with ***E*<sub>hull</sub> ≤ 28 meV/atom** (five directly on the 0.0 meV/atom convex hull) and contains **zero Cu, Ni, Fe and zero magnetic 4*f* rare earths**. Because Mode B relies on structure-only electronic/dielectric priors (`±18–20%` log-normal uncertainty stacked with `±3.5%` LOFO α calibration uncertainty across *M* = 250 draws), each candidate reports its **posterior median *T*<sub>c</sub>, 95% credible interval `[P2.5, P97.5]`, superconducting probability *P*(*T*<sub>c</sub> > 1 K), liquid-nitrogen probability *P*(*T*<sub>c</sub> > 77 K), and primary uncertainty driver**:
 
-| MP ID | Formula | Spacegroup | Archetype | *E*<sub>hull</sub> | `WMRI` | Pair Scale *T*\* | Gated/Optimal Pred *T*<sub>c</sub> | Key Experimental Actionable |
-| :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
-| `mp-1078866` | `YB2C2` | `P4/mbm` | `Coaxial-Ring` | 0.0 meV | 2.97 | 71.6 K | **94.3 K** *(doped)* | Conjugated B₂C₂ ring sheet (intrinsic 3.6 K); hole-dope/gate off DOS pseudogap |
-| `mp-1066078` | `BiPt` | `P6_3/mmc` | `SOC-Locked` | 0.0 meV | 0.99 | 37.5 K | **39.3 K** *(QW)* | Confine in 2–4 UC quantum wells + electrostatic gating (*n*<sub>occ</sub> → 0.75) |
-| `mp-1218976` | `Sn2GeTe3` | `P-3m1` | `Polar-Slab` | 20.0 meV | 0.94 | 46.9 K | **36.4 K** *(gated)* | Layered polar telluride bilayer; carrier-dope or gate into metallic polar regime |
-| `mp-1883` | `SnTe` | `Fm-3m` | `Polar-Slab` | 0.0 meV | 1.30 | 46.5 K | **25.1 K** *(QW)* | Ferroelectric TCI (bulk In-doped 4.5 K); polar quantum-well confinement |
-| `mp-1218966` | `Sn3Te2Se` | `P-3m1` | `Polar-Slab` | 21.2 meV | 1.10 | 49.3 K | **22.4 K** *(gated)* | Mixed-chalcogen polar slab; carrier gating + mild epitaxial strain |
-| `mp-1218994` | `Sn(TePd3)2` | `I4mm` | `SOC-Locked` | 0.0 meV | 0.71 | 34.6 K | **17.8 K** | **Non-centrosymmetric polar Rashba-SOC telluride** on convex hull |
-| `mp-1216727` | `Tl9SnTe6` | `I4/mcm` | `SOC-Locked` | 0.0 meV | 0.68 | 20.2 K | **16.0 K** | Heavy-*Z* polar telluride cage; aliovalent hole doping |
-| `mp-1025070` | `YCo2B2C` | `I4/mmm` | `Linear-Bridge` | 27.7 meV | 0.16 | 4.7 K | **5.3 K** | Non-magnetic `ThCr2Si2`-type borocarbide relative of `YPd2B2C` |
+| MP ID | Formula | Spacegroup | Archetype | *E*<sub>hull</sub> | `WMRI` | Nominal *T*<sub>c</sub> | Mode-B Median & 95% CI | *P*(*T*<sub>c</sub> > 1 K) | *P*(*T*<sub>c</sub> > 77 K) | Top Uncertainty Driver / Actionable |
+| :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- | ---: | ---: | :--- |
+| `mp-1078866` | `YB2C2` | `P4/mbm` | `Coaxial-Ring` | 0.0 meV | 2.97 | **94.3 K** | **95.3 K** `[64.0, 132.4] K` | `100.0%` | **`82.4%`** | ε<sub>∞</sub> — Hole-dope/gate conjugated B₂C₂ sheet off pseudogap |
+| `mp-1066078` | `BiPt` | `P6_3/mmc` | `SOC-Locked` | 0.0 meV | 0.99 | **39.3 K** | **40.2 K** `[25.4, 57.1] K` | `100.0%` | `0.0%` | ε<sub>∞</sub> — 2–4 UC quantum-well confinement + gating (*n*<sub>occ</sub> → 0.75) |
+| `mp-1218976` | `Sn2GeTe3` | `P-3m1` | `Polar-Slab` | 20.0 meV | 0.94 | **36.4 K** | **35.4 K** `[22.1, 52.0] K` | `100.0%` | `0.0%` | ε<sub>∞</sub> — Carrier-gate layered polar telluride bilayer |
+| `mp-1883` | `SnTe` | `Fm-3m` | `Polar-Slab` | 0.0 meV | 1.30 | **25.1 K** | **25.2 K** `[15.5, 38.0] K` | `100.0%` | `0.0%` | ε<sub>∞</sub> — Polar quantum-well confinement (bulk In-doped: 4.5 K) |
+| `mp-1218966` | `Sn3Te2Se` | `P-3m1` | `Polar-Slab` | 21.2 meV | 1.10 | **22.4 K** | **22.2 K** `[13.6, 33.3] K` | `100.0%` | `0.0%` | ε<sub>∞</sub> — Mixed-chalcogen polar slab gating + mild strain |
+| `mp-1218994` | `Sn(TePd3)2` | `I4mm` | `SOC-Locked` | 0.0 meV | 0.71 | **17.8 K** | **17.4 K** `[8.0, 27.0] K` | `100.0%` | `0.0%` | ε<sub>∞</sub> — **Non-centrosymmetric Rashba-SOC telluride** on hull |
+| `mp-1216727` | `Tl9SnTe6` | `I4/mcm` | `SOC-Locked` | 0.0 meV | 0.68 | **16.0 K** | **15.2 K** `[9.6, 22.0] K` | `100.0%` | `0.0%` | ε<sub>∞</sub> — Heavy-*Z* polar telluride cage; hole doping |
+| `mp-1025070` | `YCo2B2C` | `I4/mmm` | `Linear-Bridge` | 27.7 meV | 0.16 | **5.3 K** | **5.5 K** `[0.0, 21.5] K` | `67.6%` | `0.0%` | *m*\*/m<sub>e</sub> — Near Mott threshold; measure band mass via ARPES/DFT |
 
 ### 5.2 List B: High-*T*<sub>c</sub> Engineered Microcavity Heterostructures (Theoretical Upper-Bound Designs)
 
@@ -181,8 +201,10 @@ python verify_all.py
 ```bash
 wvdm-sc benchmark      # 15-system literature-cited benchmark table
 wvdm-sc holdout        # 8-system untuned out-of-sample holdout validation
+wvdm-sc lofo           # 6-Fold Leave-One-Family-Out cross-validation across all 21 systems
+wvdm-sc sensitivity    # Parameter elasticity & 4-parameter collinearity / overfitting audit
 wvdm-sc angle-scan     # La3Ni2O7 apical bond-angle switching phase curve
-wvdm-sc predict --cif examples/cifs/03_YBa2Cu3O7_bilayer_cuprate.cif
+wvdm-sc predict --uncertainty --cif examples/cifs/03_YBa2Cu3O7_bilayer_cuprate.cif
 
 # Optional interactive Gradio web app:
 pip install gradio && python app.py
