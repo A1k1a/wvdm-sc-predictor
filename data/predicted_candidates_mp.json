@@ -26,6 +26,7 @@
       "lambda_ab0_nm": 170.6,
       "pairing_symmetry": "s-wave (Coaxial pi-Flux Toroidal Locking)",
       "cdw_risk_level": "Low (Thermodynamically & Dynamically Stable)",
+      "audit_caveat": "CAUTION (Mode-B 3D-Boron Overestimate Artifact): Experimental bulk YB2C2 exhibits Tc ~ 1.0 K (3.6 K with trace YC2; Sakai et al., 1982). Notice Pred Tc (94.3 K) > single-bond T* (71.6 K) because Mode-B feature_extractor classifies c = 3.56 A layered B2C2 sheets as an isotropic 3D Coaxial-Ring clathrate (same artifact seen on YB6 in blind_mode_b_20.json). Prioritize polar tellurides (Sn2GeTe3, Sn3Te2Se) and non-centrosymmetric Sn(TePd3)2 for DFPT follow-up.",
       "experimental_actionable": "Quantum-Well Confinement & Electrostatic Gating (carrier occupancy n_occ = 0.45): Extended de Broglie envelope (xi_env = 6.47 A) yields strong pair potential (T* = 71.6 K), but macroscopic superfluid stiffness is carrier-density limited. Confine within 2-4 unit-cell quantum wells and apply ionic-liquid gating or aliovalent doping (n_occ -> 0.75).",
       "uq_mode_b_median_tc_k": 95.3,
       "uq_mode_b_ci_95_k": [

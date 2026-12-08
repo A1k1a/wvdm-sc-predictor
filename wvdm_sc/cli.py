@@ -19,6 +19,7 @@ from .screening import MaterialsProjectScreener
 from .simulator import WvdMPhaseLockingSimulator
 from .validation_uq import (
     quantify_material_uncertainty,
+    run_holdout_antileakage_and_hyperparam_audit,
     run_lofo_cross_validation,
     run_sensitivity_identifiability_audit,
 )
@@ -90,12 +91,16 @@ def _run_suite_table(
 
 
 def cmd_benchmark(args: argparse.Namespace) -> int:
-    return _run_suite_table("WvdM-SC-Predictor v0.4 — Benchmark Set", get_canonical_benchmarks(), args)
+    return _run_suite_table(
+        "WvdM-SC-Predictor — 15-Entry Benchmark (13 Measured + 2 Theoretical Toy Constructs)",
+        get_canonical_benchmarks(),
+        args,
+    )
 
 
 def cmd_holdout(args: argparse.Namespace) -> int:
     return _run_suite_table(
-        "WvdM-SC-Predictor — Out-of-Sample Holdout Validation (Mode A)",
+        "WvdM-SC-Predictor — 8-System Holdout Validation (13 + 8 = 21 Measured Materials Total)",
         get_holdout_validation_set(),
         args,
     )
@@ -294,6 +299,56 @@ def cmd_sensitivity(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_audit_leakage(args: argparse.Namespace) -> int:
+    rep = run_holdout_antileakage_and_hyperparam_audit(
+        n_jitter_trials=args.trials,
+        device=args.device,
+        grid_size=(args.lx, args.lx, args.lz),
+        sweeps=args.sweeps,
+    )
+    print(
+        f"[Part 1/3: 8-Holdout ±{rep['jitter_sigma_pct']:.0f}% Simultaneous Input-Jitter Robustness "
+        f"(M={rep['jitter_n_trials']} trials, fixed alpha=0.00755)]"
+    )
+    print("-" * 100)
+    for r in rep["jitter_rows"]:
+        print(
+            f"{r['name']:<32} | Exp={r['exp_tc_k']:6.1f} K | Mode-A={r['mode_a_tc_k']:6.1f} K | "
+            f"Jitter Med={r['jitter_median_tc_k']:6.1f} K [P5={r['jitter_p5_k']:5.1f}, P95={r['jitter_p95_k']:5.1f}] K"
+        )
+    print("-" * 100)
+    print(
+        f"Jitter Summary: Median Spearman rho = {rep['jitter_median_spearman_rho']:.4f} "
+        f"(P5 = {rep['jitter_p5_spearman_rho']:.4f}) | Max FPR = {rep['jitter_max_fpr_pct']:.1f}% | "
+        f"Median SC-Only MAE = {rep['jitter_median_sc_only_mae_k']:.2f} K\n"
+    )
+
+    print("[Part 2/3: 8-Holdout Zero-Literature-Electronic-Parameter Ablation (Generic Species Priors Only)]")
+    print("-" * 100)
+    for r in rep["prior_ablation_rows"]:
+        print(
+            f"{r['name']:<32} | Priors(m*={r['prior_m_eff']:.2f}, EF={r['prior_ef_ev']:.2f}, eps={r['prior_eps']:.1f}) | "
+            f"Prior-Only={r['prior_only_tc_k']:6.1f} K | Exp={r['exp_tc_k']:6.1f} K"
+        )
+    pm = rep["prior_ablation_metrics"]
+    print("-" * 100)
+    print(
+        f"Prior-Only Holdout Summary: FPR = {pm['false_positive_rate_pct']:.1f}% | "
+        f"FNR = {pm['false_negative_rate_pct']:.1f}% | Balanced Acc = {pm['balanced_accuracy_pct']:.1f}% | "
+        f"Spearman rho = {pm['spearman_rho']:.4f}\n"
+    )
+
+    print("[Part 3/3: Fixed Constitutive Hyperparameter Perturbation Matrix Across All 21 Measured Systems]")
+    print("-" * 100)
+    for r in rep["hyperparameter_perturbation_rows"]:
+        print(
+            f"{r['perturbation']:<50} | FPR={r['fpr_pct']:4.1f}% | R^2={r['r2_score']:.4f} | "
+            f"All MAE={r['all_mae_k']:5.2f} K | SC-Only MAE={r['sc_only_mae_k']:5.2f} K"
+        )
+    print("-" * 100)
+    return 0
+
+
 def cmd_screen(args: argparse.Namespace) -> int:
     screener = MaterialsProjectScreener(device=args.device)
     reports = screener.screen_pure_wvdm_candidates(
@@ -360,6 +415,16 @@ def main(argv: List[str] = None) -> int:
 
     p_sens = sub.add_parser("sensitivity", help="Run parameter sensitivity & 4-param collinearity audit")
     p_sens.set_defaults(func=cmd_sensitivity)
+
+    p_aud = sub.add_parser(
+        "audit-leakage",
+        help="Run 8-holdout ±15% input-jitter test, zero-literature-param ablation & hyperparameter perturbation matrix",
+    )
+    p_aud.add_argument("--trials", type=int, default=100)
+    p_aud.add_argument("--lx", type=int, default=14)
+    p_aud.add_argument("--lz", type=int, default=10)
+    p_aud.add_argument("--sweeps", type=int, default=110)
+    p_aud.set_defaults(func=cmd_audit_leakage)
 
     p_scr = sub.add_parser("screen", help="Element-agnostic Pure-WvdM Materials Project discovery scan")
     p_scr.add_argument(

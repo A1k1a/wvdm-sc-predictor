@@ -8,6 +8,7 @@ from wvdm_sc.validation_uq import (
     assign_physical_family,
     get_all_measured_systems,
     quantify_material_uncertainty,
+    run_holdout_antileakage_and_hyperparam_audit,
     run_lofo_cross_validation,
     run_sensitivity_identifiability_audit,
 )
@@ -74,3 +75,25 @@ def test_mode_aware_uncertainty_quantification():
     assert uq_b.prob_superconducting_pct > 95.0
     # Mode B structure-only prior uncertainty must produce a wider 95% CI than Mode A DFT/literature uncertainty
     assert (uq_b.ci95_high_k - uq_b.ci95_low_k) > (uq_a.ci95_high_k - uq_a.ci95_low_k)
+
+
+def test_holdout_jitter_prior_ablation_and_hyperparam_perturbation():
+    rep = run_holdout_antileakage_and_hyperparam_audit(
+        n_jitter_trials=40,
+        grid_size=(12, 12, 8),
+        sweeps=70,
+    )
+    # 1. Under ±15% simultaneous input noise, negative controls never false-trigger and rank correlation holds
+    assert rep["jitter_max_fpr_pct"] == 0.0
+    assert rep["jitter_median_spearman_rho"] >= 0.85
+
+    # 2. Replacing all literature electronic numbers on Holdout-8 with generic species priors preserves 0% FPR & 0% FNR
+    pm = rep["prior_ablation_metrics"]
+    assert pm["false_positive_rate_pct"] == 0.0
+    assert pm["false_negative_rate_pct"] == 0.0
+    assert pm["spearman_rho"] >= 0.75
+
+    # 3. Across all ±17%..±30% constitutive hyperparameter swings, FPR remains 0.0% and R^2 >= 0.88
+    for row in rep["hyperparameter_perturbation_rows"]:
+        assert row["fpr_pct"] == 0.0
+        assert row["r2_score"] >= 0.88

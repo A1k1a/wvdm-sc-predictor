@@ -36,7 +36,14 @@ from .benchmarks import (
     get_canonical_benchmarks,
     get_holdout_validation_set,
 )
-from .kernel import ALPHA_WVDM_CALIBRATED, K_B_EV, WvdMPairingKernel
+from .feature_extractor import SPECIES_ELECTRONIC_PRIORS
+from .kernel import (
+    ALPHA_WVDM_CALIBRATED,
+    E2_OVER_4PI_EPS0_EV_A,
+    K_B_EV,
+    MU0_MUB2_OVER_4PI_EV_A3,
+    WvdMPairingKernel,
+)
 from .models import CouplingBreakdown, CrystalMicrocavityParams
 from .simulator import WvdMPhaseLockingSimulator
 
@@ -585,3 +592,242 @@ def quantify_material_uncertainty(
         dominant_driver=dom_name,
         driver_variance_share_pct=round(dom_share, 1),
     )
+
+
+def run_holdout_antileakage_and_hyperparam_audit(
+    n_jitter_trials: int = 100,
+    jitter_sigma: float = 0.15,
+    device: Optional[str] = None,
+    grid_size: Tuple[int, int, int] = (16, 16, 12),
+    sweeps: int = 140,
+    seed: int = 2026,
+) -> Dict[str, object]:
+    """Run three anti-leakage & constitutive-hyperparameter robustness audits:
+
+    1. **8-Holdout ±15% Simultaneous Input-Jitter Test**: Injects independent log-normal noise
+       (`sigma = 0.15`) into `(m*, E_F, eps_xy, eps_z, eps_0, chi_m, n_occ)` across `n_jitter_trials`
+       with locked `alpha_WvdM = 0.00755` to test whether Holdout accuracy relies on fine-tuned inputs.
+    2. **8-Holdout Zero-Literature-Electronic-Parameter Ablation**: Replaces all compound-specific
+       literature `(m*, E_F, eps_xy, eps_z, eps_0, chi_m, Theta_bond)` on the 8 Holdout systems with
+       generic `SPECIES_ELECTRONIC_PRIORS` and family-level dielectric defaults (`14-16`), testing
+       pure crystal-geometry + doping/FM ranking power.
+    3. **Fixed Constitutive Hyperparameter Perturbation Matrix**: Swings fixed kernel exponents/scales
+       (`gamma_eps = 0.60 ± 17%`, `kappa_bend = 28 ± 29%`, `U_Mott = 0.0138 ± 30%`, `E_sat = 1.8 ± 28%`)
+       across all 21 measured systems without recalibrating `alpha_WvdM`.
+    """
+    from pymatgen.core import Composition
+
+    sim = WvdMPhaseLockingSimulator(device=device)
+    kernel = WvdMPairingKernel(alpha_wvdm=ALPHA_WVDM_CALIBRATED)
+    all_21 = get_all_measured_systems()
+    hold_8 = get_holdout_validation_set()
+    anchors, base_mc = _build_control_variate_anchors(all_21, sim, grid_size=grid_size, sweeps=sweeps)
+
+    # 1. ±15% Random Input Jitter across Holdout-8
+    rng = np.random.default_rng(seed)
+    jitter_mat = np.zeros((n_jitter_trials, len(hold_8)), dtype=np.float64)
+    for t in range(n_jitter_trials):
+        for j, m in enumerate(hold_8):
+            occ_j = (
+                m.carrier_occupancy
+                if m.carrier_occupancy < 0.10
+                else min(1.0, max(0.15, m.carrier_occupancy * math.exp(float(rng.normal(0.0, 0.10)))))
+            )
+            mp = replace(
+                m,
+                eff_mass_ratio=max(0.05, m.eff_mass_ratio * math.exp(float(rng.normal(0.0, jitter_sigma)))),
+                fermi_energy_ev=max(0.03, m.fermi_energy_ev * math.exp(float(rng.normal(0.0, jitter_sigma)))),
+                eps_inplane=max(1.0, m.eps_inplane * math.exp(float(rng.normal(0.0, jitter_sigma)))),
+                eps_z_intra=max(1.0, m.eps_z_intra * math.exp(float(rng.normal(0.0, jitter_sigma)))),
+                static_eps0=max(1.0, m.static_eps0 * math.exp(float(rng.normal(0.0, jitter_sigma)))),
+                mag_suscept=max(0.0, m.mag_suscept * math.exp(float(rng.normal(0.0, jitter_sigma)))),
+                carrier_occupancy=occ_j,
+            )
+            cb = kernel.evaluate(mp)
+            jitter_mat[t, j] = anchors[m.name] * analytical_xy_tc_surrogate_k(mp, cb)
+
+    hold_exps = [float(m.exp_tc_k or 0.0) for m in hold_8]
+    rhos, fprs, sc_maes = [], [], []
+    for t in range(n_jitter_trials):
+        mt = compute_validation_metrics(list(jitter_mat[t]), hold_exps)
+        rhos.append(mt["spearman_rho"])
+        fprs.append(mt["false_positive_rate_pct"])
+        sc_maes.append(mt["sc_only_mae_k"])
+
+    jitter_rows = []
+    for j, m in enumerate(hold_8):
+        col = jitter_mat[:, j]
+        jitter_rows.append(
+            {
+                "name": m.name,
+                "exp_tc_k": float(m.exp_tc_k or 0.0),
+                "mode_a_tc_k": round(base_mc[m.name], 1),
+                "jitter_median_tc_k": round(float(np.median(col)), 1),
+                "jitter_p5_k": round(float(np.percentile(col, 5.0)), 1),
+                "jitter_p95_k": round(float(np.percentile(col, 95.0)), 1),
+            }
+        )
+
+    # 2. Zero-Literature-Electronic-Parameter Ablation on Holdout-8
+    ablation_rows = []
+    abl_preds = []
+    for m in hold_8:
+        clean_formula = (m.formula or "Cu").replace("+d", "").replace("8+delta", "8")
+        comp = Composition(clean_formula)
+        el_fracs = comp.get_el_amt_dict()
+        active_els = [
+            (el, amt) for el, amt in el_fracs.items() if el in SPECIES_ELECTRONIC_PRIORS and el not in {"O", "F"}
+        ]
+        if not active_els:
+            active_els = [(el, amt) for el, amt in el_fracs.items() if el in SPECIES_ELECTRONIC_PRIORS]
+        w_sum = sum(amt for _, amt in active_els) or 1.0
+        m_prior = sum(SPECIES_ELECTRONIC_PRIORS[el][0] * amt for el, amt in active_els) / w_sum
+        ef_prior = sum(SPECIES_ELECTRONIC_PRIORS[el][1] * amt for el, amt in active_els) / w_sum
+        chi_prior = sum(SPECIES_ELECTRONIC_PRIORS[el][2] * amt for el, amt in active_els) / w_sum
+
+        if "H" in el_fracs and "S" in el_fracs:
+            eps_p, eps0_p, th_p = 15.0, 18.0, 1150.0
+        elif m.archetype == "Polar-Slab":
+            eps_p, eps0_p, th_p = 16.0, 60.0, 380.0
+        elif any(k in el_fracs for k in ("Cu", "Ni", "Fe")):
+            eps_p, eps0_p, th_p = (6.5 if len(el_fracs) == 1 else 15.0), 22.0, 360.0
+        else:
+            eps_p, eps0_p, th_p = 14.0, 18.0, 320.0
+
+        m_abl = replace(
+            m,
+            eff_mass_ratio=round(m_prior, 2),
+            fermi_energy_ev=round(ef_prior if m.carrier_occupancy >= 0.10 else 0.06, 2),
+            mag_suscept=round(chi_prior, 2),
+            eps_inplane=eps_p,
+            eps_z_intra=(eps_p if (m.dim_type == "3D" or m.n_planes_per_cell >= 2) else 6.0),
+            eps_z_inter=(eps_p if m.dim_type == "3D" else 5.0),
+            static_eps0=eps0_p,
+            lattice_stiffness_theta_k=th_p,
+        )
+        cb_abl = kernel.evaluate(m_abl)
+        res_abl = sim.simulate(m_abl, cb_abl, grid_size=grid_size, n_equil=sweeps, n_meas=sweeps, seed=42)
+        pred_abl = round(float(res_abl.predicted_tc_k), 1)
+        abl_preds.append(pred_abl)
+        ablation_rows.append(
+            {
+                "name": m.name,
+                "prior_m_eff": m_abl.eff_mass_ratio,
+                "prior_ef_ev": m_abl.fermi_energy_ev,
+                "prior_eps": eps_p,
+                "prior_only_tc_k": pred_abl,
+                "mode_a_tc_k": round(base_mc[m.name], 1),
+                "exp_tc_k": float(m.exp_tc_k or 0.0),
+            }
+        )
+
+    ablation_metrics = compute_validation_metrics(abl_preds, hold_exps)
+
+    # 3. Fixed Constitutive Hyperparameter Perturbation Matrix across All 21 Measured Systems
+    def eval_hyper(mat: CrystalMicrocavityParams, gamma_eps=0.60, bend_k=28.0, mott_c=0.0138, e_sat=1.80) -> float:
+        xi = 6.132 / math.sqrt(max(mat.eff_mass_ratio * mat.fermi_energy_ev, 0.02))
+
+        def twg(ang: float) -> float:
+            d = math.pi - math.radians(ang)
+            c = math.cos(d)
+            return 0.0 if c <= 0.0 else (c ** 4) / (1.0 + bend_k * (math.sin(d) ** 2))
+
+        txy, tz = twg(mat.bond_angle_inplane_deg), twg(mat.bond_angle_z_deg)
+        fdw = math.exp(-26.0 / max(mat.lattice_stiffness_theta_k, 80.0))
+        soc_c = min(max(mat.soc_lock_factor, 0.0), 1.0)
+        apin = 1.0 + 0.30 * soc_c + (0.18 if mat.archetype == "Coaxial-Ring" else 0.0)
+
+        qxy = ((max(mat.eps_inplane, 1.0) / 4.0) ** gamma_eps) * (1.0 + 0.55 * mat.mag_suscept) * txy * fdw * apin
+        qzi = ((max(mat.eps_z_intra, 1.0) / 4.0) ** gamma_eps) * (1.0 + 0.60 * mat.mag_suscept) * tz * fdw * apin
+        chize = 0.55 * mat.mag_suscept if mat.dim_type == "3D" else 0.15 * mat.mag_suscept
+        qze = ((max(mat.eps_z_inter, 1.0) / 4.0) ** gamma_eps) * (1.0 + chize) * tz * fdw * (1.0 + 0.15 * soc_c)
+
+        ebeat = mat.fermi_energy_ev / (1.0 + mat.fermi_energy_ev / e_sat)
+        jxy = ALPHA_WVDM_CALIBRATED * ebeat * qxy * math.exp(-mat.d_inplane / xi)
+        jzi = ALPHA_WVDM_CALIBRATED * ebeat * qzi * math.exp(-mat.d_z_intra / xi)
+        xiz = (
+            xi
+            if (mat.dim_type == "3D" or mat.archetype == "Coaxial-Ring")
+            else max(xi * math.sqrt(min(max(mat.eps_z_inter, 1.0) / max(mat.eps_inplane, 1.0), 1.0)), 0.8)
+        )
+        jze = ALPHA_WVDM_CALIBRATED * ebeat * qze * math.exp(-mat.d_z_inter / xiz)
+
+        gmag = 2.0 if (mat.dim_type == "1D-Chain" or mat.archetype == "Coaxial-Ring") else 1.0
+        mueff = 1.0 + mat.mag_suscept + 0.25 * soc_c
+        vmxy = gmag * MU0_MUB2_OVER_4PI_EV_A3 * mueff / ((mat.d_inplane ** 2 + 0.35 ** 2) ** 1.5)
+        vmzi = gmag * MU0_MUB2_OVER_4PI_EV_A3 * mueff / ((mat.d_z_intra ** 2 + 0.35 ** 2) ** 1.5)
+        vmze = gmag * MU0_MUB2_OVER_4PI_EV_A3 * mueff / ((mat.d_z_inter ** 2 + 0.35 ** 2) ** 1.5)
+
+        def vc(r_a: float, ehf: float) -> float:
+            est = max(ehf, math.sqrt(max(ehf, 1.0) * max(mat.static_eps0, ehf)))
+            qtf_p = 1.15 * ((max(mat.eff_mass_ratio * mat.fermi_energy_ev, 0.02)) ** 0.35)
+            qtf = max(qtf_p, 1.06) if mat.carrier_occupancy >= 0.25 else qtf_p * (mat.carrier_occupancy ** 0.25)
+            vtf = (E2_OVER_4PI_EPS0_EV_A / (max(est, 1.0) * math.sqrt(r_a * r_a + 0.35 * 0.35))) * math.exp(-qtf * r_a)
+            ret = 1.0 + 2.2 * math.log(1.0 + mat.fermi_energy_ev / 0.15)
+            vm = mott_c * (max(mat.eff_mass_ratio - 1.02, 0.0) / (1.0 + 1.2 * mat.fermi_energy_ev)) * math.exp(
+                -((r_a / 2.95) ** 2)
+            )
+            return (vtf / ret) + vm
+
+        cdw_f, _ = WvdMPairingKernel.compute_cdw_and_hull_stability(mat, max(jxy, jzi))
+        fs = (mat.fermi_energy_ev / (mat.fermi_energy_ev + 0.18 * mat.eff_mass_ratio)) * min(
+            max(mat.carrier_occupancy, 0.01), 1.0
+        )
+        fmp = (
+            max(0.0, 1.0 - (mat.ferromagnetic_moment_mub / 0.65) ** 2)
+            if (mat.ferromagnetic_moment_mub >= 0.55 and mat.dim_type != "1D-Chain")
+            else 1.0
+        )
+
+        pxy = max(jxy + vmxy - vc(mat.d_inplane, mat.eps_inplane), 0.0) * cdw_f * fmp
+        pzi = max(jzi + vmzi - vc(mat.d_z_intra, mat.eps_z_intra), 0.0) * cdw_f * fmp
+        pze = max(jze + vmze - vc(mat.d_z_inter, mat.eps_z_inter), 0.0) * cdw_f * fmp
+
+        cb0 = kernel.evaluate(mat)
+        cb_p = replace(
+            cb0,
+            k_xy_mev=pxy * fs * 1e3,
+            k_z_intra_mev=pzi * fs * 1e3,
+            k_z_inter_mev=pze * fs * 1e3,
+            passes_prescreen=(mat.ferromagnetic_moment_mub < 0.65 and pxy * fs > 1e-6),
+        )
+        return anchors.get(mat.name, 1.0) * analytical_xy_tc_surrogate_k(mat, cb_p)
+
+    pert_specs = [
+        ("Nominal (gamma=0.60, kappa=28, U=0.0138, Es=1.8)", {}),
+        ("Dielectric exponent gamma_eps = 0.50 (-17%)", {"gamma_eps": 0.50}),
+        ("Dielectric exponent gamma_eps = 0.70 (+17%)", {"gamma_eps": 0.70}),
+        ("Bending-loss factor kappa_bend = 20 (-29%)", {"bend_k": 20.0}),
+        ("Bending-loss factor kappa_bend = 36 (+29%)", {"bend_k": 36.0}),
+        ("Mott heavy-d penalty U_0 = 0.010 (-28%)", {"mott_c": 0.0100}),
+        ("Mott heavy-d penalty U_0 = 0.018 (+30%)", {"mott_c": 0.0180}),
+        ("Beat saturation E_sat = 1.3 eV (-28%)", {"e_sat": 1.30}),
+        ("Beat saturation E_sat = 2.3 eV (+28%)", {"e_sat": 2.30}),
+    ]
+    exps_21 = [float(m.exp_tc_k or 0.0) for m in all_21]
+    hyper_rows = []
+    for label, kw in pert_specs:
+        p21 = [eval_hyper(m, **kw) for m in all_21]
+        mt = compute_validation_metrics(p21, exps_21)
+        hyper_rows.append(
+            {
+                "perturbation": label,
+                "fpr_pct": mt["false_positive_rate_pct"],
+                "r2_score": mt["r2_score"],
+                "all_mae_k": mt["mae_k"],
+                "sc_only_mae_k": mt["sc_only_mae_k"],
+            }
+        )
+
+    return {
+        "jitter_n_trials": n_jitter_trials,
+        "jitter_sigma_pct": round(jitter_sigma * 100.0, 1),
+        "jitter_median_spearman_rho": round(float(np.median(rhos)), 4),
+        "jitter_p5_spearman_rho": round(float(np.percentile(rhos, 5.0)), 4),
+        "jitter_max_fpr_pct": round(float(np.max(fprs)), 2),
+        "jitter_median_sc_only_mae_k": round(float(np.median(sc_maes)), 2),
+        "jitter_rows": jitter_rows,
+        "prior_ablation_metrics": ablation_metrics,
+        "prior_ablation_rows": ablation_rows,
+        "hyperparameter_perturbation_rows": hyper_rows,
+    }

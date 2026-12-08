@@ -15,6 +15,7 @@ from .validation_uq import (
     LOFOFoldResult,
     UncertaintySummary,
     quantify_material_uncertainty,
+    run_holdout_antileakage_and_hyperparam_audit,
     run_lofo_cross_validation,
     run_sensitivity_identifiability_audit,
 )
@@ -31,6 +32,7 @@ __all__ = [
     "UncertaintySummary",
     "run_lofo_cross_validation",
     "run_sensitivity_identifiability_audit",
+    "run_holdout_antileakage_and_hyperparam_audit",
     "quantify_material_uncertainty",
 ]
-__version__ = "0.6.0"
+__version__ = "0.7.0"

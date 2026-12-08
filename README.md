@@ -4,14 +4,14 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24954184.svg)](https://doi.org/10.5281/zenodo.24954184)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/A1k1a/wvdm-sc-predictor/blob/main/notebooks/wvdm_interactive_quickstart.ipynb)
 [![Gradio Web UI](https://img.shields.io/badge/Gradio-Interactive%20Demo-FF7C00.svg)](./app.py)
-[![Preprint PDF](https://img.shields.io/badge/Paper-7--Page%20PDF%20%26%20LaTeX-B31B1B.svg)](./paper/wvdm_superconductivity_paper.pdf)
+[![Preprint PDF](https://img.shields.io/badge/Paper-PDF%20%26%20LaTeX-B31B1B.svg)](./paper/wvdm_superconductivity_paper.pdf)
 [![Release](https://img.shields.io/github/v/release/A1k1a/wvdm-sc-predictor?color=2ea44f)](https://github.com/A1k1a/wvdm-sc-predictor/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Backend: PyTorch GPU/CPU](https://img.shields.io/badge/PyTorch-CUDA%20%7C%20CPU-EE4C2C.svg)](./wvdm_sc/simulator.py)
 
 **A Heuristic Multi-Scale Electromagnetic Microcavity & 3D Anisotropic XY Phase-Stiffness Engine for Predicting Superconducting Critical Temperatures (*T*<sub>c</sub>) and Dual-Axis London Penetration Depths**
 
-[**Read the 7-Page Academic Paper (PDF)**](./paper/wvdm_superconductivity_paper.pdf) · [**Try 1-Click in Google Colab**](https://colab.research.google.com/github/A1k1a/wvdm-sc-predictor/blob/main/notebooks/wvdm_interactive_quickstart.ipynb) · [**Launch Interactive Gradio App (`app.py`)**](./app.py) · [**Full Physics Manual**](./docs/PRINCIPLES_AND_MANUAL.md)
+[**Read the Academic Preprint (PDF)**](./paper/wvdm_superconductivity_paper.pdf) · [**Try 1-Click in Google Colab**](https://colab.research.google.com/github/A1k1a/wvdm-sc-predictor/blob/main/notebooks/wvdm_interactive_quickstart.ipynb) · [**Launch Interactive Gradio App (`app.py`)**](./app.py) · [**Full Physics Manual**](./docs/PRINCIPLES_AND_MANUAL.md)
 
 <p align="center">
   <img src="./docs/assets/hero_parity_and_switch.png" alt="Single-Parameter Tc Parity Across 21 Systems and La3Ni2O7 Apical Bond-Angle Phase Switch" width="100%">
@@ -95,7 +95,9 @@ To prevent conflating literature-parameter regression with structure-only discov
 
 ---
 
-## 4. Quantitative Validation Suite (`Mode A`)
+## 4. Quantitative Validation Suite (`Mode A`: 13 + 8 = 21 Measured Systems)
+
+> **Dataset Accounting (`21 Measured + 2 Toy Constructs = 23 Total JSON Entries`)**: [`data/benchmarks.json`](./data/benchmarks.json) contains **15 entries** = **13 experimentally measured materials** + **2 unmeasured theoretical upper-bound toy constructs** (discussed separately in Section 5.2). Combined with the **8 experimentally measured holdout materials** in [`data/holdout_validation.json`](./data/holdout_validation.json), all statistical validation metrics (`R²`, `MAE`, `SC-Only MAE`, `6-Fold LOFO`) are evaluated across the **13 + 8 = 21 measured materials** (15 superconductors + 6 zero-*T*<sub>c</sub> negative controls).
 
 ### 4.1 Calibration & Cross-Family Regression Set (`wvdm-sc benchmark`)
 
@@ -194,6 +196,14 @@ What happens when we strip away **all** literature/DFT electronic inputs (`Mode 
 3. **Unrecorded Magnetic / SDW Instabilities (`SrRuO3`, undoped `BaFe2As2`, `LaFeAsO`)**: Room-temperature `.cif` files lack ferromagnetic moments and low-temperature SDW gapping; spin-polarized DFT magnetization checks are mandatory.
 4. **Orbital Symmetry (*e*<sub>g</sub> σ vs. *t*<sub>2g</sub> π in `SrVO3`)**: 180° *M*–O–*M* geometry is a *necessary* waveguide condition, not a *sufficient* substitute for *e*<sub>g</sub>/*p*<sub>σ</sub> band hybridization.
 
+### 4.6 Holdout Anti-Leakage Audit & Fixed-Hyperparameter Perturbation (`wvdm-sc audit-leakage`)
+
+To verify that `Mode A` holdout accuracy (`R² = 0.96`, `SC-Only MAE = 11.7 K`) does **not** stem from fine-tuning literature input decimals or fragile constitutive exponents, `wvdm-sc audit-leakage` runs three automated tests:
+
+1. **`±15%` Simultaneous Input-Jitter Robustness (`M = 100` Monte Carlo Trials on All 8 Holdout Systems)**: Injecting independent `±15%` log-normal noise simultaneously into (*m*\*, *E*<sub>F</sub>, ε<sub>xy</sub>, ε<sub>z</sub>, ε₀, χ<sub>m</sub>, *n*<sub>occ</sub>) with locked `α_WvdM = 0.00755` yields **`Max FPR = 0.0%`** across all 100 trials and **median Spearman ρ = 0.925** (`[P5: 0.874, P95: 1.000]`): `Fe / La2CuO4 / La2NiO4 → 0.0 K [0, 0] K`, `Ba0.6K0.4Fe2As2 → 32.8 K [14.9, 53.7] K`, `Ba0.6K0.4BiO3 → 40.0 K [27.0, 51.9] K`, `Bi-2212 → 76.7 K [47.3, 116.3] K`, and `H3S (200 GPa) → 185.3 K [127.3, 236.3] K`.
+2. **Zero-Literature-Electronic-Parameter Ablation on Holdout-8**: Deleting **all** compound-specific literature (*m*\*, *E*<sub>F</sub>, ε<sub>xy</sub>, ε<sub>z</sub>, ε₀, χ<sub>m</sub>, Θ<sub>bond</sub>) values on the 8 Holdout materials and replacing them uniformly with generic `SPECIES_ELECTRONIC_PRIORS` + family dielectric defaults (`14–16`) preserves **`100.0%` Balanced Accuracy (`FPR = 0.0%`, `FNR = 0.0%`)** and **`Spearman ρ = 0.825`**: `Ba0.6K0.4BiO3` (`Prior-Only 41.8 K` vs. `Exp 31.0 K`), `Bi-2212` (`89.5 K` vs. `Exp 91.0 K`), and `H3S` (`165.8 K` vs. `Exp 203.0 K`) land directly in their true temperature regimes without a single hand-curated electronic parameter (while `Nb3Sn` jumps to `108.8 K` vs. `18.3 K` when its flat-band A15 mass `3.2 m_e` is replaced by generic `1.47 m_e`, reflecting the absence of a phonon Debye amplitude ceiling in non-magnetic intermetallics).
+3. **Constitutive Hyperparameter Perturbation Matrix (`±17%` to `±30%` Swings Across All 21 Measured Systems)**: Swinging `γ_eps = 0.60 → [0.50, 0.70]`, `κ_bend = 28 → [20, 36]`, `U_Mott = 0.0138 → [0.010, 0.018] eV`, and `E_sat = 1.8 → [1.3, 2.3] eV` *without* recalibrating `α_WvdM` maintains **`FPR = 0.0%` across 9/9 configurations** and **`R² = 0.905–0.986`** (`SC-Only MAE = 7.8–9.2 K` under `±29%` bending-loss or `±30%` Mott-penalty perturbations).
+
 ---
 
 ## 5. Element-Agnostic Candidate Predictions (`Cu/Ni/Fe`-Free & Magnetic-4*f*-Free)
@@ -208,7 +218,7 @@ Generated reproducibly via [`scripts/discover_mp_candidates.py`](./scripts/disco
 
 | MP ID | Formula | Spacegroup | Archetype | *E*<sub>hull</sub> | `WMRI` | Nominal *T*<sub>c</sub> | Mode-B Median & 95% CI | *P*(*T*<sub>c</sub> > 1 K) | *P*(*T*<sub>c</sub> > 77 K) | Top Uncertainty Driver / Actionable |
 | :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- | ---: | ---: | :--- |
-| `mp-1078866` | `YB2C2` | `P4/mbm` | `Coaxial-Ring` | 0.0 meV | 2.97 | **94.3 K** | **95.3 K** `[64.0, 132.4] K` | `100.0%` | **`82.4%`** | ε<sub>∞</sub> — Hole-dope/gate conjugated B₂C₂ sheet off pseudogap |
+| `mp-1078866` | `YB2C2` ⚠️ | `P4/mbm` | `Coaxial-Ring` | 0.0 meV | 2.97 | **94.3 K** ⚠️ | **95.3 K** `[64.0, 132.4] K` | `100.0%` | `82.4%` ⚠️ | **Audited Overestimate Artifact** (see note below; bulk `YB2C2` is ~1.0–3.6 K) |
 | `mp-1066078` | `BiPt` | `P6_3/mmc` | `SOC-Locked` | 0.0 meV | 0.99 | **39.3 K** | **40.2 K** `[25.4, 57.1] K` | `100.0%` | `0.0%` | ε<sub>∞</sub> — 2–4 UC quantum-well confinement + gating (*n*<sub>occ</sub> → 0.75) |
 | `mp-1218976` | `Sn2GeTe3` | `P-3m1` | `Polar-Slab` | 20.0 meV | 0.94 | **36.4 K** | **35.4 K** `[22.1, 52.0] K` | `100.0%` | `0.0%` | ε<sub>∞</sub> — Carrier-gate layered polar telluride bilayer |
 | `mp-1883` | `SnTe` | `Fm-3m` | `Polar-Slab` | 0.0 meV | 1.30 | **25.1 K** | **25.2 K** `[15.5, 38.0] K` | `100.0%` | `0.0%` | ε<sub>∞</sub> — Polar quantum-well confinement (bulk In-doped: 4.5 K) |
@@ -216,6 +226,9 @@ Generated reproducibly via [`scripts/discover_mp_candidates.py`](./scripts/disco
 | `mp-1218994` | `Sn(TePd3)2` | `I4mm` | `SOC-Locked` | 0.0 meV | 0.71 | **17.8 K** | **17.4 K** `[8.0, 27.0] K` | `100.0%` | `0.0%` | ε<sub>∞</sub> — **Non-centrosymmetric Rashba-SOC telluride** on hull |
 | `mp-1216727` | `Tl9SnTe6` | `I4/mcm` | `SOC-Locked` | 0.0 meV | 0.68 | **16.0 K** | **15.2 K** `[9.6, 22.0] K` | `100.0%` | `0.0%` | ε<sub>∞</sub> — Heavy-*Z* polar telluride cage; hole doping |
 | `mp-1025070` | `YCo2B2C` | `I4/mmm` | `Linear-Bridge` | 27.7 meV | 0.16 | **5.3 K** | **5.5 K** `[0.0, 21.5] K` | `67.6%` | `0.0%` | *m*\*/m<sub>e</sub> — Near Mott threshold; measure band mass via ARPES/DFT |
+
+> [!NOTE]
+> **Pre-DFT Self-Audit on `YB2C2` (`mp-1078866`)**: We retain `YB2C2` in the raw Mode-B scan output for reproducibility, but explicitly flag its `94.3 K` prediction as a **diagnosed Mode-B 3D-boron overestimation artifact**: experimental stoichiometric bulk `YB2C2` exhibits *T*<sub>c</sub> ≈ 1.0 K (3.6 K with trace `YC2`; Sakai et al., 1982), and `Pred Tc (94.3 K) > single-bond T* (71.6 K)` occurs because `feature_extractor.py` classifies short-*c* (`3.56 Å`) layered B₂C₂ sheets as an isotropic 3D `Coaxial-Ring` clathrate (the exact same artifact identified on `YB6` in Section 4.5). **Recommended clean targets for first-principles DFPT follow-up** are the dual-mode polar telluride slabs (`Sn2GeTe3` `mp-1218976`, `Sn3Te2Se` `mp-1218966`) and non-centrosymmetric *I4mm* Rashba-SOC `Sn(TePd3)2` (`mp-1218994`).
 
 ### 5.2 List B: Theoretical Upper-Bound Microcavity Toy Constructs (Unverified Extrapolations)
 
@@ -252,6 +265,7 @@ wvdm-sc benchmark      # 15-system literature-cited benchmark table (All & SC-On
 wvdm-sc holdout        # 8-system untuned out-of-sample holdout validation (All & SC-Only MAE)
 wvdm-sc lofo           # 6-Fold Leave-One-Family-Out cross-validation across all 21 systems
 wvdm-sc sensitivity    # Parameter elasticity & 4-parameter collinearity / overfitting audit
+wvdm-sc audit-leakage  # 8-holdout ±15% input-jitter, prior-only ablation & hyperparameter perturbation
 wvdm-sc blind-cif      # 20-material locked-code pure-CIF (Mode B) adversarial blind stress test
 wvdm-sc angle-scan     # La3Ni2O7 apical bond-angle switching phase curve
 wvdm-sc predict --uncertainty --cif examples/cifs/03_YBa2Cu3O7_bilayer_cuprate.cif
