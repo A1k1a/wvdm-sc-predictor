@@ -60,6 +60,9 @@ def test_refilled_sections_from_archived_spectrum():
     base = read("cold20")
     for mesh in (28, 36):
         result = read(f"tetra{mesh}")
+        assert result["L_energy_check_ev"]
+        np.testing.assert_allclose(result["L_energy_check_ev"], base["L_minus_mu_ev"]+base["scf_mu_ev"],
+                                   rtol=0, atol=1e-5)
         shift = result["mu_ev"]-base["scf_mu_ev"]
         assert shift == pytest.approx(result["shift_ev"])
         e = np.array(base["sixth_band_minus_mu_ev"])-shift

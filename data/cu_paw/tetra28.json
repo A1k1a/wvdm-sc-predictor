@@ -2,6 +2,9 @@
   "mesh": 28,
   "irreducible_points": 624,
   "mu_ev": 12.882370384088565,
+  "L_energy_check_ev": [
+    11.764808737192455
+  ],
   "shift_ev": 0.07541148105660156,
   "L_minus_mu_ev": -1.1175616468961174,
   "sections": [

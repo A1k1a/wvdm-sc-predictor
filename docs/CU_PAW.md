@@ -71,6 +71,9 @@ The coarse example happens to be closest to the experimental frequency.
 Selecting it by agreement would bias the test. We also refill the fixed
 cold20 potential on denser grids with standard tetrahedra. This changes μ
 without updating the charge density. The archived shifts refer to cold20.
+Both even grids independently reproduce the cold20 band-six energy at a
+symmetry-equivalent L point to within 0.00001 eV. This checks the common
+energy reference before transferring the filling shift.
 Do not interpret mesh differences as independent statistical uncertainties.
 
 | Tetrahedron mesh | μ shift (meV) | L relative to μ (eV) | Area (Å⁻²) | F (kT) | Band mass / m |
