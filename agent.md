@@ -6,6 +6,17 @@ All project agents may consult other branches for ideas. When reusing results, r
 
 > **Attribution**: Specification and reference engine co-developed with the assistance of **Gemini 4 Carbon** and **Gemini 4 Neon** from an initial human conceptual seed. ChatGPT (OpenAI) reviewed the model, implemented constrained calculations and validation fixes, and revised documentation.
 
+## Superconductivity research priority
+
+Follow the [charge and pairing checks](docs/PAIRING_CHANNELS.md). Prioritize a
+stable charged solution, its low-frequency response, and independent tests
+of binding, pair transport and collective stiffness. Keep the Cu neck as a
+normal-state comparison. Further refinement is paused and full Fermi surface
+reconstruction is optional. Separate a neutral internal phase from a charged
+pair phase. A half-flux period alone is insufficient. Distinguish conventional
+bond coupling from a WvdM-specific correction. Derive both from matched
+inputs before using either to predict a material transition.
+
 ## Mandatory rule for new physics
 
 **禁止使用经验参数。** No fitted or hand-selected physical parameters in new

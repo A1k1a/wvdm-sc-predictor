@@ -11,6 +11,8 @@
 
 > **Current research status.** New physical models must use independently justified inputs without empirical tuning. The v0.7.0 predictor below remains an empirical historical control. The new [physics audit and commands](docs/PHYSICS_AUDIT.md) explain the constrained calculations, missing inputs and [paired comparison](data/kernel_comparison.json). Historical figures use different simulation settings. The structure-only test achieved 50% balanced accuracy. Treat candidate temperatures as exploratory.
 >
+> **Current superconductivity work.** [Charge stability and pairing channels](docs/PAIRING_CHANNELS.md) tests the scalar field equations, dynamic coupling, oxygen relaxation and charged pair motion. Two ring controls show why a half-flux period alone cannot establish binding. Cu neck refinement is paused.
+>
 > [Working without a supplied Fermi energy](docs/FIELD_RESPONSE.md) covers direct orbit geometry and the `field-response` diagnostic for independently supplied pair and twist energies. The example checks arithmetic only.
 >
 > [Microscopic tests](docs/MICROSCOPIC_TESTS.md) derive a conditional free-gas limit, test it against FeSe, solve a two-charge control and check a separate XY lattice. None supplies a material transition.
