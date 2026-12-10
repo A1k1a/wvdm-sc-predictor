@@ -180,3 +180,5 @@ python -m pytest -q tests/test_cu_screening.py
 ```
 
 See the [nuclear size bound and knot test](PARTICLE_SCALES.md) for the scale of direct nuclear corrections in this basis.
+
+The [self-consistent Cu 3d PAW follow-up](CU_PAW.md) recovers the neck and tests its area against oscillation data.

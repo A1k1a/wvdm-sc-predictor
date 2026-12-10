@@ -15,6 +15,8 @@
 >
 > [Microscopic tests](docs/MICROSCOPIC_TESTS.md) derive a conditional free-gas limit, test it against FeSe, solve a two-charge control and check a separate XY lattice. None supplies a material transition.
 >
+> **Copper neck recovered.** The [explicit 3d PAW calculation](docs/CU_PAW.md) recovers the measured neck topology. The 36³ filling gives an area 14.8% above experiment. This conventional normal-state control supplies no superconducting transition.
+>
 > [Periodic crystal and hydrogen tests](docs/PERIODIC_CONTROL.md) identify a missing Cu neck and constrain an additional static charge shell.
 >
 > Inspect [independently sourced material inputs](docs/MATERIAL_INPUTS.md) with `wvdm-sc materials`. The registry separates orbit measurements, band calculations and reference-only records. No material has a complete constrained temperature prediction yet.
