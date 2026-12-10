@@ -1,6 +1,6 @@
 """WvdM-SC-Predictor: Multi-scale heuristic electromagnetic microcavity superconductivity engine.
 
-Co-developed by Gemini 4 Carbon and Gemini 4 Neon from an initial human conceptual seed.
+Co-developed by Gemini 4 Carbon and Gemini 4 Neon from an initial human conceptual seed. ChatGPT (OpenAI) reviewed the model, implemented constrained calculations and validation fixes, and revised documentation.
 """
 
 from .models import (
@@ -35,4 +35,4 @@ __all__ = [
     "run_holdout_antileakage_and_hyperparam_audit",
     "quantify_material_uncertainty",
 ]
-__version__ = "0.7.0"
+__version__ = "0.8.0.dev0"

@@ -1,6 +1,8 @@
-# Theoretical Principles & Operations Manual (`wvdm-sc-predictor` v0.6)
+# Theoretical Principles & Operations Manual (historical empirical model)
 
-> **Attribution Note**: This theoretical synthesis, numerical calibration, and software manual were developed with the assistance of **Gemini 4 Carbon** and **Gemini 4 Neon** from an initial human conceptual direction.
+See the [current research rules and comparison](PHYSICS_AUDIT.md) before using these equations.
+
+> **Attribution Note**: This theoretical synthesis, numerical calibration, and software manual were developed with the assistance of **Gemini 4 Carbon** and **Gemini 4 Neon** from an initial human conceptual direction. ChatGPT (OpenAI) reviewed the model, implemented constrained calculations and validation fixes, and revised documentation.
 
 ---
 
@@ -80,12 +82,12 @@ On an $L_x \times L_y \times L_z$ periodic grid:
 * For trilayers and higher ($n_p \ge 3$, e.g., `Hg-1223`), outer planes adjacent to charge reservoirs carry weight $1.0$, whereas electrostatically screened inner planes carry weight $0.52$.
 
 ### 3.2 Sampling & Observables
-* **Default Engine (`pt_mc`)**: Alternates bipartite checkerboard microcanonical over-relaxation ($\theta_i' = (2\phi_{\text{loc}} - \theta_i) \bmod 2\pi$, exact energy conservation, dynamical exponent $z \approx 1$) with checkerboard Metropolis sweeps and parallel-tempering swaps every 5 sweeps.
+* **Default Engine (`pt_mc`)**: Alternates bipartite checkerboard microcanonical over-relaxation ($\theta_i' = (2\phi_{\text{loc}} - \theta_i) \bmod 2\pi$, exact energy conservation) with checkerboard Metropolis sweeps and parallel-tempering swaps every 5 sweeps.
 * **Sheet & 3D Helicity Modulus**:
 
 $$\Upsilon_{xy}^{\text{site}}(T) = \frac{1}{2 N_{\text{sites}}} \sum_{\mu \in \{x,y\}} \left[ \left\langle \sum_{\langle i,j \rangle \parallel \hat{\mu}} K_{ij} \cos\Delta\theta_{ij} \right\rangle - \frac{1}{k_B T} \left\langle \left( \sum_{\langle i,j \rangle \parallel \hat{\mu}} K_{ij} \sin\Delta\theta_{ij} \right)^2 \right\rangle \right]$$
 
-* **Unified 2D-BKT $\leftrightarrow$ 3D-XY Transition Criterion**: Using measured intra-multilayer coherence $C_{z,\text{intra}}(T) = \langle \cos\Delta\theta_{z,\text{intra}} \rangle$, the cluster stiffness ratio $\Upsilon_{\text{cluster}}^{\text{2D}}(T) / (k_B T)$ interpolates continuously between the exact 2D Nelson–Kosterlitz BKT jump ($\frac{2}{\pi} \approx 0.6366$ as $K_{z,\text{series}} \to 0$) and the exact 3D isotropic XY universal periodic-lattice amplitude ($\rho_s^* / L_{xy} = 0.516 / L_{xy}$, reproducing $k_B T_c / J = 2.2018$).
+* **Unified 2D-BKT $\leftrightarrow$ 3D-XY Transition Criterion**: Using simulated intra-multilayer coherence $C_{z,\text{intra}}(T) = \langle \cos\Delta\theta_{z,\text{intra}} \rangle$, the cluster stiffness ratio $\Upsilon_{\text{cluster}}^{\text{2D}}(T) / (k_B T)$ uses a heuristic crossover between the 2D Nelson–Kosterlitz BKT jump ($\frac{2}{\pi} \approx 0.6366$ as $K_{z,\text{series}} \to 0$) and a finite-size 3D isotropic XY reference amplitude ($\rho_s^* / L_{xy} = 0.516 / L_{xy}$, reproducing $k_B T_c / J = 2.2018$).
 * **Dual-Axis London Penetration Depths**:
 
 $$\lambda_{ab}(0) = \sqrt{\frac{\hbar^2}{4 \mu_0 e^2 \Upsilon_{ab}^{\text{3D}}(0)}}, \qquad \lambda_c(0) = \sqrt{\frac{\hbar^2}{4 \mu_0 e^2 \Upsilon_c^{\text{3D}}(0)}}, \qquad \frac{\hbar^2}{4\mu_0 e^2} = 53.802\text{ eV}\cdot\text{nm}^2/\text{\AA}$$

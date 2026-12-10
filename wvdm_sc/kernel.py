@@ -27,13 +27,13 @@ class WvdMPairingKernel:
         self.r_core_a = 0.35
 
     @staticmethod
-    def waveguide_transmission(bond_angle_deg: float) -> float:
+    def waveguide_transmission(bond_angle_deg: float, bend_k: float = 28.0) -> float:
         """Lorentzian cavity Q radiative transmission factor T_wg(phi)."""
         delta = math.pi - math.radians(bond_angle_deg)
         cos_d = math.cos(delta)
         if cos_d <= 0.0:
             return 0.0
-        return (cos_d ** 4) / (1.0 + 28.0 * (math.sin(delta) ** 2))
+        return (cos_d ** 4) / (1.0 + bend_k * (math.sin(delta) ** 2))
 
     @staticmethod
     def classify_scattering_loss(angle_deg: float) -> str:
@@ -93,17 +93,22 @@ class WvdMPairingKernel:
         if mat.energy_above_hull_ev is not None and mat.energy_above_hull_ev > 0.035:
             return 0.95, f"Moderate (Metastable: E_hull = {mat.energy_above_hull_ev*1e3:.0f} meV/atom)"
 
-        return 1.0, "Low (Thermodynamically & Dynamically Stable)"
+        return 1.0, "Low heuristic risk (stability unverified)"
 
     def evaluate(self, mat: CrystalMicrocavityParams) -> CouplingBreakdown:
+        return self._historical_control(mat)
+
+    def _historical_control(self, mat: CrystalMicrocavityParams, *, gamma_eps=0.60,
+                            bend_k=28.0, mott_c=0.0138, e_sat=1.8) -> CouplingBreakdown:
+        """Single implementation shared by historical prediction and sensitivity checks."""
         """Compute full energy breakdown, Pure-WvdM 4-rule score, and pre-screening verdict."""
         # 1. Half-de-Broglie beat-wave envelope radius:
         #    xi_env = lambda_dB(k_F) / 2 = pi * hbar / sqrt(2 * m* * E_F)
         xi_env_a = 6.132 / math.sqrt(max(mat.eff_mass_ratio * mat.fermi_energy_ev, 0.02))
 
         # 2. Waveguide radiative transmission + smooth Bond Debye-Waller thermal stability
-        t_xy = self.waveguide_transmission(mat.bond_angle_inplane_deg)
-        t_z = self.waveguide_transmission(mat.bond_angle_z_deg)
+        t_xy = self.waveguide_transmission(mat.bond_angle_inplane_deg, bend_k)
+        t_z = self.waveguide_transmission(mat.bond_angle_z_deg, bend_k)
         f_dw = math.exp(-26.0 / max(mat.lattice_stiffness_theta_k, 80.0))
 
         # 3. Toroidal spin-axis pinning boost (Rule 3: SOC spin-momentum locking or coaxial ring pinning)
@@ -113,14 +118,14 @@ class WvdMPairingKernel:
 
         # 4. Microcavity quality enhancement factors Q_cavity
         q_xy = (
-            ((max(mat.eps_inplane, 1.0) / 4.0) ** 0.60)
+            ((max(mat.eps_inplane, 1.0) / 4.0) ** gamma_eps)
             * (1.0 + 0.55 * mat.mag_suscept)
             * t_xy
             * f_dw
             * axis_pin_boost
         )
         q_z_intra = (
-            ((max(mat.eps_z_intra, 1.0) / 4.0) ** 0.60)
+            ((max(mat.eps_z_intra, 1.0) / 4.0) ** gamma_eps)
             * (1.0 + 0.60 * mat.mag_suscept)
             * t_z
             * f_dw
@@ -128,7 +133,7 @@ class WvdMPairingKernel:
         )
         chi_z_inter = 0.55 * mat.mag_suscept if mat.dim_type == "3D" else 0.15 * mat.mag_suscept
         q_z_inter = (
-            ((max(mat.eps_z_inter, 1.0) / 4.0) ** 0.60)
+            ((max(mat.eps_z_inter, 1.0) / 4.0) ** gamma_eps)
             * (1.0 + chi_z_inter)
             * t_z
             * f_dw
@@ -136,7 +141,7 @@ class WvdMPairingKernel:
         )
 
         # 5. Evanescent photon phase-locking attraction J_ev (eV)
-        e_beat_ev = mat.fermi_energy_ev / (1.0 + mat.fermi_energy_ev / 1.8)
+        e_beat_ev = mat.fermi_energy_ev / (1.0 + mat.fermi_energy_ev / e_sat)
         j_ev_xy = self.alpha_wvdm * e_beat_ev * q_xy * math.exp(-mat.d_inplane / xi_env_a)
         j_ev_z_intra = self.alpha_wvdm * e_beat_ev * q_z_intra * math.exp(-mat.d_z_intra / xi_env_a)
 
@@ -181,11 +186,11 @@ class WvdMPairingKernel:
                 / (max(eps_stat_eff, 1.0) * math.sqrt(r_a * r_a + self.r_core_a * self.r_core_a))
             ) * math.exp(-q_tf * r_a)
             retardation = 1.0 + 2.2 * math.log(1.0 + mat.fermi_energy_ev / 0.15)
-            # Short-range Hubbard/Mott repulsion applies ONLY to correlated heavy d/f orbitals (m* > 1.05),
-            # vanishing in light sp2 aromatic/boride/hydride/polar conduction bands!
+            # Short-range Hubbard/Mott repulsion uses effective mass as a heuristic proxy,
+            # with zero penalty at or below 1.02 electron masses.
             corr_mass_excess = max(mat.eff_mass_ratio - 1.02, 0.0)
             v_mott = (
-                0.0138
+                mott_c
                 * (corr_mass_excess / (1.0 + 1.2 * mat.fermi_energy_ev))
                 * math.exp(-((r_a / 2.95) ** 2))
             )

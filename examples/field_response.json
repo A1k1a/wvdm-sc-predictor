@@ -1,0 +1,18 @@
+{
+  "source": "Synthetic arithmetic check only. No WvdM field solution or real material.",
+  "conditions": "Two fixed-particle-number configurations for binding. Four equivalent links for the separate twist test.",
+  "energy_definition": "Total energy differences in eV. Twist test uses E(h) - E(0) = 4 * (0.002 h^2 / 2 + 0.001 h^4) with h in radians per link.",
+  "calculations": {
+    "binding": {"separated_ev": 0, "paired_ev": -0.003},
+    "twists": [{
+      "axis": "x",
+      "reference_ev": 0,
+      "equivalent_links": 4,
+      "steps": [
+        {"rad_per_link": 0.1, "plus_ev": 0.0000404, "minus_ev": 0.0000404},
+        {"rad_per_link": 0.05, "plus_ev": 0.000010025, "minus_ev": 0.000010025},
+        {"rad_per_link": 0.025, "plus_ev": 0.0000025015625, "minus_ev": 0.0000025015625}
+      ]
+    }]
+  }
+}

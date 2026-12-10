@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "systems": [
+    "Cu (FCC normal metal)",
+    "Au (FCC noble metal)",
+    "La3Ni2O7 (Ambient, Amam)",
+    "CsV3Sb5 (Target-3 SOC Kagome)",
+    "LaO0.5F0.5BiS2 (Target-1 Polar)",
+    "CaC6 (Target-2 Coaxial Ring)",
+    "FeSe (Layered chalcogenide)",
+    "MgB2 (Honeycomb boride)",
+    "LSCO (La1.85Sr0.15CuO4)",
+    "La3Ni2O7 (15 GPa, I4/mmm)",
+    "YBCO (YBa2Cu3O7 ruler)",
+    "Hg-1223 (HgBa2Ca2Cu3O8)",
+    "LaH10 (170 GPa clathrate)",
+    "Fe (BCC ferromagnet control)",
+    "La2CuO4 (Undoped Mott parent)",
+    "La2NiO4 (Undoped 214 nickelate)",
+    "Nb3Sn (A15 linear-chain SC)",
+    "Ba0.6K0.4BiO3 (Cu-free polar SC)",
+    "Ba0.6K0.4Fe2As2 (122 pnictide)",
+    "Bi-2212 (Bi2Sr2CaCu2O8+d)",
+    "H3S (200 GPa covalent hydride)"
+  ],
+  "records": [
+    {
+      "system": "FeSe (Layered chalcogenide)",
+      "kind": "oscillations",
+      "source": "https://arxiv.org/abs/1405.7749",
+      "locator": "Terashima et al., Table I and Sec. III",
+      "conditions": "Bulk FeSe, low-temperature high-field SdH, B parallel to c. Four-sample averages except alpha from sample 2 second harmonic.",
+      "values": [
+        {
+          "orbit": "alpha",
+          "frequency_t": 60,
+          "mass_me": 1.9,
+          "mass_error_me": 0.2,
+          "published_ef_mev": 3.6
+        },
+        {
+          "orbit": "beta",
+          "frequency_t": 200,
+          "mass_me": 4.3,
+          "mass_error_me": 0.1,
+          "published_ef_mev": 5.4
+        },
+        {
+          "orbit": "gamma",
+          "frequency_t": 570,
+          "mass_me": 7.2,
+          "mass_error_me": 0.2,
+          "published_ef_mev": 9.1
+        },
+        {
+          "orbit": "delta",
+          "frequency_t": 680,
+          "mass_me": 4.2,
+          "mass_error_me": 0.2,
+          "published_ef_mev": 18
+        }
+      ],
+      "limitations": "Cyclotron masses are experimental estimates. Table energies assume circular parabolic orbits. Frequency uncertainty is unavailable here. Orbits need not be distinct bands.",
+      "uncertainty": "Mass errors as tabulated. No complete covariance."
+    },
+    {
+      "system": "MgB2 (Honeycomb boride)",
+      "kind": "band_structure",
+      "source": "https://arxiv.org/abs/cond-mat/0102499",
+      "locator": "Kong et al., pp. 1–2 and 4, lattice, DOS decomposition and transport plasma energies",
+      "conditions": "Bulk MgB2 at the lattice specified by the authors. Calculated band quantities per formula unit and spin.",
+      "values": {
+        "a_angstrom": 3.083,
+        "c_over_a": 1.142,
+        "dos_sigma_light_per_ev": 0.048,
+        "dos_sigma_heavy_per_ev": 0.102,
+        "dos_pi_per_ev": 0.205,
+        "plasma_ab_ev": 7.02,
+        "plasma_c_ev": 6.68
+      },
+      "limitations": "Normal band plasma energies cannot specify the superfluid fraction. DOS requires a consistently normalized screened interaction.",
+      "uncertainty": "No uncertainty transcribed. Precision is not an error estimate."
+    },
+    {
+      "system": "MgB2 (Honeycomb boride)",
+      "kind": "optical_fit",
+      "source": "https://arxiv.org/abs/cond-mat/0509345",
+      "locator": "The two colors of MgB2, Table I and extended Drude discussion on p. 4",
+      "conditions": "300 K optical analysis with constrained band parameters. Principal axes ab and c.",
+      "values": {
+        "background_ab": 3.31,
+        "background_c": 3.07,
+        "extended_drude_background_ab": 11.9,
+        "extended_drude_background_c": 4.77
+      },
+      "limitations": "Reference only. The second convention includes Lorentz oscillator weights. Neither pair is an independently derived cavity enhancement.",
+      "uncertainty": "No uncertainty transcribed. Precision is not an error estimate."
+    },
+    {
+      "system": "CaC6 (Target-2 Coaxial Ring)",
+      "kind": "phonons",
+      "source": "https://arxiv.org/abs/cond-mat/0506082",
+      "locator": "Calandra and Mauri, abstract",
+      "conditions": "Bulk graphite intercalation compound CaC6, density functional calculation.",
+      "values": {
+        "lambda_ep": 0.83,
+        "log_phonon_mev": 24.7
+      },
+      "limitations": "Electron-phonon coupling and logarithmic phonon energy. No bridge Debye temperature or phase stiffness inferred.",
+      "uncertainty": "No uncertainty transcribed. Precision is not an error estimate."
+    },
+    {
+      "system": "H3S (200 GPa covalent hydride)",
+      "kind": "phonons",
+      "source": "https://arxiv.org/abs/1502.02832",
+      "locator": "Errea et al., Table I, anharmonic columns",
+      "conditions": "Cubic Im-3m H3S at 200 GPa, anharmonic calculation.",
+      "values": {
+        "lambda_ep": 1.84,
+        "log_phonon_mev": 92.86
+      },
+      "limitations": "Do not mix with harmonic columns, D3S or other pressures. The assumed Coulomb pseudopotential is excluded.",
+      "uncertainty": "No uncertainty transcribed. Precision is not an error estimate."
+    },
+    {
+      "system": "YBCO (YBa2Cu3O7 ruler)",
+      "kind": "nearby_sample",
+      "source": "https://arxiv.org/abs/cond-mat/0310183",
+      "locator": "Oxygen phonon branches, p. 4, chain mode discussion",
+      "conditions": "Neutron study of optimally doped YBa2Cu3O6.95. Zone-center longitudinal Cu-O chain stretching mode.",
+      "values": {
+        "chain_mode_mev": 59
+      },
+      "limitations": "Related composition only. Do not transfer to ideal O7 or equate one optical mode to the Debye scale.",
+      "uncertainty": "No uncertainty transcribed. Precision is not an error estimate."
+    },
+    {
+      "system": "La3Ni2O7 (Ambient, Amam)",
+      "kind": "nickelate_reference",
+      "source": "https://doi.org/10.1038/s41535-024-00690-y",
+      "locator": "Optical properties and electronic correlations in La3Ni2O7 bilayer nickelates under high pressure, discussion of Fig. 3a,b",
+      "conditions": "Ambient pressure. DFT+U with chosen U = 3 eV.",
+      "values": {
+        "plasma_ab_squared_ev2": 9.75,
+        "plasma_c_squared_ev2": 0.02
+      },
+      "limitations": "Reference only. Model-dependent normal Drude weights. Do not interpolate to another pressure or use as superconducting stiffness.",
+      "uncertainty": "Approximate values from the text. No error bars transcribed."
+    },
+    {
+      "system": "La3Ni2O7 (15 GPa, I4/mmm)",
+      "kind": "nickelate_reference",
+      "source": "https://doi.org/10.1038/s41535-024-00690-y",
+      "locator": "Optical properties and electronic correlations in La3Ni2O7 bilayer nickelates under high pressure, discussion of Fig. 3a,b",
+      "conditions": "30 GPa (different from the 15 GPa benchmark). DFT+U with chosen U = 3 eV.",
+      "values": {
+        "plasma_ab_squared_ev2": 16.65,
+        "plasma_c_squared_ev2": 0.2
+      },
+      "limitations": "Reference only. Model-dependent normal Drude weights. Do not interpolate to another pressure or use as superconducting stiffness.",
+      "uncertainty": "Approximate values from the text. No error bars transcribed."
+    }
+  ]
+}

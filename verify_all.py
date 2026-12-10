@@ -26,7 +26,7 @@ def banner(title: str) -> None:
 
 
 def run_verification() -> int:
-    banner("STEP 1 / 5 : Physics Kernel, 3D-XY Helicity, Holdout & Extractor Unit Tests (pytest)")
+    banner("STEP 1 / 7 : Physics Kernel, 3D-XY Helicity, Holdout & Extractor Unit Tests (pytest)")
     rc = subprocess.call([sys.executable, "-m", "pytest", str(ROOT / "tests"), "-v"])
     if rc != 0:
         print("Unit tests failed!", file=sys.stderr)

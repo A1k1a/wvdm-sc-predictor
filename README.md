@@ -9,6 +9,18 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Backend: PyTorch GPU/CPU](https://img.shields.io/badge/PyTorch-CUDA%20%7C%20CPU-EE4C2C.svg)](./wvdm_sc/simulator.py)
 
+> **Current research status.** New physical models must use independently justified inputs without empirical tuning. The v0.7.0 predictor below remains an empirical historical control. The new [physics audit and commands](docs/PHYSICS_AUDIT.md) explain the constrained calculations, missing inputs and [paired comparison](data/kernel_comparison.json). Historical figures use different simulation settings. The structure-only test achieved 50% balanced accuracy. Treat candidate temperatures as exploratory.
+>
+> [Working without a supplied Fermi energy](docs/FIELD_RESPONSE.md) covers direct orbit geometry and the `field-response` diagnostic for independently supplied pair and twist energies. The example checks arithmetic only.
+>
+> [Microscopic tests](docs/MICROSCOPIC_TESTS.md) derive a conditional free-gas limit, test it against FeSe, solve a two-charge control and check a separate XY lattice. None supplies a material transition.
+>
+> [Periodic crystal and hydrogen tests](docs/PERIODIC_CONTROL.md) identify a missing Cu neck and constrain an additional static charge shell.
+>
+> Inspect [independently sourced material inputs](docs/MATERIAL_INPUTS.md) with `wvdm-sc materials`. The registry separates orbit measurements, band calculations and reference-only records. No material has a complete constrained temperature prediction yet.
+>
+> Run `wvdm-sc physics-constrained examples/physical_inputs.json` for a synthetic demonstration or `wvdm-sc compare` to reproduce the historical comparison.
+
 **A Heuristic Multi-Scale Electromagnetic Microcavity & 3D Anisotropic XY Phase-Stiffness Engine for Predicting Superconducting Critical Temperatures (*T*<sub>c</sub>) and Dual-Axis London Penetration Depths**
 
 [**Read the Academic Preprint (PDF)**](./paper/wvdm_superconductivity_paper.pdf) · [**Try 1-Click in Google Colab**](https://colab.research.google.com/github/A1k1a/wvdm-sc-predictor/blob/main/notebooks/wvdm_interactive_quickstart.ipynb) · [**Launch Interactive Gradio App (`app.py`)**](./app.py) · [**Full Physics Manual**](./docs/PRINCIPLES_AND_MANUAL.md)
@@ -21,12 +33,12 @@
   <img src="./docs/assets/phase_locking_3d_xy.gif" alt="3D Anisotropic XY Vortex-Antivortex Annihilation and Macroscopic Superconducting Phase Locking in YBa2Cu3O7" width="96%">
 </p>
 <p align="center">
-  <em><b>Top:</b> (a) Multi-family T<sub>c</sub> parity across 21 measured materials using 1 calibrated energy scale (α<sub>WvdM</sub> = 0.00755) + fixed constitutive kernel (8 untuned holdout systems circled in gold: Holdout R² = 0.96, All-Sample MAE = 7.3 K, SC-Only MAE = 11.7 K, FPR = 0.0%); (b) pressure-driven apical Ni–O–Ni bond-angle phase switch (166° → 180°) in bilayer La₃Ni₂O₇ vs. Nature 2023 experiment.<br>
+  <em><b>Top:</b> (a) Multi-family T<sub>c</sub> parity across 21 measured materials using 1 calibrated energy scale (α<sub>WvdM</sub> = 0.00755) + fixed constitutive kernel (8 untuned holdout systems circled in gold: historical figure, All-Sample MAE = 7.3 K, SC-Only MAE = 11.7 K, FPR = 0.0%); (b) pressure-driven apical Ni–O–Ni bond-angle phase switch (166° → 180°) in bilayer La₃Ni₂O₇ vs. Nature 2023 experiment.<br>
   <b>Bottom:</b> Real-time 3D anisotropic XY Monte Carlo cooling of YBa₂Cu₃O₇ (170 K → 8 K), showing thermal vortex (+1, cyan) / antivortex (−1, rose) annihilation and macroscopic Meissner stiffness jump across T<sub>c</sub> ≈ 92.5 K.</em>
 </p>
 
 > **AI Co-Creation & Authorship Transparency**
-> This entire project—spanning mathematical formulation refinement, dimensional closure, single-parameter calibration, PyTorch statistical-mechanics solver engineering, out-of-sample blind validation, live Materials Project candidate discovery, and LaTeX academic manuscript preparation—was completed with the assistance of **Gemini 4 Carbon** and **Gemini 4 Neon**. The human author (**A1k1a**) provided only the initial conceptual seed and research direction.
+> The original project—spanning mathematical formulation refinement, dimensional closure, single-parameter calibration, PyTorch statistical-mechanics solver engineering, out-of-sample blind validation, live Materials Project candidate discovery, and LaTeX academic manuscript preparation—was completed with the assistance of **Gemini 4 Carbon** and **Gemini 4 Neon**. The human author (**A1k1a**) provided only the initial conceptual seed and research direction. ChatGPT (OpenAI) reviewed the model, implemented constrained calculations and validation fixes, and revised documentation.
 
 ---
 
@@ -61,10 +73,10 @@ $$
 
 > [!IMPORTANT]
 > **Epistemological Scope & Parameter Transparency**
-> 1. **Downstream Statistical Mechanics ≠ Microscopic Soliton Proof**: The 3D XY parallel-tempering solver rigorously validates *Emery–Kivelson superfluid phase-stiffness scaling* given coarse-grained couplings *K*<sub>ij</sub>; empirical *T*<sub>c</sub> accuracy demonstrates that the upstream geometric-dielectric constitutive law captures dominant superexchange/polaritonic energy scales, **not** that individual electrons literally possess toroidal-photon internal ontology.
-> 2. **Parameter Accounting (No Hidden "Magic Numbers")**: This is **not** a parameter-free *ab-initio* theory. Rather, **one global coupling scale** (`α_WvdM = 0.00755`, calibrated once on `YBa₂Cu₃O₇`) is combined with **fixed phenomenological constitutive constants** held invariant across all material families (tabulated in full below and in [`docs/PRINCIPLES_AND_MANUAL.md`](./docs/PRINCIPLES_AND_MANUAL.md)).
+> 1. The finite-lattice solver estimates phase ordering conditional on supplied couplings. Agreement with measured temperatures cannot establish a unique microscopic mechanism.
+> 2. The historical model has one YBCO-calibrated scale and multiple fixed empirical choices in feature extraction, coupling, transition estimation and observable conversion.
 
-### 2.1 Complete Table of Fixed Phenomenological Constitutive Constants
+### 2.1 Selected Fixed Phenomenological Constitutive Constants
 
 | Symbol / Code Constant | Fixed Value | Code Location | Physical Role in Constitutive Kernel |
 | :--- | :---: | :--- | :--- |
@@ -121,7 +133,7 @@ With α<sub>WvdM</sub> = 0.00755 calibrated once against optimal YBa₂Cu₃O₇
 
 ### 4.2 Strict Out-of-Sample Holdout Blind Validation (`wvdm-sc holdout`)
 
-Evaluated with **zero parameter changes** on 8 unseen literature compounds ([`data/holdout_validation.json`](./data/holdout_validation.json): 5 superconductors + 3 negative controls)—including ferromagnetic BCC `Fe`, undoped Mott parents, **Cu-free non-magnetic polar perovskite Ba₀.₆K₀.₄BiO₃**, extreme-anisotropy `Bi-2212`, and cubic `H3S`—achieving **FPR = 0.0%**, **FNR = 0.0%**, **All-Sample MAE = 7.3 K**, **SC-Only MAE (5 superconductors only, undiluted by 0 K controls) = 11.7 K**, **Spearman ρ = 0.95**, and **R² = 0.96**:
+Evaluated with **zero parameter changes** on 8 historical literature compounds ([`data/holdout_validation.json`](./data/holdout_validation.json): 5 superconductors + 3 negative controls)—including ferromagnetic BCC `Fe`, undoped Mott parents, **Cu-free non-magnetic polar perovskite Ba₀.₆K₀.₄BiO₃**, extreme-anisotropy `Bi-2212`, and cubic `H3S`—achieving **FPR = 0.0%**, **FNR = 0.0%**, **All-Sample MAE = 7.3 K**, **SC-Only MAE (5 superconductors only, undiluted by 0 K controls) = 11.7 K**, **Spearman ρ = 0.925**, and **R² = 0.976** from the rounded preprint table:
 
 | Holdout Material (Untuned) | Mechanism / Control Role | `WMRI` | Pred *T*<sub>c</sub> | Exp *T*<sub>c</sub> | λ<sub>ab</sub>(0) | λ<sub>c</sub>(0) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -151,15 +163,15 @@ Apical Angle |  Approx P |  T_wg(z) | K_xy (meV) | K_z,in (meV) |   WMRI |   Pre
    180.0 deg |  15.7 GPa |    1.000 |       4.11 |         6.03 |   2.22 |    85.4 K | #####################
 ```
 
-### 4.4 6-Fold Leave-One-Family-Out (LOFO) Cross-Validation & Collinearity Proof (`wvdm-sc lofo`, `wvdm-sc sensitivity`)
+### 4.4 Historical 6-Fold Leave-One-Family-Out (LOFO) Cross-Validation & Collinearity Diagnostic (`wvdm-sc lofo`, `wvdm-sc sensitivity`)
 
-To verify that the single parameter α<sub>WvdM</sub> does not merely interpolate within known crystal families, all 21 measured systems are partitioned into **6 strictly disjoint physical families** with homologous negative controls held out together with their parent family (e.g., ambient tilted `La3Ni2O7` and `La2NiO4` held out alongside 15 GPa `La3Ni2O7`; `La2CuO4` held out alongside all superconducting cuprates including `YBCO`). On each fold, α\* is optimized exclusively on the remaining 5 families via a balanced log-ratio + false-positive-margin loss:
+To assess sensitivity to family exclusion, all 21 measured systems are partitioned into **6 strictly disjoint physical families** with homologous negative controls held out together with their parent family (e.g., ambient tilted `La3Ni2O7` and `La2NiO4` held out alongside 15 GPa `La3Ni2O7`; `La2CuO4` held out alongside all superconducting cuprates including `YBCO`). The surrogate anchors retain the original YBCO calibration, including in the cuprate fold. These results are retrospective. On each fold, α\* is optimized exclusively on the remaining 5 families via a balanced log-ratio + false-positive-margin loss:
 
 $$
 \mathcal{L}(\alpha) = \frac{1}{N_{\mathrm{SC}}} \sum_{i \in \mathrm{SC}} \left[ \ln\!\left(\frac{T_{c,i}^{\mathrm{pred}}(\alpha) + T_0}{T_{c,i}^{\mathrm{exp}} + T_0}\right) \right]^2 + \lambda_{\mathrm{fp}} \sum_{j \in \mathrm{Neg}} \left(T_{c,j}^{\mathrm{pred}}(\alpha)\right)^2 + \lambda_{\mathrm{margin}} \sum_{j \in \mathrm{Neg}} \max\!\left(0,\; J_{\mathrm{tot},j}(\alpha) - 0.92\,V_{C,j}\right)^2
 $$
 
-| Held-Out Physical Family (Blind Test Fold) | Train *N* | Test *N* (Neg) | Learned Fold α\* | Base All MAE | LOFO All MAE | **LOFO SC-Only MAE** | LOFO FPR |
+| Held-Out Physical Family (Historical Test Fold) | Train *N* | Test *N* (Neg) | Learned Fold α\* | Base All MAE | LOFO All MAE | **LOFO SC-Only MAE** | LOFO FPR |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `Cuprates` (`YBCO`, `Hg-1223`, `Bi-2212`, `LSCO`, `La2CuO4`) | 16 | 5 (1) | `0.006926` | 3.40 K | 7.42 K | **9.28 K** | **0.0%** |
 | `Nickelates` (`La3Ni2O7` 15 GPa & 0 GPa, `La2NiO4`) | 18 | 3 (2) | `0.007028` | 1.53 K | 2.50 K | **7.50 K** | **0.0%** |
@@ -190,7 +202,7 @@ What happens when we strip away **all** literature/DFT electronic inputs (`Mode 
 | 19 | `YBa2Cu4O8` (`mp-6790`, *Cmmm*) | Stoichiometric Y-124 bilayer cuprate | `Linear-Bridge` | **49.0 K** | 80.0 K | **True Positive** — Captures stoichiometric bilayer cuprate pairing without manual tuning |
 | 20 | `Tl2Ba2CaCu2O8` (`mp-6885`, *I4/mmm*) | Stoichiometric Tl-2212 bilayer cuprate | `Linear-Bridge` | **93.6 K** | 108.0 K | **Accurate True Positive** — Captures >90 K bilayer cuprate directly from `.cif` |
 
-**Summary of Locked-Code Pure-`.cif` Stress Test (`N = 20`)**: `Balanced Accuracy = 50.0%` (`5/10 TP`, `5/10 TN`, `FPR = 50.0%`, `FNR = 50.0%`, `All-Sample MAE = 29.4 K`, `SC-Only MAE = 34.3 K`). Comparing `Mode A` (`R² = 0.986, FPR = 0.0%, SC-Only MAE = 7.8 K`) against raw-`.cif` `Mode B` establishes four clear **Domain-of-Applicability Boundaries**:
+**Summary of Locked-Code Pure-`.cif` Stress Test (`N = 20`)**: `Balanced Accuracy = 50.0%` (`5/10 TP`, `5/10 TN`, `FPR = 50.0%`, `FNR = 50.0%`, `All-Sample MAE = 29.4 K`, `SC-Only MAE = 34.3 K`). These datasets contain different materials. The structure-only errors suggest four possible **Domain-of-Applicability Boundaries**:
 1. **Out of Scope for Elemental / Acute-Angle BCS Metals (`Pb`, `Nb`, `2H-NbSe2`)**: Close-packed elemental superconductors share identical `.cif` geometry with `Cu`/`Ag`/`Pt` and are governed by local BCS electron–phonon amplitude rather than bridged microcavity stiffness.
 2. **Valence-Count & Band-Gap Blindness (`CaB6` vs. `YB6`)**: Raw `.cif` coordinates do not encode closed-shell band insulation (`Ca²⁺B₆²⁻`); always filter Mode B candidates with DFT `band_gap` / `DOS(E_F)` (as `scripts/discover_mp_candidates.py` does via Materials Project summary data).
 3. **Unrecorded Magnetic / SDW Instabilities (`SrRuO3`, undoped `BaFe2As2`, `LaFeAsO`)**: Room-temperature `.cif` files lack ferromagnetic moments and low-temperature SDW gapping; spin-polarized DFT magnetization checks are mandatory.
@@ -198,10 +210,10 @@ What happens when we strip away **all** literature/DFT electronic inputs (`Mode 
 
 ### 4.6 Holdout Anti-Leakage Audit & Fixed-Hyperparameter Perturbation (`wvdm-sc audit-leakage`)
 
-To verify that `Mode A` holdout accuracy (`R² = 0.96`, `SC-Only MAE = 11.7 K`) does **not** stem from fine-tuning literature input decimals or fragile constitutive exponents, `wvdm-sc audit-leakage` runs three automated tests:
+The following three historical sensitivity checks vary selected inputs. They cannot establish independence from development data.
 
 1. **`±15%` Simultaneous Input-Jitter Robustness (`M = 100` Monte Carlo Trials on All 8 Holdout Systems)**: Injecting independent `±15%` log-normal noise simultaneously into (*m*\*, *E*<sub>F</sub>, ε<sub>xy</sub>, ε<sub>z</sub>, ε₀, χ<sub>m</sub>, *n*<sub>occ</sub>) with locked `α_WvdM = 0.00755` yields **`Max FPR = 0.0%`** across all 100 trials and **median Spearman ρ = 0.925** (`[P5: 0.874, P95: 1.000]`): `Fe / La2CuO4 / La2NiO4 → 0.0 K [0, 0] K`, `Ba0.6K0.4Fe2As2 → 32.8 K [14.9, 53.7] K`, `Ba0.6K0.4BiO3 → 40.0 K [27.0, 51.9] K`, `Bi-2212 → 76.7 K [47.3, 116.3] K`, and `H3S (200 GPa) → 185.3 K [127.3, 236.3] K`.
-2. **Zero-Literature-Electronic-Parameter Ablation on Holdout-8**: Deleting **all** compound-specific literature (*m*\*, *E*<sub>F</sub>, ε<sub>xy</sub>, ε<sub>z</sub>, ε₀, χ<sub>m</sub>, Θ<sub>bond</sub>) values on the 8 Holdout materials and replacing them uniformly with generic `SPECIES_ELECTRONIC_PRIORS` + family dielectric defaults (`14–16`) preserves **`100.0%` Balanced Accuracy (`FPR = 0.0%`, `FNR = 0.0%`)** and **`Spearman ρ = 0.825`**: `Ba0.6K0.4BiO3` (`Prior-Only 41.8 K` vs. `Exp 31.0 K`), `Bi-2212` (`89.5 K` vs. `Exp 91.0 K`), and `H3S` (`165.8 K` vs. `Exp 203.0 K`) land directly in their true temperature regimes without a single hand-curated electronic parameter (while `Nb3Sn` jumps to `108.8 K` vs. `18.3 K` when its flat-band A15 mass `3.2 m_e` is replaced by generic `1.47 m_e`, reflecting the absence of a phonon Debye amplitude ceiling in non-magnetic intermetallics).
+2. **Partial replacement of historical inputs.** Substituting species and family priors gave 100% balanced accuracy on eight historical cases. Occupancy, magnetic moment, geometry and archetype remain curated. The rule for compounds containing H and S is composition-specific. Nb₃Sn rose to 108.8 K against 18.3 K measured. This experiment cannot exclude leakage.
 3. **Constitutive Hyperparameter Perturbation Matrix (`±17%` to `±30%` Swings Across All 21 Measured Systems)**: Swinging `γ_eps = 0.60 → [0.50, 0.70]`, `κ_bend = 28 → [20, 36]`, `U_Mott = 0.0138 → [0.010, 0.018] eV`, and `E_sat = 1.8 → [1.3, 2.3] eV` *without* recalibrating `α_WvdM` maintains **`FPR = 0.0%` across 9/9 configurations** and **`R² = 0.905–0.986`** (`SC-Only MAE = 7.8–9.2 K` under `±29%` bending-loss or `±30%` Mott-penalty perturbations).
 
 ---
@@ -214,9 +226,9 @@ To verify that `Mode A` holdout accuracy (`R² = 0.96`, `SC-Only MAE = 11.7 K`) 
 
 ### 5.1 List A: Falsifiable Existing-Crystal Candidates from Materials Project (`Mode B` + Monte Carlo UQ)
 
-Generated reproducibly via [`scripts/discover_mp_candidates.py`](./scripts/discover_mp_candidates.py) and stored in [`data/predicted_candidates_mp.json`](./data/predicted_candidates_mp.json). Every crystal below exists in Materials Project with ***E*<sub>hull</sub> ≤ 28 meV/atom** (five directly on the 0.0 meV/atom convex hull) and contains **zero Cu, Ni, Fe and zero magnetic 4*f* rare earths**. Because Mode B relies on structure-only electronic/dielectric priors (`±18–20%` log-normal uncertainty stacked with `±3.5%` LOFO α calibration uncertainty across *M* = 250 draws), each candidate reports its **posterior median *T*<sub>c</sub>, 95% credible interval `[P2.5, P97.5]`, superconducting probability *P*(*T*<sub>c</sub> > 1 K), liquid-nitrogen probability *P*(*T*<sub>c</sub> > 77 K), and primary uncertainty driver**:
+The following archived Mode B scenarios come from [candidate data](data/predicted_candidates_mp.json). Percentages are fractions of assumed input perturbations. They have no demonstrated calibration as discovery probabilities. The current uncertainty code also perturbs the spacer dielectric response. Regenerate scenarios before comparing revisions. Proximity to the convex hull alone cannot establish stability.
 
-| MP ID | Formula | Spacegroup | Archetype | *E*<sub>hull</sub> | `WMRI` | Nominal *T*<sub>c</sub> | Mode-B Median & 95% CI | *P*(*T*<sub>c</sub> > 1 K) | *P*(*T*<sub>c</sub> > 77 K) | Top Uncertainty Driver / Actionable |
+| MP ID | Formula | Spacegroup | Archetype | *E*<sub>hull</sub> | `WMRI` | Nominal *T*<sub>c</sub> | Mode-B median and central 95% range | *P*(*T*<sub>c</sub> > 1 K) | *P*(*T*<sub>c</sub> > 77 K) | Top Uncertainty Driver / Actionable |
 | :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- | ---: | ---: | :--- |
 | `mp-1078866` | `YB2C2` ⚠️ | `P4/mbm` | `Coaxial-Ring` | 0.0 meV | 2.97 | **94.3 K** ⚠️ | **95.3 K** `[64.0, 132.4] K` | `100.0%` | `82.4%` ⚠️ | **Audited Overestimate Artifact** (see note below; bulk `YB2C2` is ~1.0–3.6 K) |
 | `mp-1066078` | `BiPt` | `P6_3/mmc` | `SOC-Locked` | 0.0 meV | 0.99 | **39.3 K** | **40.2 K** `[25.4, 57.1] K` | `100.0%` | `0.0%` | ε<sub>∞</sub> — 2–4 UC quantum-well confinement + gating (*n*<sub>occ</sub> → 0.75) |
@@ -317,6 +329,6 @@ wvdm-sc-predictor/
 
 ## 8. Citation, Acknowledgments & License
 
-* **Citation**: Click **"Cite this repository"** on the GitHub sidebar (powered by [`CITATION.cff`](./CITATION.cff), archival **Zenodo DOI: [`10.5281/zenodo.24954184`](https://doi.org/10.5281/zenodo.24954184)**), or cite the accompanying preprint [`paper/wvdm_superconductivity_paper.pdf`](./paper/wvdm_superconductivity_paper.pdf).
-* **AI Co-Development**: Formulated, engineered, calibrated, validated, and documented with the assistance of **Gemini 4 Carbon** and **Gemini 4 Neon** from an initial human conceptual seed by **A1k1a**.
+* Cite the [project DOI](https://doi.org/10.5281/zenodo.24954184) for the software across versions. To reproduce the published v0.7.0 results, cite the [v0.7.0 snapshot](https://doi.org/10.5281/zenodo.24961295). For other revisions, record the exact release DOI or Git commit. See [citation metadata](./CITATION.cff) and the [preprint](./paper/wvdm_superconductivity_paper.pdf).
+* **AI Co-Development**: Formulated, engineered, calibrated, validated, and documented with the assistance of **Gemini 4 Carbon** and **Gemini 4 Neon** from an initial human conceptual seed by **A1k1a**. ChatGPT (OpenAI) reviewed the model, implemented constrained calculations and validation fixes, and revised documentation.
 * **License**: Released under the [MIT License](./LICENSE).

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wvdm-sc-predictor"
-version = "0.7.0"
+version = "0.8.0.dev0"
 description = "Heuristic multi-scale electromagnetic microcavity & 3D anisotropic XY phase-stiffness superconductivity engine inspired by the Williamson-van der Mark toroidal soliton model"
 readme = "README.md"
 license = {text = "MIT"}
@@ -29,5 +29,10 @@ Issues = "https://github.com/A1k1a/wvdm-sc-predictor/issues"
 [project.scripts]
 wvdm-sc = "wvdm_sc.cli:main"
 
-[tool.setuptools.packages.find]
-include = ["wvdm_sc*"]
+[tool.setuptools]
+packages = ["wvdm_sc", "wvdm_sc.data", "wvdm_sc.examples.blind_mode_b_cifs"]
+package-dir = {"wvdm_sc.data" = "data", "wvdm_sc.examples.blind_mode_b_cifs" = "examples/blind_mode_b_cifs"}
+
+[tool.setuptools.package-data]
+"wvdm_sc.data" = ["*.json"]
+"wvdm_sc.examples.blind_mode_b_cifs" = ["*.cif"]

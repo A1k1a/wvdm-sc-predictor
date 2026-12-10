@@ -1,9 +1,13 @@
 cff-version: 1.2.0
 title: "wvdm-sc-predictor: Heuristic Multi-Scale Electromagnetic Microcavity & 3D Anisotropic XY Phase-Stiffness Superconductivity Engine"
-message: "If you use or build upon this software, please cite it using the metadata below. Note: This project was developed with the assistance of Gemini 4 Carbon and Gemini 4 Neon from an initial human conceptual seed."
+message: "If you use or build upon this software, please cite it using the metadata below. Note: This project was developed with the assistance of Gemini 4 Carbon and Gemini 4 Neon from an initial human conceptual seed. ChatGPT (OpenAI) reviewed the model, implemented constrained calculations and validation fixes, and revised documentation."
 type: software
 version: 0.7.0
-doi: "10.5281/zenodo.24954184"
+doi: "10.5281/zenodo.24961295"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24954184"
+    description: "Zenodo concept DOI covering all versions"
 date-released: "2026-12-07"
 license: MIT
 url: "https://github.com/A1k1a/wvdm-sc-predictor"
@@ -12,6 +16,7 @@ authors:
   - name: "A1k1a (Initial Conceptual Seed)"
   - name: "Gemini 4 Carbon (Mathematical Formulation, Physical Calibration & Software Engineering)"
   - name: "Gemini 4 Neon (Theoretical Critique & Discovery Architecture)"
+  - name: "ChatGPT (OpenAI, Model Review, Software, Validation & Documentation)"
 keywords:
   - superconductivity
   - phase-stiffness

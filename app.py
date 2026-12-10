@@ -14,14 +14,12 @@ import tempfile
 
 os.environ.setdefault("MPLCONFIGDIR", "/tmp/mpl_wvdm_gradio")
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 
 from wvdm_sc.benchmarks import get_canonical_benchmarks
 from wvdm_sc.feature_extractor import extract_from_file
 from wvdm_sc.kernel import K_B_EV, WvdMPairingKernel
+from wvdm_sc.report import unresolved_crossing
 from wvdm_sc.simulator import WvdMPhaseLockingSimulator
 from wvdm_sc.validation_uq import quantify_material_uncertainty
 
@@ -29,7 +27,7 @@ REPO_ROOT = Path(__file__).resolve().parent
 PRESET_MAP = {
     "YBa2Cu3O7 — Bilayer Cuprate (Exp Tc = 93.0 K)": "YBa2Cu3O7",
     "La3Ni2O7 (15 GPa) — Pressurized Nickelate (Exp Tc = 80.0 K)": "La3Ni2O7 (15 GPa",
-    "La3Ni2O7 (0 GPa) — Ambient Tilted Control (Exp Tc = 0.0 K)": "La3Ni2O7 (0 GPa",
+    "La3Ni2O7 (0 GPa) — Ambient Tilted Control (Exp Tc = 0.0 K)": "La3Ni2O7 (Ambient, Amam)",
     "HgBa2Ca2Cu3O8 — Trilayer Cuprate (Exp Tc = 134.0 K)": "Hg-1223",
     "MgB2 — Coaxial Covalent Boride (Exp Tc = 39.0 K)": "MgB2",
     "CaC6 — Coaxial Aromatic Intercalate (Exp Tc = 11.5 K)": "CaC6",
@@ -40,11 +38,13 @@ PRESET_MAP = {
 
 
 def resolve_preset(preset_label: str):
-    needle = PRESET_MAP.get(preset_label, "YBa2Cu3O7")
-    for m in get_canonical_benchmarks():
-        if needle in m.name or needle == (m.formula or ""):
-            return m
-    return get_canonical_benchmarks()[0]
+    if preset_label not in PRESET_MAP:
+        raise ValueError(f"Unknown preset: {preset_label}")
+    needle = PRESET_MAP[preset_label]
+    matches = [m for m in get_canonical_benchmarks() if needle in m.name or needle == m.formula]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one benchmark for {preset_label}, found {len(matches)}")
+    return matches[0]
 
 
 def predict_crystal(
@@ -55,6 +55,10 @@ def predict_crystal(
     bond_angle_slider: float,
     eps_scale_slider: float,
 ):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
     kernel = WvdMPairingKernel()
     sim = WvdMPhaseLockingSimulator()
 
@@ -70,10 +74,12 @@ def predict_crystal(
     if override_surgery:
         mat = replace(
             mat,
+            exp_tc_k=None,
             carrier_occupancy=float(n_occ_slider),
             bond_angle_z_deg=float(bond_angle_slider),
             eps_inplane=max(1.0, float(mat.eps_inplane) * float(eps_scale_slider)),
             eps_z_intra=max(1.0, float(mat.eps_z_intra) * float(eps_scale_slider)),
+            eps_z_inter=max(1.0, float(mat.eps_z_inter) * float(eps_scale_slider)),
             static_eps0=max(1.0, float(mat.static_eps0) * float(eps_scale_slider)),
         )
         source_note += (
@@ -95,7 +101,7 @@ def predict_crystal(
 
     lam_ab_str = f"{res.lambda_ab0_nm:.0f} nm" if np.isfinite(res.lambda_ab0_nm) else "∞ (No Meissner)"
     lam_c_str = f"{res.lambda_c0_nm:.0f} nm" if np.isfinite(res.lambda_c0_nm) else "∞"
-    exp_str = f"{mat.exp_tc_k:.1f} K" if mat.exp_tc_k is not None else "Unmeasured / Blind"
+    exp_str = f"{mat.exp_tc_k:.1f} K" if mat.exp_tc_k is not None else "No matching measurement"
     twg_max = max(cb.waveguide_trans_xy, cb.waveguide_trans_z) * 100.0
     uq = quantify_material_uncertainty(mat, n_samples=200)
 
@@ -105,14 +111,20 @@ def predict_crystal(
 
 | Metric | Predicted Value | Physical Interpretation |
 | :--- | :--- | :--- |
-| **Critical Temperature *T*<sub>c</sub>** | **{res.predicted_tc_k:.1f} K** (MC 95% CI: `[{res.tc_ci_low_k:.1f}, {res.tc_ci_high_k:.1f}] K`) | Macroscopic 3D XY superfluid phase-locking onset (Exp: `{exp_str}`) |
-| **Prior & Calibration UQ ({uq.input_mode.split()[0]} {uq.input_mode.split()[1]})** | **Median {uq.median_tc_k:.1f} K** (`95% CI: [{uq.ci95_low_k:.1f}, {uq.ci95_high_k:.1f}] K`) | *P*(*T*<sub>c</sub> > 1 K) = `{uq.prob_superconducting_pct:.0f}%` · *P*(*T*<sub>c</sub> > 77 K) = `{uq.prob_above_ln2_77k_pct:.0f}%` · Driver: `{uq.dominant_driver.split()[0]}` |
+| **Critical Temperature *T*<sub>c</sub>** | **{res.predicted_tc_k:.1f} K** (Approx. MC block range: `[{res.tc_ci_low_k:.1f}, {res.tc_ci_high_k:.1f}] K`) | Macroscopic 3D XY superfluid phase-locking onset (Exp: `{exp_str}`) |
+| **Prior & Calibration UQ ({uq.input_mode.split()[0]} {uq.input_mode.split()[1]})** | **Median {uq.median_tc_k:.1f} K** (`Central 95% scenario range: [{uq.ci95_low_k:.1f}, {uq.ci95_high_k:.1f}] K`) | Scenario fractions *P*(*T*<sub>c</sub> > 1 K) = `{uq.prob_superconducting_pct:.0f}%` · *P*(*T*<sub>c</sub> > 77 K) = `{uq.prob_above_ln2_77k_pct:.0f}%` · Driver: `{uq.dominant_driver.split()[0]}` |
 | **Pair-Formation Scale *T*\\*** | `{cb.pseudogap_t_star_k:.1f} K` | Local microcavity pairing crossover (*T*\\* ≥ *T*<sub>c</sub>) |
 | **Microcavity Index (WMRI)** | `{cb.wmri_score:.2f}` | Dimension- & coordination-weighted resonance figure of merit |
 | **London Penetration Depth λ<sub>ab</sub>(0) / λ<sub>c</sub>(0)** | `{lam_ab_str}` / `{lam_c_str}` | Zero-temperature Meissner magnetic screening lengths |
 | **Effective Couplings (*J*<sub>xy</sub>, *J*<sub>z,intra</sub>, *J*<sub>z,inter</sub>)** | `{cb.k_xy_mev:.2f}`, `{cb.k_z_intra_mev:.2f}`, `{cb.k_z_inter_mev:.3f} meV` | Coarse-grained anisotropic Lawrence–Doniach Josephson stiffnesses |
 | **Envelope Reach ξ<sub>env</sub> / Bridge *T*<sub>wg</sub>** | `{cb.xi_env_a:.2f} Å` / `{twg_max:.1f}%` | Beat-wave half-wavelength & waveguide radiative transmission |
 """
+
+    unresolved = unresolved_crossing(cb, res)
+    if unresolved:
+        summary_md = (f"### {mat.name} — transition unresolved\n\n"
+                      f"{source_note}. Extend and refine the {res.temps_k[0]:g}–{res.temps_k[-1]:g} K grid. "
+                      "The endpoint cannot establish the phase or derived observables.")
 
     fig, ax1 = plt.subplots(figsize=(7.2, 4.0), dpi=160)
     ax1.plot(res.temps_k, res.helicity_site_mev, color="#0284c7", lw=2.3, label="In-Plane Helicity Modulus Υ_xy(T) [meV]")
@@ -124,7 +136,7 @@ def predict_crystal(
     ax2.set_ylim(-0.04, 1.06)
     ax2.set_ylabel("Macroscopic Phase Coherence  R(T)", color="#059669", fontweight="bold")
 
-    if res.predicted_tc_k > 0.0:
+    if not unresolved and res.predicted_tc_k > 0.0:
         ax1.axvline(res.predicted_tc_k, color="#e11d48", lw=1.6, ls="--", label=f"Predicted Tc = {res.predicted_tc_k:.1f} K")
 
     ax1.set_xlabel("Temperature  T  (K)", fontweight="bold")
@@ -149,7 +161,7 @@ def build_demo():
         gr.Markdown(
             """
             # `wvdm-sc-predictor` — Interactive Superconducting Phase-Stiffness Explorer
-            **Single-Parameter (`α_WvdM = 0.00755`) Electromagnetic Microcavity & 3D Anisotropic XY Helicity-Modulus Solver**
+            **Historical empirical model with one calibrated scale (`α_WvdM = 0.00755`) and fixed assumptions. Electromagnetic Microcavity & 3D Anisotropic XY Helicity-Modulus Solver**
             Select a benchmark material or upload any `.cif` / `POSCAR` crystal file, optionally apply *in-silico* crystal surgery (doping, bond-angle strain, dielectric cladding), and compute $T_c$, $\\lambda_{ab}(0)$, and $\\lambda_c(0)$ in seconds.
             """
         )
@@ -170,7 +182,7 @@ def build_demo():
                     label="2. Enable In-Silico Crystal Surgery Overrides",
                 )
                 n_occ_sl = gr.Slider(0.05, 1.00, value=0.84, step=0.01, label="Carrier Occupancy / Doping (n_occ)")
-                angle_sl = gr.Slider(155.0, 180.0, value=180.0, step=0.5, label="Apical / In-Plane Bridge Bond Angle φ (deg)")
+                angle_sl = gr.Slider(155.0, 180.0, value=180.0, step=0.5, label="Axial Bridge Bond Angle φ (deg)")
                 eps_sl = gr.Slider(0.50, 2.50, value=1.00, step=0.05, label="Dielectric Cladding Multiplier (ε / ε₀)")
                 run_btn = gr.Button("Run 3D XY Phase-Locking Simulation", variant="primary")
 

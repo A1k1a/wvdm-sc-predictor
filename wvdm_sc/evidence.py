@@ -1,0 +1,97 @@
+"""Traceable partial material inputs, isolated from empirical predictors and labels."""
+import json
+import math
+from urllib.parse import urlparse
+
+from scipy import constants as c
+
+from .benchmarks import _resolve_data_file
+from .physics import orbit_geometry
+
+FIELDS = {
+    "oscillations": {"frequency_t", "mass_me", "mass_error_me", "published_ef_mev"},
+    "band_structure": {"a_angstrom", "c_over_a", "dos_sigma_light_per_ev",
+                       "dos_sigma_heavy_per_ev", "dos_pi_per_ev", "plasma_ab_ev", "plasma_c_ev"},
+    "optical_fit": {"background_ab", "background_c", "extended_drude_background_ab",
+                    "extended_drude_background_c"},
+    "phonons": {"lambda_ep", "log_phonon_mev"},
+    "nickelate_reference": {"plasma_ab_squared_ev2", "plasma_c_squared_ev2"},
+    "nearby_sample": {"chain_mode_mev"},
+}
+REFERENCE_ONLY = {"optical_fit", "nearby_sample", "nickelate_reference"}
+
+
+def _numbers(values, expected):
+    if not isinstance(values, dict) or set(values) != expected:
+        raise ValueError(f"Expected exactly {sorted(expected)}")
+    for key, v in values.items():
+        if type(v) not in (int, float) or not math.isfinite(v) or v <= 0:
+            raise ValueError(f"Invalid positive quantity {key}")
+
+
+def _orbit(row):
+    if not isinstance(row, dict) or not isinstance(row.get("orbit"), str) or not row["orbit"].strip():
+        raise ValueError("Missing orbit identifier")
+    _numbers({k: v for k, v in row.items() if k != "orbit"}, FIELDS["oscillations"])
+    geometry = orbit_geometry(row["frequency_t"])
+    # Optional parabolic comparison only. No energy or mass enters geometry.
+    # In eV the elementary charge cancels. Published EF is a check only.
+    ef = c.hbar * row["frequency_t"] / (row["mass_me"] * c.m_e)
+    return dict(orbit=row["orbit"], derived_ef_mev=ef * 1000,
+                kf_inv_angstrom=geometry["equivalent_radius_inv_angstrom"], **geometry)
+
+
+def _derive(kind, values):
+    if kind == "oscillations":
+        if not isinstance(values, list) or not values:
+            raise ValueError("Expected orbit rows")
+        rows = [_orbit(v) for v in values]
+        if len({r["orbit"] for r in rows}) != len(rows):
+            raise ValueError("Duplicate orbit")
+        return rows
+    _numbers(values, FIELDS[kind])
+    if kind in REFERENCE_ONLY:
+        return None
+    if kind == "phonons":
+        return {"log_phonon_ev": values["log_phonon_mev"] / 1000}
+    dos = sum(values[k] for k in sorted(FIELDS[kind]) if k.startswith("dos_"))
+    return dict(dos_per_ev_per_spin_per_formula=dos,
+                c_angstrom=values["a_angstrom"] * values["c_over_a"],
+                normal_drude_weight_ab_over_c=(values["plasma_ab_ev"] / values["plasma_c_ev"])**2)
+
+
+def inventory(data=None):
+    if data is None:
+        data = json.loads(_resolve_data_file("independent_inputs.json").read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or set(data) != {"schema", "systems", "records"} or data["schema"] != 1:
+        raise ValueError("Unknown material registry schema")
+    systems = data["systems"]
+    if not isinstance(systems, list) or not systems or not all(isinstance(s, str) and s.strip() for s in systems):
+        raise ValueError("Expected nonempty material identifiers")
+    if len(set(systems)) != len(systems) or not isinstance(data["records"], list):
+        raise ValueError("Duplicate material or invalid records")
+    rows = {s: dict(status="missing", evidence=[], material_tc_k=None) for s in systems}
+    seen = set()
+    labels = {"system", "kind", "source", "locator", "conditions", "limitations", "uncertainty"}
+    for r in data["records"]:
+        if not isinstance(r, dict) or set(r) != labels | {"values"} or not all(
+                isinstance(r[k], str) and r[k].strip() for k in labels):
+            raise ValueError("Incomplete provenance or unexpected field")
+        link = urlparse(r["source"])
+        kind = r["kind"]
+        key = (r["system"], kind, r["source"], r["locator"], r["conditions"])
+        if (link.scheme != "https" or not link.netloc or kind not in FIELDS
+                or r["system"] not in rows or key in seen):
+            raise ValueError(f"Invalid or duplicate source record {key}")
+        seen.add(key)
+        row = rows[r["system"]]
+        derived = _derive(kind, r["values"])
+        role = "reference_only" if kind in REFERENCE_ONLY else "partial"
+        row["evidence"].append(dict(**r, role=role, derived=derived))
+        if row["status"] != "partial":
+            row["status"] = role
+    counts = {status: sum(row["status"] == status for row in rows.values())
+              for status in ("partial", "reference_only", "missing")}
+    return dict(coverage=counts, material_predictions=0,
+                limitation="No independently established material-specific bare XY couplings or pairing criterion.",
+                systems=rows)

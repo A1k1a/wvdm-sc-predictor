@@ -66,6 +66,11 @@ class WvdMPhaseLockingSimulator:
                 weights.append(1.0)
         return weights
 
+    @staticmethod
+    def _jackknife_se(values):
+        values = np.asarray(values, dtype=float)
+        return float(np.sqrt((len(values) - 1) * np.mean((values - values.mean()) ** 2)))
+
     def simulate(
         self,
         mat: CrystalMicrocavityParams,
@@ -80,6 +85,12 @@ class WvdMPhaseLockingSimulator:
         """Run Stage 3 multi-temperature phase-locking simulation and extract Tc, lambda_ab, lambda_c."""
         t_start = time.perf_counter()
         t_min, t_max, n_temps = temp_range_k
+        if not (0 < t_min < t_max and math.isfinite(t_max)) or n_temps < 2:
+            raise ValueError("Need at least two positive, increasing finite temperatures")
+        if n_equil < 0 or n_meas < 4 or min(grid_size) <= 0:
+            raise ValueError("Invalid grid or sweep counts, need at least four measurements")
+        if method not in ("pt_mc", "langevin") or (method == "langevin" and not HAS_TORCH):
+            raise ValueError("Unsupported method or unavailable Langevin backend")
 
         k_xy_ev = coupling.k_xy_mev * 1e-3
         k_zi_ev = coupling.k_z_intra_mev * 1e-3
@@ -168,13 +179,17 @@ class WvdMPhaseLockingSimulator:
             temps_np, ups_site_ev, cz_intra, k_xy_sim_ev, k_zi_ev, k_ze_sim_ev, n_p, lx
         )
 
+        if pred_tc == temps_np[-1] or (pred_tc == 0 and coupling.passes_prescreen):
+            warnings.warn("No resolved interior crossing. The historical endpoint estimate "
+                          "is grid-limited. Extend the temperature range before interpretation.",
+                          RuntimeWarning, stacklevel=2)
         block_tcs = [
             self._extract_critical_temperature(
-                temps_np, blk_ev, cz_intra, k_xy_sim_ev, k_zi_ev, k_ze_sim_ev, n_p, lx
+                temps_np, blk_ev, blk_cz, k_xy_sim_ev, k_zi_ev, k_ze_sim_ev, n_p, lx
             )
-            for blk_ev in ups_blocks_ev
+            for blk_ev, blk_cz in ups_blocks_ev
         ]
-        stat_std = float(np.std(block_tcs)) if len(block_tcs) > 1 else 0.0
+        stat_std = self._jackknife_se(block_tcs) if len(block_tcs) > 1 else 0.0
         dt_grid = float(temps_np[1] - temps_np[0]) if len(temps_np) > 1 else 1.0
         ci_half = max(1.96 * stat_std, 0.5 * dt_grid) if pred_tc > 0.0 else 0.0
 
@@ -373,6 +388,7 @@ class WvdMPhaseLockingSimulator:
 
         n_blocks = 4
         block_ups = [torch.zeros(n_t, dtype=torch.float64, device=self.device) for _ in range(n_blocks)]
+        block_cz = [v * 0 for v in block_ups]
         block_counts = [0 for _ in range(n_blocks)]
         r_acc = torch.zeros(n_t, dtype=torch.float64, device=self.device)
         cz_acc = torch.zeros(n_t, dtype=torch.float64, device=self.device)
@@ -411,7 +427,7 @@ class WvdMPhaseLockingSimulator:
                     proposal = torch.remainder(theta + rand_u * prop_width, two_pi)
                     de = -(hx * (torch.cos(proposal) - torch.cos(theta)) + hy * (torch.sin(proposal) - torch.sin(theta)))
                     rand_acc = torch.rand(theta.shape, generator=gen, dtype=dtype, device=self.device)
-                    accept = mask & ((de <= 0.0) | (rand_acc < torch.exp(-torch.clamp(beta_4d * de, max=60.0))))
+                    accept = mask & ((de <= 0.0) | (rand_acc < torch.exp(-torch.clamp(beta_4d * de, min=0.0))))
                     theta = torch.where(accept, proposal, theta)
 
             if sweep % 5 == 0 and n_t >= 2:
@@ -421,7 +437,7 @@ class WvdMPhaseLockingSimulator:
                 idx_b = idx_a + 1
                 delta = (beta[idx_a] - beta[idx_b]) * (energies[idx_a] - energies[idx_b])
                 r_pt = torch.rand(idx_a.shape, generator=gen, dtype=dtype, device=self.device)
-                do_swap = (delta >= 0.0) | (r_pt < torch.exp(torch.clamp(delta, min=-60.0, max=0.0)))
+                do_swap = (delta >= 0.0) | (r_pt < torch.exp(torch.clamp(delta, max=0.0)))
                 swap_a = idx_a[do_swap]
                 swap_b = idx_b[do_swap]
                 if swap_a.numel() > 0:
@@ -453,7 +469,9 @@ class WvdMPhaseLockingSimulator:
                 if n_p >= 2 and intra_mask.sum() > 0:
                     cos_dz = torch.cos(dz).mean(dim=(1, 2), dtype=torch.float64)
                     intra_m_d = intra_mask.to(torch.float64)
-                    cz_acc += (cos_dz * intra_m_d).sum(dim=1) / intra_m_d.sum()
+                    cz_step = (cos_dz * intra_m_d).sum(dim=1) / intra_m_d.sum()
+                    block_cz[b_idx] += cz_step
+                    cz_acc += cz_step
                 n_samples += 1
 
         total_ups = sum(block_ups) / max(n_samples, 1)
@@ -461,7 +479,10 @@ class WvdMPhaseLockingSimulator:
         for b in range(n_blocks):
             rem_count = n_samples - block_counts[b]
             if rem_count > 0:
-                jk_curves.append(((sum(block_ups) - block_ups[b]) / rem_count).detach().cpu().numpy())
+                jk_curves.append((
+                    ((sum(block_ups) - block_ups[b]) / rem_count).detach().cpu().numpy(),
+                    ((cz_acc - block_cz[b]) / rem_count).detach().cpu().numpy(),
+                ))
 
         return (
             (r_acc / max(n_samples, 1)).detach().cpu().numpy(),
@@ -486,7 +507,7 @@ class WvdMPhaseLockingSimulator:
         n_t = len(temps_np)
         rng = np.random.default_rng(seed)
         k_b_t = temps_np * K_B_EV
-        beta = 1.0 / np.maximum(k_b_t, 1e-8)
+        beta = 1.0 / k_b_t
         beta_4d = beta[:, None, None, None]
 
         plane_w = self._plane_doping_weights(n_p, lz)
@@ -509,7 +530,7 @@ class WvdMPhaseLockingSimulator:
         theta = rng.uniform(0.0, 2.0 * math.pi, size=(n_t, lx, ly, lz))
         theta[: n_t // 2] *= 0.25
 
-        k_scale = max(2.0 * k_xy_ev + 0.5 * (k_zi_ev + k_ze_ev), 1e-5)
+        k_scale = 2.0 * k_xy_ev + 0.5 * (k_zi_ev + k_ze_ev)
         prop_width = np.minimum(math.pi, 2.4 * np.sqrt(k_b_t / k_scale))[:, None, None, None]
 
         def local_field(th):
@@ -535,6 +556,7 @@ class WvdMPhaseLockingSimulator:
 
         n_blocks = 4
         block_ups = [np.zeros(n_t, dtype=np.float64) for _ in range(n_blocks)]
+        block_cz = [v * 0 for v in block_ups]
         block_counts = [0 for _ in range(n_blocks)]
         r_acc = np.zeros(n_t, dtype=np.float64)
         cz_acc = np.zeros(n_t, dtype=np.float64)
@@ -545,13 +567,13 @@ class WvdMPhaseLockingSimulator:
             for mask in (even_mask, odd_mask):
                 hx, hy = local_field(theta)
                 reflected = (2.0 * np.arctan2(hy, hx) - theta) % (2.0 * math.pi)
-                theta = np.where(mask & ((hx * hx + hy * hy) > 1e-18), reflected, theta)
+                theta = np.where(mask & ((hx != 0) | (hy != 0)), reflected, theta)
 
             for mask in (even_mask, odd_mask):
                 hx, hy = local_field(theta)
                 prop = (theta + rng.uniform(-1.0, 1.0, size=theta.shape) * prop_width) % (2.0 * math.pi)
                 de = -(hx * (np.cos(prop) - np.cos(theta)) + hy * (np.sin(prop) - np.sin(theta)))
-                acc = mask & ((de <= 0.0) | (rng.random(size=theta.shape) < np.exp(-np.minimum(beta_4d * de, 60.0))))
+                acc = mask & ((de <= 0.0) | (rng.random(size=theta.shape) < np.exp(-np.maximum(beta_4d * de, 0.0))))
                 theta = np.where(acc, prop, theta)
 
             if sweep % 5 == 0 and n_t >= 2:
@@ -559,7 +581,7 @@ class WvdMPhaseLockingSimulator:
                 parity = (sweep // 5) % 2
                 for i in range(parity, n_t - 1, 2):
                     delta = (beta[i] - beta[i + 1]) * (energies[i] - energies[i + 1])
-                    if delta >= 0.0 or rng.random() < math.exp(max(delta, -60.0)):
+                    if delta >= 0.0 or rng.random() < math.exp(delta):
                         theta[[i, i + 1]] = theta[[i + 1, i]]
                         energies[[i, i + 1]] = energies[[i + 1, i]]
 
@@ -583,7 +605,9 @@ class WvdMPhaseLockingSimulator:
                 r_acc += np.sqrt(cos_m * cos_m + sin_m * sin_m)
                 if n_p >= 2 and intra_mask.sum() > 0:
                     cos_dz = np.cos(dz).mean(axis=(1, 2))
-                    cz_acc += (cos_dz * intra_mask).sum(axis=1) / intra_mask.sum()
+                    cz_step = (cos_dz * intra_mask).sum(axis=1) / intra_mask.sum()
+                    block_cz[b_idx] += cz_step
+                    cz_acc += cz_step
                 n_samples += 1
 
         total_ups = sum(block_ups) / max(n_samples, 1)
@@ -591,7 +615,7 @@ class WvdMPhaseLockingSimulator:
         for b in range(n_blocks):
             rem = n_samples - block_counts[b]
             if rem > 0:
-                jk_curves.append((sum(block_ups) - block_ups[b]) / rem)
+                jk_curves.append(((sum(block_ups) - block_ups[b]) / rem, (cz_acc - block_cz[b]) / rem))
 
         return (
             r_acc / max(n_samples, 1),

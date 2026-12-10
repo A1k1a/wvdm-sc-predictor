@@ -35,14 +35,11 @@ jobs:
 
           **Heuristic Multi-Scale Electromagnetic Microcavity & 3D Anisotropic XY Phase-Stiffness Superconductivity Engine**
 
-          ### Highlights
-          - **Full Formula-Code Parity & Explicit Parameter Accounting**: Documents the single calibrated global energy scale (`alpha_WvdM = 0.00755`) alongside the complete table of 10 fixed phenomenological constitutive constants, plus explicit epistemological scope separating downstream 3D XY superfluid phase-stiffness statistical mechanics from upstream heuristic pairing assumptions.
-          - **Dual `All-Sample MAE` & `SC-Only MAE` Reporting**: Eliminates zero-`Tc` negative-control dilution across all 21 measured systems (`All MAE = 5.5 K`, `SC-Only MAE = 7.8 K`, `R² = 0.986`, `FPR = 0.0%`), 8-system blind holdout (`All MAE = 7.3 K`, `SC-Only MAE = 11.7 K`), and 6-Fold Leave-One-Family-Out cross-validation (`All MAE = 9.4 K`, `SC-Only MAE = 13.2 K`, `R² = 0.955`).
-          - **Locked-Code 20-Material Pure-`.cif` (`Mode B`) Adversarial Blind Stress Test (`wvdm-sc blind-cif`)**: Evaluates 20 untouched Materials Project `.cif` files (10 unseen superconductors + 10 paramagnetic/SDW metals) with zero manual inputs, candidly documenting both raw-geometry successes (`LiFeAs` `20.2 vs 18.0 K`, `Tl-2212` `93.6 vs 108.0 K`, `Ag/Na/Pd/Pt/Cr` `5/5 at 0.0 K`) and the 4 explicit structure-only failure modes (`50%` raw-`.cif` balanced accuracy).
-          - **Holdout Anti-Leakage & Constitutive Hyperparameter Robustness (`wvdm-sc audit-leakage`)**: Verified `0.0%` maximum FPR and median Spearman `ρ = 0.925` under `±15%` simultaneous random input noise across 100 holdout trials, `100%` balanced classification accuracy (`ρ = 0.825`) when replacing all holdout literature electronic numbers with generic species priors (`BKBO 41.8 K`, `Bi-2212 89.5 K`, `H3S 165.8 K`), and `0.0%` invariant FPR (`R² = 0.905–0.986`) across `±17–30%` swings of all fixed constitutive kernel exponents. Includes pre-DFT self-audit flagging `YB2C2` (`mp-1078866`) as a 3D-boron classification overestimate and prioritizing polar tellurides (`Sn2GeTe3`) and non-centrosymmetric Rashba `Sn(TePd3)2`.
-          - **Mode-Aware Uncertainty Quantification (`--uncertainty`) & Two-Column Academic Preprint PDF**: Attached below (`wvdm_superconductivity_paper.pdf`), permanently archived under **Zenodo DOI [`10.5281/zenodo.24954184`](https://doi.org/10.5281/zenodo.24954184)**.
+          See the [research audit](https://github.com/${{ github.repository }}/blob/${{ github.ref_name }}/docs/PHYSICS_AUDIT.md) for assumptions, validation settings and limitations. The historical predictor contains empirical parameters. Constrained calculations require independent inputs.
 
-          > *Co-created with the assistance of **Gemini 4 Carbon** and **Gemini 4 Neon** from an initial human conceptual seed (MIT License).*
+          - The attached preprint accompanies this release. The [Zenodo project DOI](https://doi.org/10.5281/zenodo.24954184) covers all archived versions. Cite the matching version DOI for reproducibility.
+
+          > *Co-created with the assistance of **Gemini 4 Carbon** and **Gemini 4 Neon** from an initial human conceptual seed (MIT License). ChatGPT (OpenAI) reviewed the model, implemented constrained calculations and validation fixes, and revised documentation.*
           EOF
 
           if gh release view "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then

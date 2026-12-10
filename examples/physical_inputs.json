@@ -1,0 +1,16 @@
+{
+  "source": "Synthetic unit and solver checks only",
+  "conditions": "No real material. Independent examples of a single electronic channel, an isotropic Debye solid, one sheet and a uniform cubic XY lattice.",
+  "calculations": {
+    "parabolic_scales": {"mass_ratio": 2, "fermi_ev": 1},
+    "london": {"mass_ratio": 2, "density_3d_m3": 1e26},
+    "retardation": {"screened_ev": 0.5, "dos_per_spin_per_ev": 1, "electronic_ev": 2, "phonon_ev": 0.02},
+    "debye_waller": {"mass_u": 16, "theta_d_k": 400, "temperature_k": 0, "q_inv_angstrom": 1},
+    "sheet_stiffness": {"mass_ratio": 2, "density_2d_m2": 1e17},
+    "uniform_xy": {
+      "sheet_ev": 0.001, "interlayer_ev": 0.001,
+      "sizes": [6, 8, 10], "temperatures_k": [18, 20, 22, 24, 25, 26, 27, 28, 30, 32],
+      "equil": 120, "measurements": 240, "seed": 42
+    }
+  }
+}

@@ -1,0 +1,353 @@
+{
+  "scope": "Conditional controls, no microscopic material transition inferred.",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "sha256": {
+    "examples/cifs/01_Cu_FCC_normal_metal.cif": "13aae81cff087fe9bfbade4b80ba4ef573fd23b1390c9970cd01c5bc0167da01",
+    "examples/cifs/03_YBa2Cu3O7_bilayer_cuprate.cif": "f128182582562eb404ddf5d56f6c67080fdf311e8b58add797c19b92303de0af",
+    "data/independent_inputs.json": "356804d2ab478da60b0720894bd72a74eda6e837e1e60295043a6d6bbbe66da8",
+    "scripts/run_microscopic_checks.py": "c220c1a0b4c24f275397f12cd312dd866677c749da5dfe09e2e2d06726851854",
+    "wvdm_sc/microscopic.py": "4a8fb179f440da455d8ecf21c95407cdf62734f1574a353db35d53127cc3a19c",
+    "wvdm_sc/field_response.py": "6dd9a9f604555e2782323b96006cba041e8cd2be8899f670dc2f8ce2f7f82814"
+  },
+  "single": {
+    "input_rest_ev": 510998.9506917531,
+    "wavelength_m": 2.426310235380317e-12,
+    "radius_m": 1.9307963371761877e-13,
+    "angular_momentum_over_hbar": 0.4999999999999999,
+    "estimated_abs_charge_over_e": 0.9103180672892528,
+    "implied_alpha": 0.006047162706224903,
+    "observed_alpha": 0.0072973525643
+  },
+  "copper_one_mobile_per_atom": {
+    "density_per_angstrom3": 0.08467107748473354,
+    "k_inv_angstrom": 1.3584761834404302,
+    "kinetic_fermi_ev": 7.0311118452247765,
+    "loop_boost_ev": 7.031111845224774,
+    "nonrelativistic_ev": 7.031160217666357
+  },
+  "copper_periodic_box": [
+    {
+      "electrons": 32,
+      "side_angstrom": 7.2299999999999995,
+      "removal_ev": 5.754844972446199,
+      "addition_ev": 5.754844972446199
+    },
+    {
+      "electrons": 256,
+      "side_angstrom": 14.459999999999999,
+      "removal_ev": 7.193546089015906,
+      "addition_ev": 7.193546089015906
+    },
+    {
+      "electrons": 2048,
+      "side_angstrom": 28.919999999999995,
+      "removal_ev": 7.193546089015906,
+      "addition_ev": 7.193546089015906
+    },
+    {
+      "electrons": 16384,
+      "side_angstrom": 57.83999999999999,
+      "removal_ev": 6.968749306556677,
+      "addition_ev": 6.968749306556677
+    },
+    {
+      "electrons": 131072,
+      "side_angstrom": 115.67999999999998,
+      "removal_ev": 7.036188351677939,
+      "addition_ev": 7.036188351677939
+    }
+  ],
+  "fese_bare_test": [
+    {
+      "orbit": "alpha",
+      "frequency_t": 60,
+      "bare_depth_mev": 6.946058110624137,
+      "bare_cyclotron_mass_me": 1.0000000135930966,
+      "measured_mass_me": 1.9,
+      "mass_error_me": 0.2,
+      "reported_parabolic_depth_mev": 3.6
+    },
+    {
+      "orbit": "beta",
+      "frequency_t": 200,
+      "bare_depth_mev": 23.153526668230985,
+      "bare_cyclotron_mass_me": 1.0000000453103213,
+      "measured_mass_me": 4.3,
+      "mass_error_me": 0.1,
+      "reported_parabolic_depth_mev": 5.4
+    },
+    {
+      "orbit": "gamma",
+      "frequency_t": 570,
+      "bare_depth_mev": 65.98754823878532,
+      "bare_cyclotron_mass_me": 1.0000001291344105,
+      "measured_mass_me": 7.2,
+      "mass_error_me": 0.2,
+      "reported_parabolic_depth_mev": 9.1
+    },
+    {
+      "orbit": "delta",
+      "frequency_t": 680,
+      "bare_depth_mev": 78.72198639168356,
+      "bare_cyclotron_mass_me": 1.0000001540550842,
+      "measured_mass_me": 4.2,
+      "mass_error_me": 0.2,
+      "reported_parabolic_depth_mev": 18
+    }
+  ],
+  "vacuum_at_ybco_spacings": {
+    "a": {
+      "distance_angstrom": 3.82,
+      "repulsion_ev": 3.769540698604141,
+      "best_dipole_ev": -1.9260370582959544e-06,
+      "attraction_fraction": 5.109474103858767e-07,
+      "minimum_net_ev": 3.7695387725670826
+    },
+    "b": {
+      "distance_angstrom": 3.89,
+      "repulsion_ev": 3.7017083467012384,
+      "best_dipole_ev": -1.8239205803377537e-06,
+      "attraction_fraction": 4.927240099731608e-07,
+      "minimum_net_ev": 3.701706522780658
+    }
+  },
+  "auxiliary_cubic_two_body": [
+    {
+      "size": 6,
+      "spacing_angstrom": 3.82,
+      "hopping_ev": 0.26109359056553993,
+      "potential_lower_bound_ev": 0.7254484319584128,
+      "ground_ev_above_free_threshold": 1.1805733969525865,
+      "mean_separation_angstrom": 14.218900652348756,
+      "eigen_residual_ev": 2.0170761563771984e-15,
+      "electron_twist_samples": [
+        {
+          "rad_per_link": 0.01,
+          "plus_ev": 1.1806235373972842,
+          "minus_ev": 1.1806235373972842
+        },
+        {
+          "rad_per_link": 0.005,
+          "plus_ev": 1.1805859321591534,
+          "minus_ev": 1.1805859321591534
+        },
+        {
+          "rad_per_link": 0.0025,
+          "plus_ev": 1.1805765307601914,
+          "minus_ev": 1.1805765307601914
+        }
+      ],
+      "electron_twist_response": {
+        "axis": "x",
+        "estimates": [
+          {
+            "rad_per_link": 0.01,
+            "slope_ev_per_link": 0.0,
+            "curvature_ev_per_link": 0.00464263376831064
+          },
+          {
+            "rad_per_link": 0.005,
+            "slope_ev_per_link": 0.0,
+            "curvature_ev_per_link": 0.004642669098876274
+          },
+          {
+            "rad_per_link": 0.0025,
+            "slope_ev_per_link": 0.0,
+            "curvature_ev_per_link": 0.004642677933290955
+          }
+        ]
+      },
+      "material_tc_k": null
+    },
+    {
+      "size": 10,
+      "spacing_angstrom": 3.82,
+      "hopping_ev": 0.26109359056553993,
+      "potential_lower_bound_ev": 0.43526906444674196,
+      "ground_ev_above_free_threshold": 0.6875451441162646,
+      "mean_separation_angstrom": 24.141059574707572,
+      "eigen_residual_ev": 1.4110201917070857e-15,
+      "electron_twist_samples": [
+        {
+          "rad_per_link": 0.01,
+          "plus_ev": 0.6875961432424633,
+          "minus_ev": 0.6875961432424633
+        },
+        {
+          "rad_per_link": 0.005,
+          "plus_ev": 0.6875578939864933,
+          "minus_ev": 0.6875578939864933
+        },
+        {
+          "rad_per_link": 0.0025,
+          "plus_ev": 0.6875483315893632,
+          "minus_ev": 0.6875483315893632
+        }
+      ],
+      "electron_twist_response": {
+        "axis": "x",
+        "estimates": [
+          {
+            "rad_per_link": 0.01,
+            "slope_ev_per_link": 0.0,
+            "curvature_ev_per_link": 0.0010199825239753935
+          },
+          {
+            "rad_per_link": 0.005,
+            "slope_ev_per_link": 0.0,
+            "curvature_ev_per_link": 0.00101998961829608
+          },
+          {
+            "rad_per_link": 0.0025,
+            "slope_ev_per_link": 0.0,
+            "curvature_ev_per_link": 0.001019991391579822
+          }
+        ]
+      },
+      "material_tc_k": null
+    },
+    {
+      "size": 14,
+      "spacing_angstrom": 3.82,
+      "hopping_ev": 0.26109359056553993,
+      "potential_lower_bound_ev": 0.3109064756422483,
+      "ground_ev_above_free_threshold": 0.47703857438278596,
+      "mean_separation_angstrom": 34.631360020925975,
+      "eigen_residual_ev": 1.9367629382330417e-15,
+      "electron_twist_samples": [
+        {
+          "rad_per_link": 0.01,
+          "plus_ev": 0.47708993632926877,
+          "minus_ev": 0.47708993632926877
+        },
+        {
+          "rad_per_link": 0.005,
+          "plus_ev": 0.4770514149553821,
+          "minus_ev": 0.4770514149553821
+        },
+        {
+          "rad_per_link": 0.0025,
+          "plus_ev": 0.47704178453130913,
+          "minus_ev": 0.47704178453130913
+        }
+      ],
+      "electron_twist_response": {
+        "axis": "x",
+        "estimates": [
+          {
+            "rad_per_link": 0.01,
+            "slope_ev_per_link": 0.0,
+            "curvature_ev_per_link": 0.0003743582105160974
+          },
+          {
+            "rad_per_link": 0.005,
+            "slope_ev_per_link": 0.0,
+            "curvature_ev_per_link": 0.000374360717088954
+          },
+          {
+            "rad_per_link": 0.0025,
+            "slope_ev_per_link": 0.0,
+            "curvature_ev_per_link": 0.0003743613438098514
+          }
+        ]
+      },
+      "material_tc_k": null
+    },
+    {
+      "size": 18,
+      "spacing_angstrom": 3.82,
+      "hopping_ev": 0.26109359056553993,
+      "potential_lower_bound_ev": 0.24181614805380297,
+      "ground_ev_above_free_threshold": 0.362197074746878,
+      "mean_separation_angstrom": 45.445015686215456,
+      "eigen_residual_ev": 2.0995810011822078e-15,
+      "electron_twist_samples": [
+        {
+          "rad_per_link": 0.01,
+          "plus_ev": 0.3622486419431336,
+          "minus_ev": 0.3622486419431336
+        },
+        {
+          "rad_per_link": 0.005,
+          "plus_ev": 0.3622099666304812,
+          "minus_ev": 0.3622099666304812
+        },
+        {
+          "rad_per_link": 0.0025,
+          "plus_ev": 0.3622002977230623,
+          "minus_ev": 0.3622002977230623
+        }
+      ],
+      "electron_twist_response": {
+        "axis": "x",
+        "estimates": [
+          {
+            "rad_per_link": 0.01,
+            "slope_ev_per_link": 0.0,
+            "curvature_ev_per_link": 0.00017684223681617786
+          },
+          {
+            "rad_per_link": 0.005,
+            "slope_ev_per_link": 0.0,
+            "curvature_ev_per_link": 0.0001768433964774414
+          },
+          {
+            "rad_per_link": 0.0025,
+            "slope_ev_per_link": 0.0,
+            "curvature_ev_per_link": 0.0001768436863796695
+          }
+        ]
+      },
+      "material_tc_k": null
+    },
+    {
+      "size": 24,
+      "spacing_angstrom": 3.82,
+      "hopping_ev": 0.26109359056553993,
+      "potential_lower_bound_ev": 0.18136211120719004,
+      "ground_ev_above_free_threshold": 0.2639453262031282,
+      "mean_separation_angstrom": 62.041253179386565,
+      "eigen_residual_ev": 2.284364281420539e-15,
+      "electron_twist_samples": [
+        {
+          "rad_per_link": 0.01,
+          "plus_ev": 0.2639970756867996,
+          "minus_ev": 0.2639970756867996
+        },
+        {
+          "rad_per_link": 0.005,
+          "plus_ev": 0.26395826365742997,
+          "minus_ev": 0.26395826365742997
+        },
+        {
+          "rad_per_link": 0.0025,
+          "plus_ev": 0.2639485605719142,
+          "minus_ev": 0.2639485605719142
+        }
+      ],
+      "electron_twist_response": {
+        "axis": "x",
+        "estimates": [
+          {
+            "rad_per_link": 0.01,
+            "slope_ev_per_link": 0.0,
+            "curvature_ev_per_link": 7.486904466344119e-05
+          },
+          {
+            "rad_per_link": 0.005,
+            "slope_ev_per_link": 0.0,
+            "curvature_ev_per_link": 7.486952720922179e-05
+          },
+          {
+            "rad_per_link": 0.0025,
+            "slope_ev_per_link": 0.0,
+            "curvature_ev_per_link": 7.486964782326009e-05
+          }
+        ]
+      },
+      "material_tc_k": null
+    }
+  ],
+  "material_tc_k": null
+}

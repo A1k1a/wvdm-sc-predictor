@@ -1,27 +1,26 @@
 """Statistical Validation V2 & Uncertainty Quantification Engine (`wvdm_sc.validation_uq`).
 
 Preserves the single-parameter YBCO baseline (`ALPHA_WVDM_CALIBRATED = 0.00755`) completely
-intact while adding three publication-grade statistical validation pillars:
+intact while adding three retrospective diagnostics:
 
 1. **6-Fold Leave-One-Family-Out (LOFO) Cross-Validation**:
    Partitions all 21 measured systems (13 benchmark + 8 holdout, including 6 negative controls)
    into 6 strictly disjoint physical families, grouping homologous negative controls with their
    parent family (e.g., ambient tilted `La3Ni2O7` and `La2NiO4` held out together with 15 GPa
-   `La3Ni2O7`) to eliminate threshold data leakage. Optimizes the single global coupling `alpha`
+   `La3Ni2O7`) to reduce family overlap. Optimizes the single global coupling `alpha`
    on the remaining 5 families via a log-balanced + false-positive-margin loss, and evaluates
    generalization on the held-out family using the full 3D Parallel-Tempering XY Monte Carlo solver.
 
 2. **Parameter Sensitivity & Identifiability / Collinearity Audit**:
    Computes normalized log-elasticities across `WvdMPairingKernel` mechanisms and evaluates the
    Fisher Information / Jacobian condition number of a 4-parameter power-law expansion
-   `alpha_eff = alpha_0 * (E_F)^a * (m*)^b * (eps)^c`, proving mathematically why single-parameter
-   calibration avoids severe collinearity and out-of-family overfitting.
+   `alpha_eff = alpha_0 * (E_F)^a * (m*)^b * (eps)^c`, to assess collinearity on this dataset.
 
-3. **Mode-Aware Bayesian / Monte Carlo Uncertainty Quantification (UQ)**:
+3. **Mode-Aware Scenario Monte Carlo Uncertainty Quantification (UQ)**:
    Propagates parameter and calibration uncertainties (`±6-8%` in Mode A literature/DFT mode;
    `±18-20%` log-normal electronic/dielectric prior uncertainty in Mode B structure-only mode)
-   across `M = 250` draws to report `Tc_median`, 95% credible intervals `[P2.5, P97.5]`,
-   superconducting probability `P(Tc > 1 K)`, liquid-nitrogen probability `P(Tc > 77 K)`,
+   across `M = 250` draws to report `Tc_median`, central 95% scenario intervals `[P2.5, P97.5]`,
+   simulated fraction `P(Tc > 1 K)`, simulated fraction `P(Tc > 77 K)`,
    and the dominant uncertainty driver for targeted DFPT/ARPES follow-up.
 """
 
@@ -39,9 +38,7 @@ from .benchmarks import (
 from .feature_extractor import SPECIES_ELECTRONIC_PRIORS
 from .kernel import (
     ALPHA_WVDM_CALIBRATED,
-    E2_OVER_4PI_EPS0_EV_A,
     K_B_EV,
-    MU0_MUB2_OVER_4PI_EV_A3,
     WvdMPairingKernel,
 )
 from .models import CouplingBreakdown, CrystalMicrocavityParams
@@ -59,7 +56,7 @@ FAMILY_ORDER: List[str] = [
 
 @dataclass
 class LOFOFoldResult:
-    """Out-of-family blind generalization result for one held-out crystal family."""
+    """Retrospective out-of-family result for one held-out crystal family."""
 
     family: str
     n_train: int
@@ -178,14 +175,14 @@ def _build_control_variate_anchors(
     for m in materials:
         cb0 = base_kernel.evaluate(m)
         sur0 = analytical_xy_tc_surrogate_k(m, cb0)
-        if sur0 > 0.2:
+        if cb0.passes_prescreen:
             mc0 = float(
                 sim.simulate(
                     m, cb0, grid_size=grid_size, n_equil=sweeps, n_meas=sweeps, seed=42
                 ).predicted_tc_k
             )
             base_mc_tcs[m.name] = mc0
-            anchors[m.name] = (mc0 / sur0) if mc0 > 0.0 else 1.0
+            anchors[m.name] = (mc0 / sur0) if mc0 > 0.0 and sur0 > 0.0 else 1.0
         else:
             base_mc_tcs[m.name] = 0.0
             anchors[m.name] = 1.0
@@ -209,9 +206,11 @@ def regularized_joint_loss(
     for m in train_mats:
         cb = kernel.evaluate(m)
         pred_tc = anchors.get(m.name, 1.0) * analytical_xy_tc_surrogate_k(m, cb)
-        exp_tc = float(m.exp_tc_k or 0.0)
+        if m.exp_tc_k is None:
+            raise ValueError("Unmeasured materials cannot enter historical calibration")
+        exp_tc = float(m.exp_tc_k)
 
-        if exp_tc > 0.05:
+        if exp_tc > 0.01:
             log_err = math.log((pred_tc + t0_k) / (exp_tc + t0_k))
             pos_losses.append(log_err * log_err)
         else:
@@ -270,7 +269,7 @@ def run_lofo_cross_validation(
         if not test_mats:
             continue
 
-        alpha_fold = calibrate_single_alpha(train_mats, anchors)
+        alpha_fold = calibrate_single_alpha(train_mats, {m.name: anchors[m.name] for m in train_mats})
         fold_kernel = WvdMPairingKernel(alpha_wvdm=alpha_fold)
 
         f_exp, f_base, f_lofo = [], [], []
@@ -310,9 +309,9 @@ def run_lofo_cross_validation(
         pos_mask = ~neg_mask
         n_neg = int(np.sum(neg_mask))
         n_pos = int(np.sum(pos_mask))
-        fpr_pct = (100.0 * float(np.sum(lofo_np[neg_mask] > 1.0)) / n_neg) if n_neg > 0 else 0.0
-        base_sc_mae = float(np.mean(np.abs(base_np[pos_mask] - exps_np[pos_mask]))) if n_pos > 0 else 0.0
-        lofo_sc_mae = float(np.mean(np.abs(lofo_np[pos_mask] - exps_np[pos_mask]))) if n_pos > 0 else 0.0
+        fpr_pct = (100.0 * float(np.sum(lofo_np[neg_mask] > 1.0)) / n_neg) if n_neg > 0 else math.nan
+        base_sc_mae = float(np.mean(np.abs(base_np[pos_mask] - exps_np[pos_mask]))) if n_pos > 0 else math.nan
+        lofo_sc_mae = float(np.mean(np.abs(lofo_np[pos_mask] - exps_np[pos_mask]))) if n_pos > 0 else math.nan
 
         fold_results.append(
             LOFOFoldResult(
@@ -496,6 +495,8 @@ def quantify_material_uncertainty(
       `±0.6 deg` on bridge angles, and `±0.05` on carrier occupancy, stacked with `alpha_WvdM`
       LOFO calibration uncertainty (`±3.5%`).
     """
+    if n_samples < 2 or not math.isfinite(alpha_rel_sigma) or alpha_rel_sigma < 0 or mode_override not in (None, "A", "B"):
+        raise ValueError("Invalid sample count, calibration spread or provenance mode")
     sim = WvdMPhaseLockingSimulator(device=device)
     base_kernel = WvdMPairingKernel(alpha_wvdm=ALPHA_WVDM_CALIBRATED)
     cb0 = base_kernel.evaluate(mat)
@@ -544,6 +545,7 @@ def quantify_material_uncertainty(
             fermi_energy_ev=max(0.03, mat.fermi_energy_ev * math.exp(float(z_ef[i]))),
             eps_inplane=max(1.0, mat.eps_inplane * math.exp(float(z_eps[i]))),
             eps_z_intra=max(1.0, mat.eps_z_intra * math.exp(float(z_eps[i]))),
+            eps_z_inter=max(1.0, mat.eps_z_inter * math.exp(float(z_eps[i]))),
             static_eps0=max(1.0, mat.static_eps0 * math.exp(float(z_eps0[i]))),
             lattice_stiffness_theta_k=max(60.0, mat.lattice_stiffness_theta_k * math.exp(float(z_th[i]))),
             bond_angle_inplane_deg=ang_xy,
@@ -561,14 +563,17 @@ def quantify_material_uncertainty(
         "eps_inf (Optical Dielectric Tensor)": z_eps,
         "phi_bond (Bridge Bond Angle)": d_ang,
         "alpha_WvdM (Calibration Scale)": z_alpha,
+        "Static dielectric": z_eps0,
+        "Lattice stiffness": z_th,
+        "Carrier occupancy": d_occ if mat.carrier_occupancy >= 0.10 else np.zeros_like(d_occ),
     }
     if float(np.std(tcs)) < 1e-3:
-        dom_name = "None (Sub-Threshold Nonsuperconducting)"
+        dom_name = "None (negligible simulated spread)"
         dom_share = 0.0
     else:
         r2_scores = {}
         for d_label, vec in drivers.items():
-            c = np.corrcoef(vec, tcs)[0, 1]
+            c = np.corrcoef(vec, tcs)[0, 1] if np.ptp(vec) else 0.0
             r2_scores[d_label] = float(c * c) if np.isfinite(c) else 0.0
         tot_r2 = max(sum(r2_scores.values()), 1e-9)
         dom_name = max(r2_scores, key=r2_scores.get)
@@ -724,74 +729,9 @@ def run_holdout_antileakage_and_hyperparam_audit(
     ablation_metrics = compute_validation_metrics(abl_preds, hold_exps)
 
     # 3. Fixed Constitutive Hyperparameter Perturbation Matrix across All 21 Measured Systems
-    def eval_hyper(mat: CrystalMicrocavityParams, gamma_eps=0.60, bend_k=28.0, mott_c=0.0138, e_sat=1.80) -> float:
-        xi = 6.132 / math.sqrt(max(mat.eff_mass_ratio * mat.fermi_energy_ev, 0.02))
-
-        def twg(ang: float) -> float:
-            d = math.pi - math.radians(ang)
-            c = math.cos(d)
-            return 0.0 if c <= 0.0 else (c ** 4) / (1.0 + bend_k * (math.sin(d) ** 2))
-
-        txy, tz = twg(mat.bond_angle_inplane_deg), twg(mat.bond_angle_z_deg)
-        fdw = math.exp(-26.0 / max(mat.lattice_stiffness_theta_k, 80.0))
-        soc_c = min(max(mat.soc_lock_factor, 0.0), 1.0)
-        apin = 1.0 + 0.30 * soc_c + (0.18 if mat.archetype == "Coaxial-Ring" else 0.0)
-
-        qxy = ((max(mat.eps_inplane, 1.0) / 4.0) ** gamma_eps) * (1.0 + 0.55 * mat.mag_suscept) * txy * fdw * apin
-        qzi = ((max(mat.eps_z_intra, 1.0) / 4.0) ** gamma_eps) * (1.0 + 0.60 * mat.mag_suscept) * tz * fdw * apin
-        chize = 0.55 * mat.mag_suscept if mat.dim_type == "3D" else 0.15 * mat.mag_suscept
-        qze = ((max(mat.eps_z_inter, 1.0) / 4.0) ** gamma_eps) * (1.0 + chize) * tz * fdw * (1.0 + 0.15 * soc_c)
-
-        ebeat = mat.fermi_energy_ev / (1.0 + mat.fermi_energy_ev / e_sat)
-        jxy = ALPHA_WVDM_CALIBRATED * ebeat * qxy * math.exp(-mat.d_inplane / xi)
-        jzi = ALPHA_WVDM_CALIBRATED * ebeat * qzi * math.exp(-mat.d_z_intra / xi)
-        xiz = (
-            xi
-            if (mat.dim_type == "3D" or mat.archetype == "Coaxial-Ring")
-            else max(xi * math.sqrt(min(max(mat.eps_z_inter, 1.0) / max(mat.eps_inplane, 1.0), 1.0)), 0.8)
-        )
-        jze = ALPHA_WVDM_CALIBRATED * ebeat * qze * math.exp(-mat.d_z_inter / xiz)
-
-        gmag = 2.0 if (mat.dim_type == "1D-Chain" or mat.archetype == "Coaxial-Ring") else 1.0
-        mueff = 1.0 + mat.mag_suscept + 0.25 * soc_c
-        vmxy = gmag * MU0_MUB2_OVER_4PI_EV_A3 * mueff / ((mat.d_inplane ** 2 + 0.35 ** 2) ** 1.5)
-        vmzi = gmag * MU0_MUB2_OVER_4PI_EV_A3 * mueff / ((mat.d_z_intra ** 2 + 0.35 ** 2) ** 1.5)
-        vmze = gmag * MU0_MUB2_OVER_4PI_EV_A3 * mueff / ((mat.d_z_inter ** 2 + 0.35 ** 2) ** 1.5)
-
-        def vc(r_a: float, ehf: float) -> float:
-            est = max(ehf, math.sqrt(max(ehf, 1.0) * max(mat.static_eps0, ehf)))
-            qtf_p = 1.15 * ((max(mat.eff_mass_ratio * mat.fermi_energy_ev, 0.02)) ** 0.35)
-            qtf = max(qtf_p, 1.06) if mat.carrier_occupancy >= 0.25 else qtf_p * (mat.carrier_occupancy ** 0.25)
-            vtf = (E2_OVER_4PI_EPS0_EV_A / (max(est, 1.0) * math.sqrt(r_a * r_a + 0.35 * 0.35))) * math.exp(-qtf * r_a)
-            ret = 1.0 + 2.2 * math.log(1.0 + mat.fermi_energy_ev / 0.15)
-            vm = mott_c * (max(mat.eff_mass_ratio - 1.02, 0.0) / (1.0 + 1.2 * mat.fermi_energy_ev)) * math.exp(
-                -((r_a / 2.95) ** 2)
-            )
-            return (vtf / ret) + vm
-
-        cdw_f, _ = WvdMPairingKernel.compute_cdw_and_hull_stability(mat, max(jxy, jzi))
-        fs = (mat.fermi_energy_ev / (mat.fermi_energy_ev + 0.18 * mat.eff_mass_ratio)) * min(
-            max(mat.carrier_occupancy, 0.01), 1.0
-        )
-        fmp = (
-            max(0.0, 1.0 - (mat.ferromagnetic_moment_mub / 0.65) ** 2)
-            if (mat.ferromagnetic_moment_mub >= 0.55 and mat.dim_type != "1D-Chain")
-            else 1.0
-        )
-
-        pxy = max(jxy + vmxy - vc(mat.d_inplane, mat.eps_inplane), 0.0) * cdw_f * fmp
-        pzi = max(jzi + vmzi - vc(mat.d_z_intra, mat.eps_z_intra), 0.0) * cdw_f * fmp
-        pze = max(jze + vmze - vc(mat.d_z_inter, mat.eps_z_inter), 0.0) * cdw_f * fmp
-
-        cb0 = kernel.evaluate(mat)
-        cb_p = replace(
-            cb0,
-            k_xy_mev=pxy * fs * 1e3,
-            k_z_intra_mev=pzi * fs * 1e3,
-            k_z_inter_mev=pze * fs * 1e3,
-            passes_prescreen=(mat.ferromagnetic_moment_mub < 0.65 and pxy * fs > 1e-6),
-        )
-        return anchors.get(mat.name, 1.0) * analytical_xy_tc_surrogate_k(mat, cb_p)
+    def eval_hyper(mat, **changes):
+        cb = kernel._historical_control(mat, **changes)
+        return anchors.get(mat.name, 1.0) * analytical_xy_tc_surrogate_k(mat, cb)
 
     pert_specs = [
         ("Nominal (gamma=0.60, kappa=28, U=0.0138, Es=1.8)", {}),

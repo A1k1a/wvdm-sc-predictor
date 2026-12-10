@@ -79,19 +79,36 @@ def build_diagnostic_report(
     )
 
 
+def unresolved_crossing(coupling: CouplingBreakdown, simulation: SimulationResult) -> bool:
+    """Separate grid-limited legacy endpoints from explicit pre-screen exclusions."""
+    return coupling.passes_prescreen and not (
+        simulation.temps_k[0] < simulation.predicted_tc_k < simulation.temps_k[-1]
+    )
+
+
 def format_markdown_report(report: DiagnosticReport) -> str:
     """Format DiagnosticReport in clean English GitHub-Flavored Markdown."""
     m = report.material
     c = report.coupling
     s = report.simulation
-    lam_ab = f"{s.lambda_ab0_nm:.1f} nm" if math.isfinite(s.lambda_ab0_nm) else "inf (No Meissner Effect)"
-    lam_c = f"{s.lambda_c0_nm:.1f} nm" if math.isfinite(s.lambda_c0_nm) else "inf (2D Decoupled)"
+    lam_ab = f"{s.lambda_ab0_nm:.1f} nm" if math.isfinite(s.lambda_ab0_nm) else "no finite model estimate"
+    lam_c = f"{s.lambda_c0_nm:.1f} nm" if math.isfinite(s.lambda_c0_nm) else "no finite model estimate"
     gam_str = f"{s.anisotropy_gamma:.1f}" if math.isfinite(s.anisotropy_gamma) else "inf"
     exp_str = f"{m.exp_tc_k:.1f} K" if m.exp_tc_k is not None else "Unmeasured / Candidate"
+
+    if unresolved_crossing(c, s):
+        return (
+            f"## Historical empirical model — {m.name}\n\n"
+            f"**Transition unresolved** on {s.temps_k[0]:g}–{s.temps_k[-1]:g} K. "
+            "Extend and refine the temperature grid and repeat independent seeds. "
+            "Phase classification, gap and penetration-depth estimates are withheld.\n\n"
+            f"Input provenance: {m.input_mode}. Experimental reference: {exp_str}."
+        )
 
     lines = [
         f"## WvdM Superconductivity Diagnostic Report — `{m.name}`",
         "",
+        "Historical empirical prediction. All inferred observables depend on model assumptions.",
         "### 1. Structural & Pure-WvdM 4-Rule Microcavity Audit",
         f"- **Formula / Spacegroup / Archetype**: `{m.formula or m.name}` | `{m.spacegroup or 'N/A'}` | **`{m.archetype}`** (`{m.material_id or 'Custom'}`)",
         f"- **Parameter Provenance Mode**: `{m.input_mode}`",
@@ -121,10 +138,10 @@ def format_markdown_report(report: DiagnosticReport) -> str:
         f"- **Inferred Pairing Symmetry**: **{c.pairing_symmetry}**",
         "",
         "### 3. Phase-Transition & Dual-Axis Meissner Observables",
-        f"- **Macroscopic Phase State**: **{s.phase_state}** (Device: `{s.device_used}`, Runtime `{s.elapsed_sec:.2f} s`)",
+        f"- **Model phase estimate**: **{s.phase_state}** (Device: `{s.device_used}`, Runtime `{s.elapsed_sec:.2f} s`)",
         f"- **Local Pair-Formation Scale $T^*$**: `{c.pseudogap_t_star_k:.1f} K` | "
         f"**Predicted Critical Temperature $T_c$**: **`{s.predicted_tc_k:.1f} K`** "
-        f"(95% Jackknife CI: `[{s.tc_ci_low_k:.1f}, {s.tc_ci_high_k:.1f}] K` | Exp: `{exp_str}`)",
+        f"(Approx. block jackknife range: `[{s.tc_ci_low_k:.1f}, {s.tc_ci_high_k:.1f}] K` | Exp: `{exp_str}`)",
         f"- **Zero-Temperature Pairing Gap $2\\Delta(0)$**: `{s.zero_temp_gap_2delta_mev:.2f} meV` ($2\\Delta(0) / k_B T_c = {s.gap_to_tc_ratio:.2f}$)",
         f"- **Zero-Temperature London Penetration Depths**: $\\lambda_{{ab}}(0) = \\text{{{lam_ab}}}$ | "
         f"$\\lambda_c(0) = \\text{{{lam_c}}}$ (Anisotropy $\\gamma_\\lambda = {gam_str}$)",

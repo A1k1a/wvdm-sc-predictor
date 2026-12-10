@@ -14,11 +14,11 @@ from .simulator import WvdMPhaseLockingSimulator
 
 def _resolve_data_file(filename: str) -> Path:
     repo_path = Path(__file__).resolve().parent.parent / "data" / filename
-    if repo_path.is_file():
-        return repo_path
-    pkg_path = Path(__file__).resolve().parent / filename
+    pkg_path = Path(__file__).resolve().parent / "data" / filename
     if pkg_path.is_file():
         return pkg_path
+    if repo_path.is_file():
+        return repo_path
     raise FileNotFoundError(f"Could not locate data/{filename} at {repo_path}")
 
 
@@ -87,31 +87,36 @@ def compute_validation_metrics(
     preds = np.asarray(pred_tcs, dtype=np.float64)
     exps = np.asarray(exp_tcs, dtype=np.float64)
 
+    if preds.ndim != 1 or preds.shape != exps.shape or not preds.size:
+        raise ValueError("Expected equally sized, nonempty vectors")
+    if not np.isfinite([preds, exps]).all() or min(preds.min(), exps.min()) < 0:
+        raise ValueError("Temperatures must be finite and nonnegative")
     neg_mask = exps <= 0.01
     pos_mask = ~neg_mask
     n_neg = int(np.sum(neg_mask))
     n_pos = int(np.sum(pos_mask))
 
     false_positives = int(np.sum(preds[neg_mask] > 1.0)) if n_neg > 0 else 0
-    false_negatives = int(np.sum(preds[pos_mask] <= 0.5)) if n_pos > 0 else 0
-    fpr = (false_positives / n_neg) if n_neg > 0 else 0.0
-    fnr = (false_negatives / n_pos) if n_pos > 0 else 0.0
+    false_negatives = int(np.sum(preds[pos_mask] <= 1.0)) if n_pos > 0 else 0
+    fpr = (false_positives / n_neg) if n_neg > 0 else math.nan
+    fnr = (false_negatives / n_pos) if n_pos > 0 else math.nan
     tpr = 1.0 - fnr
     tnr = 1.0 - fpr
-    bal_acc = 0.5 * (tpr + tnr) if (n_pos > 0 and n_neg > 0) else (tpr if n_pos > 0 else tnr)
+    bal_acc = 0.5 * (tpr + tnr) if (n_pos > 0 and n_neg > 0) else math.nan
 
     mae_all = float(np.mean(np.abs(preds - exps)))
     rmse_all = float(np.sqrt(np.mean((preds - exps) ** 2)))
-    sc_only_mae = float(np.mean(np.abs(preds[pos_mask] - exps[pos_mask]))) if n_pos > 0 else 0.0
-    sc_only_rmse = float(np.sqrt(np.mean((preds[pos_mask] - exps[pos_mask]) ** 2))) if n_pos > 0 else 0.0
+    sc_only_mae = float(np.mean(np.abs(preds[pos_mask] - exps[pos_mask]))) if n_pos > 0 else math.nan
+    sc_only_rmse = float(np.sqrt(np.mean((preds[pos_mask] - exps[pos_mask]) ** 2))) if n_pos > 0 else math.nan
 
     ss_res = float(np.sum((preds - exps) ** 2))
     ss_tot = float(np.sum((exps - np.mean(exps)) ** 2))
-    r2 = 1.0 - (ss_res / max(ss_tot, 1e-9))
-    rho_val, _ = spearmanr(preds, exps)
-    rho = float(rho_val) if np.isfinite(rho_val) else 0.0
+    r2 = 1.0 - ss_res / ss_tot if ss_tot > 0 else math.nan
+    rho = float(spearmanr(preds, exps)[0]) if np.ptp(preds) and np.ptp(exps) else math.nan
 
     return {
+        "false_positives": false_positives,
+        "false_negatives": false_negatives,
         "n_systems": float(len(exps)),
         "n_superconductors": float(n_pos),
         "n_negative_controls": float(n_neg),

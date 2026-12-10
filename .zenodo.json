@@ -16,6 +16,10 @@
     {
       "name": "Gemini 4 Neon",
       "affiliation": "AI Co-Creator (Theoretical Critique & Element-Agnostic Discovery Architecture)"
+    },
+    {
+      "name": "ChatGPT (OpenAI)",
+      "affiliation": "AI assistance (Model Review, Software, Validation and Documentation)"
     }
   ],
   "keywords": [

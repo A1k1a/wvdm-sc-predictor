@@ -1,0 +1,134 @@
+[
+  {
+    "material": "CaC6",
+    "mode": "baseline",
+    "alpha": 0.00755,
+    "seed": 42,
+    "min_k": 2.0,
+    "max_k": 320.0,
+    "points": 64,
+    "historical_estimate_k": 25.7,
+    "interior": true
+  },
+  {
+    "material": "CaC6",
+    "mode": "baseline",
+    "alpha": 0.00755,
+    "seed": 42,
+    "min_k": 0.25,
+    "max_k": 80.0,
+    "points": 128,
+    "historical_estimate_k": 25.0,
+    "interior": true
+  },
+  {
+    "material": "CaC6",
+    "mode": "baseline",
+    "alpha": 0.00755,
+    "seed": 43,
+    "min_k": 2.0,
+    "max_k": 320.0,
+    "points": 64,
+    "historical_estimate_k": 26.2,
+    "interior": true
+  },
+  {
+    "material": "CaC6",
+    "mode": "baseline",
+    "alpha": 0.00755,
+    "seed": 43,
+    "min_k": 0.25,
+    "max_k": 80.0,
+    "points": 128,
+    "historical_estimate_k": 25.3,
+    "interior": true
+  },
+  {
+    "material": "CaC6",
+    "mode": "baseline",
+    "alpha": 0.00755,
+    "seed": 44,
+    "min_k": 2.0,
+    "max_k": 320.0,
+    "points": 64,
+    "historical_estimate_k": 26.2,
+    "interior": true
+  },
+  {
+    "material": "CaC6",
+    "mode": "baseline",
+    "alpha": 0.00755,
+    "seed": 44,
+    "min_k": 0.25,
+    "max_k": 80.0,
+    "points": 128,
+    "historical_estimate_k": 25.1,
+    "interior": true
+  },
+  {
+    "material": "FeSe",
+    "mode": "legacy_lofo",
+    "alpha": 0.006703,
+    "seed": 42,
+    "min_k": 2.0,
+    "max_k": 320.0,
+    "points": 64,
+    "historical_estimate_k": 0.0,
+    "interior": false
+  },
+  {
+    "material": "FeSe",
+    "mode": "legacy_lofo",
+    "alpha": 0.006703,
+    "seed": 42,
+    "min_k": 0.25,
+    "max_k": 32.0,
+    "points": 128,
+    "historical_estimate_k": 1.7,
+    "interior": true
+  },
+  {
+    "material": "FeSe",
+    "mode": "legacy_lofo",
+    "alpha": 0.006703,
+    "seed": 43,
+    "min_k": 2.0,
+    "max_k": 320.0,
+    "points": 64,
+    "historical_estimate_k": 0.0,
+    "interior": false
+  },
+  {
+    "material": "FeSe",
+    "mode": "legacy_lofo",
+    "alpha": 0.006703,
+    "seed": 43,
+    "min_k": 0.25,
+    "max_k": 32.0,
+    "points": 128,
+    "historical_estimate_k": 1.7,
+    "interior": true
+  },
+  {
+    "material": "FeSe",
+    "mode": "legacy_lofo",
+    "alpha": 0.006703,
+    "seed": 44,
+    "min_k": 2.0,
+    "max_k": 320.0,
+    "points": 64,
+    "historical_estimate_k": 0.0,
+    "interior": false
+  },
+  {
+    "material": "FeSe",
+    "mode": "legacy_lofo",
+    "alpha": 0.006703,
+    "seed": 44,
+    "min_k": 0.25,
+    "max_k": 32.0,
+    "points": 128,
+    "historical_estimate_k": 1.7,
+    "interior": true
+  }
+]
