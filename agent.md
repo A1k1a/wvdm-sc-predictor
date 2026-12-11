@@ -17,6 +17,7 @@ pair phase. A half-flux period alone is insufficient. Distinguish conventional
 bond coupling from a WvdM-specific correction. Derive both from matched
 inputs before using either to predict a material transition.
 Follow the [oxygen displacement checks](docs/BRIDGE_RESPONSE.md). Separate magnetic exchange from hopping, preserve orbital phases and mode normalization, and test retardation before using a static interaction.
+In the [La₂CuO₄ cluster](docs/LCO_BRIDGE.md), record the quantum region, orbital gauge and signed displacements. Use the [scalar response derivation](docs/LOW_FREQUENCY.md) to distinguish core matching from vacuum propagation.
 
 ## Mandatory rule for new physics
 

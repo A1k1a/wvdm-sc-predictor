@@ -15,6 +15,8 @@
 >
 > [Oxygen buckling and pairing](docs/BRIDGE_RESPONSE.md) derives an isolated bond binding bound and checks frequency dependence against two parent cuprates. Material hopping derivatives remain open.
 >
+> [Embedded La₂CuO₄ oxygen scans](docs/LCO_BRIDGE.md) evaluate the Cu–Cu hopping response to bridge displacement and a static electric field. The [low-frequency scalar calculation](docs/LOW_FREQUENCY.md) derives the drive from a conserved current and the transfer from a prescribed core field.
+>
 > [Working without a supplied Fermi energy](docs/FIELD_RESPONSE.md) covers direct orbit geometry and the `field-response` diagnostic for independently supplied pair and twist energies. The example checks arithmetic only.
 >
 > [Microscopic tests](docs/MICROSCOPIC_TESTS.md) derive a conditional free-gas limit, test it against FeSe, solve a two-charge control and check a separate XY lattice. None supplies a material transition.

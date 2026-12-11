@@ -128,3 +128,6 @@ Reproduce the [archive](../data/bridge_response.json) and check the
 PYTHONPATH=. python scripts/check_bridge_response.py > data/bridge_response.json
 python -m pytest -q tests/test_bridge_response.py
 ```
+
+The [independent oxygen displacement calculation](LCO_BRIDGE.md) evaluates
+the hopping derivative in embedded tetragonal La₂CuO₄ geometry.
