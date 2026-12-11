@@ -1,4 +1,4 @@
-"""Stage 2: Pure-WvdM Effective Pairing Kernel & 4-Rule Native Geometric-EM Filter.
+"""Historical empirical pairing kernel for the v0.7.0 comparison.
 
 Integrates:
 1. Single global evanescent coupling constant ALPHA_WVDM_CALIBRATED locked once to
@@ -20,7 +20,7 @@ E2_OVER_4PI_EPS0_EV_A = 14.399645
 
 
 class WvdMPairingKernel:
-    """Computes effective XY/Josephson phase-locking stiffnesses and Pure-WvdM diagnostics."""
+    """Computes effective XY/Josephson phase-locking stiffnesses and historical empirical diagnostics."""
 
     def __init__(self, alpha_wvdm: float = ALPHA_WVDM_CALIBRATED):
         self.alpha_wvdm = float(alpha_wvdm)

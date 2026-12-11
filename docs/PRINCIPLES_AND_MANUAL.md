@@ -1,6 +1,6 @@
 # Theoretical Principles & Operations Manual (historical empirical model)
 
-See the [current research rules and comparison](PHYSICS_AUDIT.md) before using these equations.
+The equations below reproduce the calibrated v0.7.0 predictor. For the current superconductivity research, see the [input audit](PHYSICS_AUDIT.md), [La₂CuO₄ oxygen displacement calculation](LCO_BRIDGE.md) and [low-frequency response derivation](LOW_FREQUENCY.md).
 
 > **Attribution Note**: This theoretical synthesis, numerical calibration, and software manual were developed with the assistance of **Gemini 4 Carbon** and **Gemini 4 Neon** from an initial human conceptual direction. ChatGPT (OpenAI) reviewed the model, implemented constrained calculations and validation fixes, and revised documentation.
 

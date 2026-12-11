@@ -447,7 +447,7 @@ def main(argv: List[str] = None) -> int:
     p_ang.add_argument("--sweeps", type=int, default=140)
     p_ang.set_defaults(func=cmd_angle_scan)
 
-    p_pred = sub.add_parser("predict", help="Predict Tc from CIF/POSCAR files or Materials Project IDs")
+    p_pred = sub.add_parser("predict", help="Estimate Tc with the historical empirical kernel from CIF/POSCAR or Materials Project IDs")
     source = p_pred.add_mutually_exclusive_group(required=True)
     source.add_argument("--cif", nargs="+", help="One or more CIF / POSCAR structure file paths")
     source.add_argument("--mp-ids", nargs="+", help="One or more Materials Project IDs (e.g. mp-20674)")

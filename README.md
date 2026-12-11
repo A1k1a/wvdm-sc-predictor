@@ -9,11 +9,22 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Backend: PyTorch GPU/CPU](https://img.shields.io/badge/PyTorch-CUDA%20%7C%20CPU-EE4C2C.svg)](./wvdm_sc/simulator.py)
 
-> **Current research status.** New physical models must use independently justified inputs without empirical tuning. The v0.7.0 predictor below remains an empirical historical control. The new [physics audit and commands](docs/PHYSICS_AUDIT.md) explain the constrained calculations, missing inputs and [paired comparison](data/kernel_comparison.json). Historical figures use different simulation settings. The structure-only test achieved 50% balanced accuracy. Treat candidate temperatures as exploratory.
->
+## Which results use empirical parameters?
+
+`main` is the 0.8.0.dev0 development series. The latest tagged version, v0.7.0, archives the historical empirical predictor.
+
+| Entry point | Physical inputs and interpretation |
+|---|---|
+| `wvdm-sc predict`, benchmark, Gradio and Colab | The default kernel uses the YBCO-calibrated α = 0.00755 and fixed phenomenological terms. Published temperature scores describe this historical model. The structure-only 20-material test achieved 50% balanced accuracy. |
+| `--kernel alpha-em` on supported historical commands | Replaces one coupling. The other empirical terms still enter the calculation. |
+| `wvdm-sc materials`, `physics-constrained` and `field-response` | Inspect independently sourced inputs or calculate from supplied physical quantities. The project prohibits empirical tuning in new physical models. Benchmark coverage for an independently predicted material Tc is **0/21**. |
+| La₂CuO₄ displacement and WvdM field studies | The embedded cluster supplies a conventional hopping response. A WvdM-specific hopping correction and bulk Tc require a derived core response and a material pairing calculation. |
+
+See the [physics audit](docs/PHYSICS_AUDIT.md) for commands and missing inputs, and the [paired comparison](data/kernel_comparison.json) for historical scores.
+
 > **Current superconductivity work.** [Charge stability and pairing channels](docs/PAIRING_CHANNELS.md) tests the scalar field equations, dynamic coupling, oxygen relaxation and charged pair motion. Two ring controls show why a half-flux period alone cannot establish binding. Cu neck refinement is paused.
 >
-> [Oxygen buckling and pairing](docs/BRIDGE_RESPONSE.md) derives an isolated bond binding bound and checks frequency dependence against two parent cuprates. Material hopping derivatives remain open.
+> [Oxygen buckling and pairing](docs/BRIDGE_RESPONSE.md) derives an isolated bond binding bound and checks frequency dependence against two parent cuprates. The local La₂CuO₄ derivative is evaluated below. A bulk lattice vertex remains open.
 >
 > [Embedded La₂CuO₄ oxygen scans](docs/LCO_BRIDGE.md) evaluate the Cu–Cu hopping response to bridge displacement and a static electric field. The [low-frequency scalar calculation](docs/LOW_FREQUENCY.md) derives the drive from a conserved current and the transfer from a prescribed core field.
 >
@@ -141,7 +152,7 @@ With α<sub>WvdM</sub> = 0.00755 calibrated once against optimal YBa₂Cu₃O₇
 
 ### 4.2 Strict Out-of-Sample Holdout Blind Validation (`wvdm-sc holdout`)
 
-Evaluated with **zero parameter changes** on 8 historical literature compounds ([`data/holdout_validation.json`](./data/holdout_validation.json): 5 superconductors + 3 negative controls)—including ferromagnetic BCC `Fe`, undoped Mott parents, **Cu-free non-magnetic polar perovskite Ba₀.₆K₀.₄BiO₃**, extreme-anisotropy `Bi-2212`, and cubic `H3S`—achieving **FPR = 0.0%**, **FNR = 0.0%**, **All-Sample MAE = 7.3 K**, **SC-Only MAE (5 superconductors only, undiluted by 0 K controls) = 11.7 K**, **Spearman ρ = 0.925**, and **R² = 0.976** from the rounded preprint table:
+Evaluated using **unchanged parameters from the calibrated historical model** on 8 historical literature compounds ([`data/holdout_validation.json`](./data/holdout_validation.json): 5 superconductors + 3 negative controls)—including ferromagnetic BCC `Fe`, undoped Mott parents, **Cu-free non-magnetic polar perovskite Ba₀.₆K₀.₄BiO₃**, extreme-anisotropy `Bi-2212`, and cubic `H3S`—achieving **FPR = 0.0%**, **FNR = 0.0%**, **All-Sample MAE = 7.3 K**, **SC-Only MAE (5 superconductors only, undiluted by 0 K controls) = 11.7 K**, **Spearman ρ = 0.925**, and **R² = 0.976** from the rounded preprint table:
 
 | Holdout Material (Untuned) | Mechanism / Control Role | `WMRI` | Pred *T*<sub>c</sub> | Exp *T*<sub>c</sub> | λ<sub>ab</sub>(0) | λ<sub>c</sub>(0) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
