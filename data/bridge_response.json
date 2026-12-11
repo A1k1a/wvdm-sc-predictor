@@ -1,0 +1,68 @@
+{
+  "source": "https://arxiv.org/pdf/1402.4680v2",
+  "scope": "Tables I-II and Eq. 7, undoped AFM Gamma oxygen buckling, paper B1g label. FN-DMC central values and quoted errors. Negative DFT entries flag instability. Corner ranges are sensitivity checks. Exchange only.",
+  "rows": [
+    {
+      "material": "La2CuO4",
+      "exchange_mev": [
+        160,
+        13
+      ],
+      "phonon_mev": [
+        32,
+        1
+      ],
+      "gamma": [
+        -0.12,
+        0.01
+      ],
+      "signed_pbe_mev": 30.1,
+      "signed_pbe0_mev": 30.3,
+      "exchange_02_mev": -7.68,
+      "exchange_02_corner_range_mev": [
+        -8.58,
+        -6.82
+      ],
+      "two_phonon_fraction_at_imaginary_J": 0.13793103448275862,
+      "fraction_corner_range": [
+        0.11381873093891572,
+        0.16776429809358753
+      ],
+      "hopping_curvature_ev_a2": null,
+      "local_pair_transfer_mev": null,
+      "wvdm_correction_mev": null,
+      "tc_k": null
+    },
+    {
+      "material": "CaCuO2",
+      "exchange_mev": [
+        140,
+        20
+      ],
+      "phonon_mev": [
+        13,
+        1
+      ],
+      "gamma": [
+        -1.8,
+        0.1
+      ],
+      "signed_pbe_mev": -5.7,
+      "signed_pbe0_mev": -6.5,
+      "exchange_02_mev": -46.800000000000004,
+      "exchange_02_corner_range_mev": [
+        -53.2,
+        -40.8
+      ],
+      "two_phonon_fraction_at_imaginary_J": 0.03333990925231802,
+      "fraction_corner_range": [
+        0.02200488997555012,
+        0.05163329820864067
+      ],
+      "hopping_curvature_ev_a2": null,
+      "local_pair_transfer_mev": null,
+      "wvdm_correction_mev": null,
+      "tc_k": null
+    }
+  ]
+}

@@ -16,6 +16,7 @@ reconstruction is optional. Separate a neutral internal phase from a charged
 pair phase. A half-flux period alone is insufficient. Distinguish conventional
 bond coupling from a WvdM-specific correction. Derive both from matched
 inputs before using either to predict a material transition.
+Follow the [oxygen displacement checks](docs/BRIDGE_RESPONSE.md). Separate magnetic exchange from hopping, preserve orbital phases and mode normalization, and test retardation before using a static interaction.
 
 ## Mandatory rule for new physics
 

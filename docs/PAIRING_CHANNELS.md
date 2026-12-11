@@ -237,6 +237,8 @@ remain unavailable. Never infer a bulk transition from this two-body test.
 
 ## Next independent calculation
 
+See the [oxygen bridge follow-up](BRIDGE_RESPONSE.md) for the quadratic channel, its isolated dimer bound and two exchange checks.
+
 1. Resolve the signed charge and confinement conditions above. Derive the
    electronic current and a low-frequency force or hopping derivative from
    the same field solution. State which term changes relative to a conventional

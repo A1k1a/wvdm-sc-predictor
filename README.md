@@ -13,6 +13,8 @@
 >
 > **Current superconductivity work.** [Charge stability and pairing channels](docs/PAIRING_CHANNELS.md) tests the scalar field equations, dynamic coupling, oxygen relaxation and charged pair motion. Two ring controls show why a half-flux period alone cannot establish binding. Cu neck refinement is paused.
 >
+> [Oxygen buckling and pairing](docs/BRIDGE_RESPONSE.md) derives an isolated bond binding bound and checks frequency dependence against two parent cuprates. Material hopping derivatives remain open.
+>
 > [Working without a supplied Fermi energy](docs/FIELD_RESPONSE.md) covers direct orbit geometry and the `field-response` diagnostic for independently supplied pair and twist energies. The example checks arithmetic only.
 >
 > [Microscopic tests](docs/MICROSCOPIC_TESTS.md) derive a conditional free-gas limit, test it against FeSe, solve a two-charge control and check a separate XY lattice. None supplies a material transition.
