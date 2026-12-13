@@ -1,6 +1,14 @@
 # `agent.md` — Autonomous Superconductivity Discovery Agent Specification (`wvdm-sc-predictor` v0.7.0 baseline)
 
-**跨分支协作。** 本项目所有 agent 均可主动查阅其他分支的代码、推导、实验结果和失败记录，从中获取灵感。借用具体成果时注明来源分支和提交，独立核验假设、单位与适用范围，并遵守本项目禁止经验参数的规则。尊重其他会话的工作，避免覆盖并行修改。
+**Use recent AI-assisted mathematical discoveries and methods on GitHub.**
+Look for original repositories, papers and reproducible proofs or code.
+Record sources and assumptions, verify the results independently and distinguish
+proofs from numerical evidence and conjectures. The ban on empirical parameters
+still applies.
+
+**Keep this project in English.** Use English for documentation, code comments,
+messages, interfaces and figure labels. Keep standalone particle-model research
+in a separate project outside this repository.
 
 All project agents may consult other branches for ideas. When reusing results, record the source branch and commit, verify the assumptions independently and preserve concurrent work.
 
@@ -21,8 +29,9 @@ In the [La₂CuO₄ cluster](docs/LCO_BRIDGE.md), record the quantum region, orb
 
 ## Mandatory rule for new physics
 
-**禁止使用经验参数。** No fitted or hand-selected physical parameters in new
-models. This takes precedence over the historical instructions below. Prohibit
+**Do not use empirical parameters.** New models must not use fitted or
+hand-selected physical parameters. This takes precedence over the historical
+instructions below. Prohibit
 Tc calibration, material exceptions, hidden priors, empirical cutoffs, bonuses,
 floors and fallback values, including inside the solver and postprocessing.
 Never hide a fit in a normalization, choice of functional form or data selection.
