@@ -26,34 +26,10 @@ jobs:
           git -c protocol.version=2 fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
           git checkout --detach FETCH_HEAD
 
-      - name: Create GitHub Release and attach compiled academic PDF
+      - name: Publish tagged research snapshot
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cat << 'EOF' > /tmp/release_notes.md
-          ## `wvdm-sc-predictor` ${{ github.ref_name }}
-
-          **Heuristic Multi-Scale Electromagnetic Microcavity & 3D Anisotropic XY Phase-Stiffness Superconductivity Engine**
-
-          See the [research audit](https://github.com/${{ github.repository }}/blob/${{ github.ref_name }}/docs/PHYSICS_AUDIT.md) for assumptions, validation settings and limitations. The historical predictor contains empirical parameters. Constrained calculations require independent inputs.
-
-          - The attached preprint accompanies this release. The [Zenodo project DOI](https://doi.org/10.5281/zenodo.24954184) covers all archived versions. Cite the matching version DOI for reproducibility.
-
-          > *Co-created with the assistance of **Gemini 4 Carbon** and **Gemini 4 Neon** from an initial human conceptual seed (MIT License). ChatGPT (OpenAI) reviewed the model, implemented constrained calculations and validation fixes, and revised documentation.*
-          EOF
-
-          if gh release view "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
-            gh release upload "${GITHUB_REF_NAME}" \
-              paper/wvdm_superconductivity_paper.pdf \
-              docs/assets/hero_parity_and_switch.png \
-              docs/assets/phase_locking_3d_xy.gif \
-              --clobber --repo "${GITHUB_REPOSITORY}"
-          else
-            gh release create "${GITHUB_REF_NAME}" \
-              paper/wvdm_superconductivity_paper.pdf \
-              docs/assets/hero_parity_and_switch.png \
-              docs/assets/phase_locking_3d_xy.gif \
-              --repo "${GITHUB_REPOSITORY}" \
-              --title "wvdm-sc-predictor ${GITHUB_REF_NAME} — Multi-Scale 3D XY Superconductivity Engine & Preprint" \
-              --notes-file /tmp/release_notes.md
-          fi
+          gh release create "${GITHUB_REF_NAME}" --verify-tag \
+            --repo "${GITHUB_REPOSITORY}" --title "Superconductivity controls ${GITHUB_REF_NAME}" \
+            --notes "Conditional research controls. See docs/PHYSICS_AUDIT.md in this snapshot for limitations."

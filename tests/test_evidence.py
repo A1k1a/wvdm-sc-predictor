@@ -2,20 +2,22 @@ import json
 
 import pytest
 
-from wvdm_sc.benchmarks import _resolve_data_file
+from wvdm_sc.evidence import registry_path
 from wvdm_sc.cli import main
 from wvdm_sc.evidence import inventory
-from wvdm_sc.validation_uq import get_all_measured_systems
+
 
 
 def registry():
-    return json.loads(_resolve_data_file("independent_inputs.json").read_text())
+    return json.loads(registry_path().read_text())
 
 
 def test_coverage_and_cli(capsys):
     assert main(["materials"]) == 0
     report = json.loads(capsys.readouterr().out)
-    assert set(report["systems"]) == {m.name for m in get_all_measured_systems()}
+    assert len(report["systems"]) == 21
+    assert report["material_predictions"] == 0
+    assert "charged_pair_transport" in report["unmet_requirements"]
     assert report["coverage"] == {"partial": 4, "reference_only": 3, "missing": 14}
     assert all(row["material_tc_k"] is None for row in report["systems"].values())
     assert all(e["derived"] is None for row in report["systems"].values()

@@ -6,9 +6,10 @@
     "examples/cifs/01_Cu_FCC_normal_metal.cif": "13aae81cff087fe9bfbade4b80ba4ef573fd23b1390c9970cd01c5bc0167da01",
     "examples/cifs/03_YBa2Cu3O7_bilayer_cuprate.cif": "f128182582562eb404ddf5d56f6c67080fdf311e8b58add797c19b92303de0af",
     "data/independent_inputs.json": "356804d2ab478da60b0720894bd72a74eda6e837e1e60295043a6d6bbbe66da8",
-    "scripts/run_microscopic_checks.py": "c220c1a0b4c24f275397f12cd312dd866677c749da5dfe09e2e2d06726851854",
+    "scripts/run_microscopic_checks.py": "e951174493244cac2d6cb26a6789adfd8c614e0fdbe814d431180705afb12890",
     "wvdm_sc/microscopic.py": "4a8fb179f440da455d8ecf21c95407cdf62734f1574a353db35d53127cc3a19c",
-    "wvdm_sc/field_response.py": "6dd9a9f604555e2782323b96006cba041e8cd2be8899f670dc2f8ce2f7f82814"
+    "wvdm_sc/field_response.py": "6dd9a9f604555e2782323b96006cba041e8cd2be8899f670dc2f8ce2f7f82814",
+    "scripts/fixtures.py": "aeb3bac95d27d9dabdd4edf6bcfcd9325063604e8afee7c272eeb7fd446a50a5"
   },
   "single": {
     "input_rest_ev": 510998.9506917531,

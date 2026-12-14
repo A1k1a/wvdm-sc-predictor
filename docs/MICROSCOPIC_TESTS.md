@@ -3,7 +3,7 @@
 Two routes are implemented in [microscopic.py](../wvdm_sc/microscopic.py).
 Neither reads transition labels or fits parameters. The results are conditional
 on the equations below. A missing material transition is recorded as null.
-The historical empirical predictor is unchanged by these tests.
+No material temperature follows from these tests.
 
 ## 1. What the single electron fixes
 
@@ -141,10 +141,10 @@ identifying positive charge curvature alone with superconductivity. See
 
 ## 4. Independent phase-ordering check
 
-Run the isotropic classical cubic XY model with periodic boundaries. J sets
-the energy unit. No quantity from section 3 enters J. Use parallel tempering
+The archived calculation used the isotropic classical cubic XY model with periodic boundaries. J sets
+the energy unit. No quantity from section 3 enters J. It used parallel tempering
 with four seeds per size, 500 equilibration and 1200 measurement sweeps.
-Interpolate all crossings of the mean LΥ/(kBT) curves in kBT/J.
+The table reports interpolated crossings of the mean LΥ/(kBT) curves in kBT/J.
 
 | Sizes | Crossings |
 |---|---|
@@ -179,5 +179,8 @@ python -m pytest -q tests/test_microscopic.py
 ```
 
 Compare with [microscopic results and input hashes](../data/microscopic_checks.json)
-and [XY curves, seeds and crossings](../data/xy_limit_control.json). Numerical
-roundoff and stochastic trajectories can vary by library and platform.
+and [archived XY curves](../data/xy_limit_control.json). The current NumPy
+sampler uses full-circle proposals and alternating replica swaps each sweep.
+Its trajectories differ from the archived run. The tests independently
+recompute crossings from those archived curves. Check mixing and convergence
+again before comparing new estimates.

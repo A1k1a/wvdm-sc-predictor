@@ -1,25 +1,13 @@
-"""Run with Python isolated from the checkout after installing the wheel."""
+"""Smoke test the installed package in isolated Python mode."""
+from importlib.util import find_spec
 from pathlib import Path
+import wvdm_sc
+from wvdm_sc.evidence import inventory, registry_path
 
-from wvdm_sc.benchmarks import (
-    _resolve_data_file, get_canonical_benchmarks, get_holdout_validation_set,
-    get_pure_mode_b_blind_manifest,
-)
-
-
-def main():
-    root = _resolve_data_file("benchmarks.json").parent.parent
-    if root == Path(__file__).resolve().parents[1]:
-        raise RuntimeError("Expected installed package data, found checkout")
-    from wvdm_sc.evidence import inventory
-    assert len(inventory()["systems"]) == 21
-    assert len(get_canonical_benchmarks()) == 15
-    assert len(get_holdout_validation_set()) == 8
-    entries = get_pure_mode_b_blind_manifest()["entries"]
-    assert len(entries) == 20
-    assert all((root / item["cif_relpath"]).is_file() for item in entries)
-    print("Installed benchmark data and all 20 CIF files found.")
-
-
-if __name__ == "__main__":
-    main()
+package = Path(wvdm_sc.__file__).resolve().parent
+assert package != Path(__file__).resolve().parents[1] / "wvdm_sc"
+assert registry_path().parent == package / "data"
+assert {p.name for p in registry_path().parent.glob("*.json")} == {"independent_inputs.json"}
+assert inventory()["material_predictions"] == 0
+assert len(inventory()["systems"]) == 21
+assert find_spec("wvdm_sc.kernel") is None

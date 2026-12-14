@@ -4,6 +4,10 @@ import hashlib
 import json
 import os
 from pathlib import Path
+if __package__:
+    from .fixtures import CU, fixture
+else:
+    from fixtures import CU, fixture
 import shutil
 import subprocess
 import xml.etree.ElementTree as ET
@@ -14,7 +18,6 @@ from scipy.interpolate import PchipInterpolator
 from scipy.optimize import brentq
 
 ROOT = Path(__file__).resolve().parents[1]
-CIF = ROOT/"examples/cifs/01_Cu_FCC_normal_metal.cif"
 SHA = "d5c3e400eec67b06b8ed9e96952798903d6b1ca4feaad2acaf36bd1d830f4e48"
 URL = "https://pseudopotentials.quantum-espresso.org/upf_files/Cu.pbe-dn-kjpaw_psl.1.0.0.UPF"
 HA = c.physical_constants["Hartree energy in eV"][0]
@@ -24,7 +27,7 @@ OFFSETS = (0., .04)
 
 
 def lattice():
-    return float(next(x.split()[1] for x in CIF.read_text().splitlines()
+    return float(next(x.split()[1] for x in fixture(CU).read_text().splitlines()
                       if x.startswith("_cell_length_a")))
 
 

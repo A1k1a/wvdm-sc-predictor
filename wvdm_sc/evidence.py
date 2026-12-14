@@ -5,7 +5,7 @@ from urllib.parse import urlparse
 
 from scipy import constants as c
 
-from .benchmarks import _resolve_data_file
+from pathlib import Path
 from .physics import orbit_geometry
 
 FIELDS = {
@@ -60,9 +60,26 @@ def _derive(kind, values):
                 normal_drude_weight_ab_over_c=(values["plasma_ab_ev"] / values["plasma_c_ev"])**2)
 
 
+# Evidence categories are requirements for future work. The current schema
+# cannot certify any of these from a normal-state record or a target label.
+REQUIRED = ("stable_charged_solution", "conserved_internal_response",
+            "matched_pair_binding", "charged_pair_transport",
+            "thermodynamic_stiffness")
+
+
+def registry_path():
+    local = Path(__file__).resolve().parent
+    packaged = local / "data" / "independent_inputs.json"
+    if packaged.is_file():
+        return packaged
+    if (local.parent / "pyproject.toml").is_file():
+        return local.parent / "data" / packaged.name
+    raise FileNotFoundError("Missing packaged independent inputs")
+
+
 def inventory(data=None):
     if data is None:
-        data = json.loads(_resolve_data_file("independent_inputs.json").read_text(encoding="utf-8"))
+        data = json.loads(registry_path().read_text(encoding="utf-8"))
     if not isinstance(data, dict) or set(data) != {"schema", "systems", "records"} or data["schema"] != 1:
         raise ValueError("Unknown material registry schema")
     systems = data["systems"]
@@ -92,6 +109,7 @@ def inventory(data=None):
             row["status"] = role
     counts = {status: sum(row["status"] == status for row in rows.values())
               for status in ("partial", "reference_only", "missing")}
-    return dict(coverage=counts, material_predictions=0,
+    return dict(coverage=counts, material_predictions=sum(r["material_tc_k"] is not None for r in rows.values()),
+                unmet_requirements=REQUIRED,
                 limitation="No independently established material-specific bare XY couplings or pairing criterion.",
                 systems=rows)

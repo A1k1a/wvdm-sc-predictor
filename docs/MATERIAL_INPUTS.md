@@ -4,7 +4,7 @@ Run `python -m wvdm_sc.cli materials` from the checkout or `wvdm-sc materials`
 after installation. The output includes source links, locations, conditions,
 units, uncertainty notes and derived quantities. The [registry](../data/independent_inputs.json)
 uses the 21 historical system names for alignment only. It contains no target
-temperatures. The historical kernel, archived benchmarks and comparison are unchanged.
+temperatures. See the [audit](PHYSICS_AUDIT.md) for unresolved requirements.
 
 Four systems have partial inputs, three have reference material only, and
 fourteen have no records yet. No system has enough independently established
@@ -36,9 +36,7 @@ route that also avoids the orbit assumption.
 | δ | 680 | 4.2 ± 0.2 | 18.74 | 18 | 21.86 |
 
 Agreement to the precision of the source inputs checks the conversion only.
-The original authors used the same dispersion assumption. The historical
-600 meV FeSe scale needs an explicit band and energy reference before a
-comparison can identify a physical mismatch. Do not choose an orbit by its
+The original authors used the same dispersion assumption. Do not choose an orbit by its
 agreement with measured Tc. Distinct extremal orbits can belong to one sheet.
 
 ## What is still needed

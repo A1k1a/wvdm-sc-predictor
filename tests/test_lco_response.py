@@ -96,3 +96,18 @@ def test_recompute_archive():
     refined = [g["dt_du_dfield_ev_per_v"] for g in saved["field_scans"] if g["gradient_tol"]]
     assert len(refined) == 2
     assert refined[0] == pytest.approx(refined[1], rel=1e-3)
+
+
+def test_region_stability_and_input_consistency():
+    saved = json.loads((Path(__file__).resolve().parents[1]/"data/lco_response.json").read_text())
+    assert {s["positive_at_both_steps"] for s in saved["scans"]} == {True, False}
+    assert saved["bulk_pair_binding_ev"] is saved["tc_k"] is None
+    rows = saved["scans"][0]["samples"]
+    rows[0]["gradient_tol"] = 1e-9
+    with pytest.raises(ValueError, match="gradient"):
+        reduce_scan(rows)
+    from scripts.check_lco_response import field_scan
+    corners = saved["field_scans"][0]["samples"]
+    corners[0]["hopping_ev"] = float("nan")
+    with pytest.raises(ValueError, match="finite"):
+        field_scan(corners)

@@ -287,7 +287,8 @@
           "z_even_a": 7.011893236180677e-14,
           "delta_t_even_mev": -0.9009615404944049
         }
-      ]
+      ],
+      "positive_at_both_steps": true
     },
     {
       "samples": [
@@ -573,7 +574,8 @@
           "z_even_a": -3.9685241854867104e-14,
           "delta_t_even_mev": -0.951608361127787
         }
-      ]
+      ],
+      "positive_at_both_steps": false
     },
     {
       "samples": [
@@ -859,7 +861,8 @@
           "z_even_a": -2.4474508791144656e-14,
           "delta_t_even_mev": -0.9033824765638521
         }
-      ]
+      ],
+      "positive_at_both_steps": true
     },
     {
       "samples": [
@@ -1145,7 +1148,8 @@
           "z_even_a": -1.1652659902532808e-12,
           "delta_t_even_mev": -0.8880074359398638
         }
-      ]
+      ],
+      "positive_at_both_steps": true
     },
     {
       "samples": [
@@ -1431,7 +1435,8 @@
           "z_even_a": 1.9931590557707712e-13,
           "delta_t_even_mev": -0.9504301373653989
         }
-      ]
+      ],
+      "positive_at_both_steps": false
     },
     {
       "samples": [
@@ -1717,7 +1722,8 @@
           "z_even_a": 8.728749060354923e-15,
           "delta_t_even_mev": -0.8734460900670094
         }
-      ]
+      ],
+      "positive_at_both_steps": false
     }
   ],
   "field_scans": [

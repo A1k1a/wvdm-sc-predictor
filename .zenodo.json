@@ -1,9 +1,8 @@
 {
-  "title": "wvdm-sc-predictor: Heuristic Multi-Scale Electromagnetic Microcavity and 3D Anisotropic XY Phase-Stiffness Superconductivity Engine",
+  "title": "WvdM superconductivity research controls",
   "upload_type": "software",
   "license": "MIT",
-  "version": "0.7.0",
-  "description": "An open-source multi-scale computational condensed-matter engine combining a Williamson-van der Mark-inspired evanescent electromagnetic microcavity pairing kernel with a PyTorch GPU/CPU parallel-tempering 3D anisotropic XY / Lawrence-Doniach helicity-modulus solver for predicting superconducting critical temperatures (Tc) and anisotropic London penetration depths.",
+  "description": "Conditional calculations of charge response, pairing and phase stiffness. Material transition temperatures remain unresolved.",
   "creators": [
     {
       "name": "A1k1a",
@@ -28,9 +27,6 @@
     "xy-model",
     "phase-stiffness",
     "monte-carlo",
-    "parallel-tempering",
-    "materials-project",
-    "ai4science",
-    "pytorch"
+    "parallel-tempering"
   ]
 }

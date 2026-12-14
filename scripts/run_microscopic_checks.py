@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from scripts.fixtures import CU, YBCO, fixture
 
 import numpy as np
 import scipy
@@ -14,8 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def run():
-    cu_path = ROOT / "examples/cifs/01_Cu_FCC_normal_metal.cif"
-    y_path = ROOT / "examples/cifs/03_YBa2Cu3O7_bilayer_cuprate.cif"
+    cu_path = fixture(CU)
+    y_path = fixture(YBCO)
     source = ROOT / "data/independent_inputs.json"
     cu = Structure.from_file(cu_path)
     ybco = Structure.from_file(y_path)
@@ -30,7 +31,7 @@ def run():
                                 measured_mass_me=r["mass_me"], mass_error_me=r["mass_error_me"],
                                 reported_parabolic_depth_mev=r["published_ef_mev"]))
     paths = [cu_path, y_path, source, Path(__file__).resolve(), ROOT/"wvdm_sc/microscopic.py",
-             ROOT/"wvdm_sc/field_response.py"]
+             ROOT/"wvdm_sc/field_response.py", ROOT/"scripts/fixtures.py"]
     return dict(scope="Conditional controls, no microscopic material transition inferred.",
                 numpy=np.__version__, scipy=scipy.__version__,
                 sha256={str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},

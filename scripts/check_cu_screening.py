@@ -1,6 +1,7 @@
 """Separate screening, Fourier truncation and basis effects without a fit."""
 import json
 from pathlib import Path
+from scripts.fixtures import CU, fixture
 from pymatgen.core import Structure
 from wvdm_sc.dielectric_screening import ScreenedFCC
 
@@ -21,8 +22,8 @@ def calculate(a, response, two, cutoff, mesh):
 
 
 def run():
-    path = "examples/cifs/01_Cu_FCC_normal_metal.cif"
-    a = Structure.from_file(ROOT/path).lattice.a
+    path = CU
+    a = Structure.from_file(fixture(path)).lattice.a
     rows = [calculate(a, response, two, cutoff, mesh)
             for response in ("tf", "lindhard") for two in (True, False)
             for cutoff, mesh in ([(3, 12), (4, 12), (5, 12), (4, 24), (4, 32)]

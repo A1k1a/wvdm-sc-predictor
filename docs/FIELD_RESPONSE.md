@@ -12,19 +12,6 @@ An independent theory can recover an addition energy from many-body energies
 at fixed volume, for example E₀(N+1) − E₀(N) at zero temperature with a
 specified electrostatic reference. This need not equal a pocket depth.
 
-## Audit of the historical energy input
-
-| Use of the common scalar | Independent route or unresolved requirement |
-| --- | --- |
-| Envelope π/kF | Obtain an orbit area directly from oscillations. Identifying a half wavelength with a spatial decay length still needs a derivation. |
-| Saturating attraction bandwidth | Compute a normalized interaction energy of paired configurations. No universal photon frequency or lattice spacing fixes this energy. |
-| Thomas–Fermi screening | Solve for induced charge or use a separately determined wavevector- and frequency-dependent response. Check double counting. |
-| Coulomb retardation | Derive a dynamical response. Replacing the electronic cutoff by another arbitrary scale retains the assumption. |
-| Mott penalty | Compare localized, separated and mobile states at fixed filling. |
-| Carrier stiffness fraction | Compute a constrained phase response if a coherent pair field exists. |
-| CDW competition | Compare candidate structures and competing states at matched external conditions. |
-| London multiplier | Derive the transverse current response with the correct dimensional conversion. |
-
 ## Route A. Orbit geometry
 
 Use `orbit_geometry` in `physics-constrained` with only `frequency_t`. The

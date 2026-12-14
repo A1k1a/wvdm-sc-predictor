@@ -1,6 +1,7 @@
 """Reproduce conditional checks without reading any transition labels."""
 import json
 from pathlib import Path
+from scripts.fixtures import YBCO, fixture
 
 from wvdm_sc.pairing_checks import (
     OMEGA, PERIOD, RADIUS, bond_ring, bridge_geometry, charge_window, phonon_response, ring_ground, vacuum_channel,
@@ -10,12 +11,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def run():
-    cif = "examples/cifs/03_YBa2Cu3O7_bilayer_cuprate.cif"
-    cell = {line.split()[0]: float(line.split()[1]) for line in (ROOT/cif).read_text().splitlines()
+    cif = YBCO
+    lines = fixture(cif).read_text().splitlines()
+    cell = {line.split()[0]: float(line.split()[1]) for line in lines
             if line.startswith("_cell_length_")}
     a, b = cell["_cell_length_a"], cell["_cell_length_b"]
     # This fixture is orthorhombic P1 with a planar Cu at (0,0,z).
-    sites = {p[1]: tuple(map(float, p[3:6])) for line in (ROOT/cif).read_text().splitlines()
+    sites = {p[1]: tuple(map(float, p[3:6])) for line in lines
              if (p := line.split()) and p[0] in ("Cu", "O")}
     x, y, z = sites["Cu4"]
     bridges = {}

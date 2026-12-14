@@ -33,6 +33,8 @@ def reduce_scan(rows):
     for key in ("region", "basis", "shells", "tol", "pyscf", "nao"):
         if len({r[key] for r in rows}) != 1:
             raise ValueError("Mixed settings for "+key)
+    if len({r.get("gradient_tol") for r in rows}) != 1:
+        raise ValueError("Mixed gradient tolerances")
     energies = np.array([r["energy_hartree"] for r in rows])
     hopping = np.array([r["hopping_ev"] for r in rows])
     z = np.array([r["z_lr_a"] for r in rows])
@@ -41,7 +43,9 @@ def reduce_scan(rows):
         result.update(dz_lr_du=float((z[2+i]-z[2-i])/(2*u[2+i])),
                       z_even_a=float((z[2+i]+z[2-i])/2),
                       delta_t_even_mev=float(1000*((hopping[2+i]+hopping[2-i])/2-hopping[2])))
-    return dict(samples=rows, derivatives=estimates)
+    # NU01–02, SC07. Positive clamped curvature is necessary only.
+    return dict(samples=rows, derivatives=estimates,
+                positive_at_both_steps=all(r["stiffness_ev_a2"] > 0 for r in estimates))
 
 
 def field_scan(rows):
@@ -51,9 +55,12 @@ def field_scan(rows):
             raise ValueError("Mixed settings for "+key)
     if len({row.get("gradient_tol") for row in rows}) != 1:
         raise ValueError("Mixed gradient tolerances")
+    if len(rows) != 4 or not all(np.isfinite(r[k]) for r in rows
+                                 for k in ("u_a", "field_v_a", "hopping_ev")):
+        raise ValueError("Need four finite field samples")
     by_corner = {(r["u_a"], r["field_v_a"]): r["hopping_ev"] for r in rows}
     u, field = abs(rows[0]["u_a"]), abs(rows[0]["field_v_a"])
-    if not u or not field or len(rows) != 4 or set(by_corner) != {
+    if not u or not field or set(by_corner) != {
             (i*u, j*field) for i in (-1, 1) for j in (-1, 1)}:
         raise ValueError("Need the four signed displacement/field corners")
     mixed = sum(i*j*by_corner[i*u, j*field] for i in (-1, 1) for j in (-1, 1))/(4*u*field)

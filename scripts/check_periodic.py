@@ -1,13 +1,14 @@
 """Reproduce the FCC and atomic controls without transition data."""
 import json
 from pathlib import Path
+from scripts.fixtures import CU, fixture
 from pymatgen.core import Structure
 from wvdm_sc.periodic import FCC, hydrogen_shell_test
 from wvdm_sc.microscopic import density_limit
 
 
 def run():
-    path = Path(__file__).resolve().parents[1]/"examples/cifs/01_Cu_FCC_normal_metal.cif"
+    path = fixture(CU)
     a = Structure.from_file(path).lattice.a
     rows = []
     for stars, shell in [(0, False), (1, False), (2, False), (2, True)]:
