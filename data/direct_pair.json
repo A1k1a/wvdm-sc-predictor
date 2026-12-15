@@ -1,0 +1,22 @@
+{
+  "scope": "Two fixed charges in vacuum. Conditional bounds only. Internal gaps >= rest energy and residual oscillator weight <= e^2/m_e.",
+  "distance_a": 3.82,
+  "temperature_k": 295.0,
+  "assumed_min_gap_ev": 510998.9506917531,
+  "static": {
+    "bare_repulsion_ev": 3.76954069860414,
+    "max_volume_m3": 4.2020838579780695e-40,
+    "max_u": 7.538320991408405e-12,
+    "max_induction_lowering_ev": 2.841600777582748e-11,
+    "min_net_repulsion_ev": 3.7695406985757245,
+    "negative_energy_bound_state": false
+  },
+  "neutral_exchange": {
+    "bare_difference_log10_weight_upper": -8729902.930256348,
+    "local_cost_requires_abs_g_above_ev": 1962.7727562204404,
+    "microscopic_g_ev": null,
+    "transfers_charge": false
+  },
+  "material_pair_binding_ev": null,
+  "material_tc_k": null
+}

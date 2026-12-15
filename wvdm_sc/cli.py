@@ -24,6 +24,9 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("materials", help="Inspect input coverage and missing evidence")
     sub.add_parser("loop-check", help="Compare conventional and hypothetical loop-filtered phonon kernels")
+    direct = sub.add_parser("direct-pair", help="Test two fixed charges and neutral exchange in vacuum")
+    direct.add_argument("--distance-a", required=True, type=float)
+    direct.add_argument("--temperature-k", required=True, type=float)
     pairing = sub.add_parser("pair-scale", help="Conditional phonon instability and alpha sensitivity")
     pairing.add_argument("--registry", type=Path)
     batch = sub.add_parser("structures", help="Stream CIF geometry and evidence gaps as JSON Lines")
@@ -47,6 +50,9 @@ def main(argv=None):
         if args.command == "loop-check":
             from .loop_kernel import report
             result = report()
+        elif args.command == "direct-pair":
+            from .direct_pair import report
+            result = report(args.distance_a, args.temperature_k)
         elif args.command == "pair-scale":
             from .pair_scale import report
             data = (json.loads(args.registry.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)

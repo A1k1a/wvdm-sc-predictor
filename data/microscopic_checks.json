@@ -5,7 +5,7 @@
   "sha256": {
     "examples/cifs/01_Cu_FCC_normal_metal.cif": "13aae81cff087fe9bfbade4b80ba4ef573fd23b1390c9970cd01c5bc0167da01",
     "examples/cifs/03_YBa2Cu3O7_bilayer_cuprate.cif": "f128182582562eb404ddf5d56f6c67080fdf311e8b58add797c19b92303de0af",
-    "data/independent_inputs.json": "5cec3943e384164562489b9ad0f55ac32a5bfd6a382efddabdd268c18d31e3ba",
+    "data/independent_inputs.json": "a3f7079b2213f3ee688998ec51840aee3737df66df2c707da3f39b954c0ef139",
     "scripts/run_microscopic_checks.py": "e951174493244cac2d6cb26a6789adfd8c614e0fdbe814d431180705afb12890",
     "wvdm_sc/microscopic.py": "4a8fb179f440da455d8ecf21c95407cdf62734f1574a353db35d53127cc3a19c",
     "wvdm_sc/field_response.py": "6dd9a9f604555e2782323b96006cba041e8cd2be8899f670dc2f8ce2f7f82814",

@@ -1,0 +1,142 @@
+{
+  "source": "https://arxiv.org/pdf/0908.4212v1",
+  "sha256": "c3a0b6c28ddad491d0e365c053552dc4c61fefcc0d7fd1ae3ee6437572cb4e9b",
+  "figure": 5,
+  "table_I": {
+    "s": 0.246,
+    "d": 0.022
+  },
+  "piecewise_linear": [
+    {
+      "subdivisions": 1,
+      "s_area": 0.24558812488627196,
+      "d_area": 0.022207803385880825,
+      "log_mev": 28.5575615440767
+    },
+    {
+      "subdivisions": 4,
+      "s_area": 0.24558812488627196,
+      "d_area": 0.022207803385880832,
+      "log_mev": 28.551777105715033
+    },
+    {
+      "subdivisions": 16,
+      "s_area": 0.24558812488627196,
+      "d_area": 0.022207803385880832,
+      "log_mev": 28.551413897975305
+    },
+    {
+      "subdivisions": 64,
+      "s_area": 0.24558812488627196,
+      "d_area": 0.022207803385880832,
+      "log_mev": 28.55139119058384
+    }
+  ],
+  "one_mev_bins": {
+    "max_center_offset_mev": 0.003620584821184991,
+    "s_area": 0.24556158910584672,
+    "d_area": 0.022230600416408883,
+    "log_mev": 28.558117781364626
+  },
+  "midpoint_single_mode_8192": {
+    "pair_scale_k": 1.5467762842034858,
+    "bracket_width_k": 1.8738595276427181e-13,
+    "residual": -4.551914400963142e-15,
+    "eigen_residual": 1.0122120461420891e-15
+  },
+  "midpoint_multimode": [
+    {
+      "modes": 128,
+      "d_bound_both": {
+        "split": 128,
+        "absolute_weight": 0.07571295931573915,
+        "finite_upper": 0.516024917233043,
+        "infinite_constant": 0.516319520187579,
+        "tail_coefficient_k": 0.054287533556862264,
+        "excluded_strictly_above_k": 0.11223842148419104
+      },
+      "s_conventional": {
+        "pair_scale_k": 1.446394930252298,
+        "bracket_width_k": 5.216444360517571e-13,
+        "residual": 1.84297022087776e-14,
+        "eigen_residual": 2.60910138496463e-16
+      },
+      "s_loop": {
+        "pair_scale_k": 1.446394930252298,
+        "bracket_width_k": 5.216444360517571e-13,
+        "residual": 1.6431300764452317e-14,
+        "eigen_residual": 2.224271343141753e-16
+      }
+    },
+    {
+      "modes": 512,
+      "d_bound_both": {
+        "split": 512,
+        "absolute_weight": 0.07571295931573915,
+        "finite_upper": 0.6209851852844387,
+        "infinite_constant": 0.6210590515862101,
+        "tail_coefficient_k": 0.013611605974744978,
+        "excluded_strictly_above_k": 0.03592012431414932
+      },
+      "s_conventional": {
+        "pair_scale_k": 1.4552312422890683,
+        "bracket_width_k": 5.216444360517571e-13,
+        "residual": 4.1300296516055823e-14,
+        "eigen_residual": 2.397857710427782e-16
+      },
+      "s_loop": {
+        "pair_scale_k": 1.4552312422890683,
+        "bracket_width_k": 5.216444360517571e-13,
+        "residual": 3.863576125695545e-14,
+        "eigen_residual": 3.011283227883568e-16
+      }
+    },
+    {
+      "modes": 2048,
+      "d_bound_both": {
+        "split": 2048,
+        "absolute_weight": 0.07571295931573915,
+        "finite_upper": 0.7259456225654455,
+        "infinite_constant": 0.7259641026629109,
+        "tail_coefficient_k": 0.0034053932448410065,
+        "excluded_strictly_above_k": 0.012426814435380568
+      },
+      "s_conventional": {
+        "pair_scale_k": 1.455275516814152,
+        "bracket_width_k": 5.216444360517571e-13,
+        "residual": -2.6978419498391304e-14,
+        "eigen_residual": 3.838159972367712e-16
+      },
+      "s_loop": {
+        "pair_scale_k": 1.455275516814152,
+        "bracket_width_k": 5.216444360517571e-13,
+        "residual": -2.942091015256665e-14,
+        "eigen_residual": 3.1356001107214624e-16
+      }
+    },
+    {
+      "modes": 8192,
+      "d_bound_both": {
+        "split": 8192,
+        "absolute_weight": 0.07571295931573915,
+        "finite_upper": 0.8309060704234225,
+        "infinite_constant": 0.8309106912936889,
+        "tail_coefficient_k": 0.0008515041882278671,
+        "excluded_strictly_above_k": 0.00503582511953392
+      },
+      "s_conventional": {
+        "pair_scale_k": 1.455275689924988,
+        "bracket_width_k": 5.216444360517571e-13,
+        "residual": -3.774758283725532e-15,
+        "eigen_residual": 2.6648769104414624e-16
+      },
+      "s_loop": {
+        "pair_scale_k": 1.455275689924988,
+        "bracket_width_k": 5.216444360517571e-13,
+        "residual": -6.217248937900877e-15,
+        "eigen_residual": 3.2283936299224433e-16
+      }
+    }
+  ],
+  "material_tc_k": null
+}

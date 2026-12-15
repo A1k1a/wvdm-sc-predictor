@@ -124,6 +124,19 @@
     },
     {
       "system": "YBCO (YBa2Cu3O7 ruler)",
+      "kind": "phonons",
+      "source": "https://arxiv.org/pdf/0908.4212v1",
+      "locator": "Heid et al., Table I total s and Fig. 5 dashed curve. YB01-03 in scripts/ybco_spectrum.py.",
+      "conditions": "YBa2Cu3O7, LDA, all bands, s projection, electronic width 0.2 eV, phonon broadening 1 meV.",
+      "values": {
+        "lambda_ep": 0.246,
+        "log_phonon_mev": 28.55
+      },
+      "limitations": "Isotropic phonon control only. The signed d projection is separate. Excludes screened repulsion and correlations.",
+      "uncertainty": "Coupling from Table I. Log moment derived from the plot, 28.5514 meV by linear interpolation and 28.5581 meV with midpoint bins. Broadening and model errors unknown."
+    },
+    {
+      "system": "YBCO (YBa2Cu3O7 ruler)",
       "kind": "nearby_sample",
       "source": "https://arxiv.org/abs/cond-mat/0310183",
       "locator": "Oxygen phonon branches, p. 4, chain mode discussion",
@@ -159,6 +172,20 @@
       },
       "limitations": "Reference only. Model-dependent normal Drude weights. Do not interpolate to another pressure or use as superconducting stiffness.",
       "uncertainty": "Approximate values from the text. No error bars transcribed."
+    },
+    {
+      "system": "La3Ni2O7 (15 GPa, I4/mmm)",
+      "kind": "off_pressure_phonons",
+      "source": "https://doi.org/10.1038/s41535-024-00689-5",
+      "locator": "Absence of electron-phonon coupling superconductivity in the bilayer phase of La3Ni2O7 under pressure, discussion of the Eliashberg function.",
+      "conditions": "I4/mmm at 29.5 GPa. Different pressure from the 15 GPa benchmark.",
+      "values": {
+        "pressure_gpa": 29.5,
+        "lambda_ep": 0.14,
+        "log_phonon_mev": 37.53
+      },
+      "limitations": "Reference only. Do not transfer across pressure or structure. No Coulomb pseudopotential imported.",
+      "uncertainty": "No error bars transcribed. Pressure dependence unknown."
     },
     {
       "system": "CsV3Sb5 (Target-3 SOC Kagome)",

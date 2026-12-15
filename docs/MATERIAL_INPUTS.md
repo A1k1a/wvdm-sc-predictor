@@ -6,20 +6,20 @@ units, uncertainty notes and derived quantities. The [registry](../data/independ
 uses the 21 historical system names for alignment only. It contains no target
 temperatures. See the [audit](PHYSICS_AUDIT.md) for unresolved requirements.
 
-Eight systems have partial inputs, three have reference material only, and
+Nine systems have partial inputs, two have reference material only, and
 ten have no records yet. No system has enough independently established
 inputs for a material transition prediction. A missing temperature is null.
 Coverage describes this collection, independent of whether more data exist elsewhere.
 
 | System | Source and permitted use |
 | --- | --- |
-| Additional phonon records | See [matched kernel inputs](LOOP_KERNEL.md) for the six additions, source conditions and limitations. |
+| Additional phonon records | See [matched kernel inputs](LOOP_KERNEL.md) for the seven additions, source conditions and limitations. |
 | FeSe | [Terashima et al., Table I](https://arxiv.org/abs/1405.7749). Four high-field orbits for B parallel to c. Keep the masses and frequencies paired. |
 | MgB₂ | [Kong et al.](https://arxiv.org/abs/cond-mat/0102499). Band DOS sums to 0.355 states per eV per spin per formula unit. The normal directional Drude weight ratio is about 1.104. [Optical fits](https://arxiv.org/abs/cond-mat/0509345) use different dielectric background conventions and stay separate. |
 | CaC₆ | [Calandra and Mauri](https://arxiv.org/abs/cond-mat/0506082). Calculated logarithmic phonon energy 24.7 meV and electron–phonon coupling 0.83. |
 | H₃S | [Errea et al., Table I](https://arxiv.org/abs/1502.02832). Anharmonic results for cubic H₃S at 200 GPa. Logarithmic phonon energy 92.86 meV and coupling 1.84. The assumed Coulomb pseudopotential is excluded. |
-| YBCO | [Neutron study](https://arxiv.org/abs/cond-mat/0310183). A chain vibration in O6.95 is a reference only. The O7 benchmark still lacks matching inputs. |
-| La₃Ni₂O₇, two pressure cases | [Optical calculations, Fig. 3](https://doi.org/10.1038/s41535-024-00690-y). The chosen Hubbard U makes these reference data. The high-pressure entry records a 30 GPa calculation alongside the 15 GPa case to document the mismatch. No substitution is made. |
+| YBCO | [Neutron study](https://arxiv.org/abs/cond-mat/0310183). A chain vibration in O6.95 is a reference only. The O7 control uses [the s projection at the same composition](YBCO_SPECTRUM.md), λ = 0.246 and a derived logarithmic energy of 28.55 meV. |
+| La₃Ni₂O₇, two pressure cases | [Optical calculations, Fig. 3](https://doi.org/10.1038/s41535-024-00690-y). The chosen Hubbard U makes these reference data. The high-pressure entry records a 30 GPa calculation alongside the 15 GPa case to document the mismatch. The [29.5 GPa phonons](https://www.nature.com/articles/s41535-024-00689-5) also stay reference-only. Neither pressure supplies the target pair scale. |
 
 ## FeSe cross-check
 

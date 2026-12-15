@@ -9,7 +9,7 @@ FeSe (Layered chalcogenide),8.5,conditional,0.12138282444827127,0.12138282444827
 MgB2 (Honeycomb boride),39.0,conditional,70.00382686138984,70.00382686138659,-3.254285729781259e-12,31.00382686138984,31.003826861386585
 LSCO (La1.85Sr0.15CuO4),38.0,missing_matched_phonon_inputs,,,,,
 "La3Ni2O7 (15 GPa, I4/mmm)",80.0,missing_matched_phonon_inputs,,,,,
-YBCO (YBa2Cu3O7 ruler),93.0,missing_matched_phonon_inputs,,,,,
+YBCO (YBa2Cu3O7 ruler),93.0,conditional,1.5577983714929797,1.5577983714929797,0.0,91.44220162850702,91.44220162850702
 Hg-1223 (HgBa2Ca2Cu3O8),134.0,missing_matched_phonon_inputs,,,,,
 LaH10 (170 GPa clathrate),250.0,conditional,264.5185715492282,264.5185715491829,-4.530420483206399e-11,14.518571549228227,14.518571549182923
 Fe (BCC ferromagnet control),0.0,missing_matched_phonon_inputs,,,,,

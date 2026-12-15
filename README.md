@@ -15,6 +15,7 @@ Use Python 3.11 or later in a fresh virtual environment. From the checkout run
 python -m pip install -e '.[dev]'
 wvdm-sc materials
 wvdm-sc pair-scale
+wvdm-sc direct-pair --distance-a 3.82 --temperature-k 295
 OPENBLAS_NUM_THREADS=1 wvdm-sc loop-check
 wvdm-sc physics-constrained examples/physical_inputs.json
 wvdm-sc field-response examples/field_response.json
@@ -23,9 +24,10 @@ python -m pytest -q
 
 | Command | What to inspect |
 | --- | --- |
-| `materials` | [Input coverage](docs/MATERIAL_INPUTS.md) for 21 systems. Eight have partial evidence, three have references only and ten lack records. All temperatures are null. |
+| `materials` | [Input coverage](docs/MATERIAL_INPUTS.md) for 21 systems. Nine have partial evidence, two have references only and ten lack records. All temperatures are null. |
 | `pair-scale` | [Conditional pairing temperatures](docs/PAIR_SCALE.md) from independently computed phonon inputs, including an electromagnetic sensitivity test. |
-| `loop-check` | [Matched pairing kernels](docs/LOOP_KERNEL.md) at four frequency cutoffs across the registry. |
+| `direct-pair` | [Two-charge tests](docs/DIRECT_PAIR.md) of static induction, neutral exchange and the absence of a charge transfer term. |
+| `loop-check` | [Matched pairing kernels](docs/LOOP_KERNEL.md) at four frequency cutoffs for nine systems. See the [80-bin YBCO check](docs/YBCO_SPECTRUM.md) for the separate s and d projections. |
 | `physics-constrained` | Explicit quantities with units and provenance. The synthetic example includes a uniform XY simulation. Inspect every crossing report before interpreting the curves. |
 | `field-response` | [Binding and twist response](docs/FIELD_RESPONSE.md) from supplied energies. The example tests conventions with synthetic inputs. |
 

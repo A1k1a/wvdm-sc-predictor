@@ -15,10 +15,11 @@ FIELDS = {
     "optical_fit": {"background_ab", "background_c", "extended_drude_background_ab",
                     "extended_drude_background_c"},
     "phonons": {"lambda_ep", "log_phonon_mev"},
+    "off_pressure_phonons": {"lambda_ep", "log_phonon_mev", "pressure_gpa"},
     "nickelate_reference": {"plasma_ab_squared_ev2", "plasma_c_squared_ev2"},
     "nearby_sample": {"chain_mode_mev"},
 }
-REFERENCE_ONLY = {"optical_fit", "nearby_sample", "nickelate_reference"}
+REFERENCE_ONLY = {"optical_fit", "nearby_sample", "nickelate_reference", "off_pressure_phonons"}
 
 
 def _numbers(values, expected):

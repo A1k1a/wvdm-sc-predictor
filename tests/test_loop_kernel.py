@@ -58,11 +58,15 @@ def test_archived_comparison():
     with (directory/"labels.csv").open() as f:
         labels = {r["system"]: float(r["historical_tc_k"]) for r in csv.DictReader(f)}
     rows, stats = score(frozen, labels)
-    assert (stats["covered"], stats["total"], stats["covered_zero_controls"]) == (8, 21, 0)
-    assert stats["loop_mae_k"] == pytest.approx(12.91123605)
-    assert stats["conventional_mae_k"] == pytest.approx(12.91123605)
+    assert (stats["covered"], stats["total"], stats["covered_zero_controls"]) == (9, 21, 0)
+    assert stats["loop_mae_k"] == pytest.approx(21.63689889)
+    assert stats["conventional_mae_k"] == pytest.approx(21.63689889)
     assert all(r["material_tc_k"] is None for r in frozen["systems"])
+    from wvdm_sc.batch import theory_version
+    assert frozen["theory_version"] == theory_version()
     for row in frozen["systems"]:
+        if row["system"].startswith("La3Ni2O7"):
+            assert not row["cases"]
         for case in row["cases"]:
             runs = case["runs"]
             assert [r["modes"] for r in runs] == [128, 512, 2048, 8192]

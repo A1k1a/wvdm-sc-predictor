@@ -10,7 +10,7 @@ wvdm-sc pair-scale --registry examples/hydride_phonons.json
 Each `phonons` entry must supply a dimensionless electron–phonon coupling
 and logarithmic phonon energy in meV from the same source and conditions.
 Different records for one system stay separate. The default registry has
-eight eligible systems. The table below shows the initial runs. For the larger frequency blocks needed by weak coupling, see [the matched comparison](LOOP_KERNEL.md). The example overlaps it at H3S, 200 GPa.
+nine eligible systems. The table below shows the initial runs. For the larger frequency blocks needed by weak coupling, see [the matched comparison](LOOP_KERNEL.md). The example overlaps it at H3S, 200 GPa.
 
 ## Model and limits
 
@@ -55,5 +55,7 @@ The difference cannot be attributed uniquely to either effect.
 
 No mobile-pair, stiffness or WvdM response requirement is discharged by
 this control. Structure-only batches cannot infer these inputs from a CIF.
-The bulk material temperature stays null. The next comparison needs the
-frequency-resolved spectrum and an independently screened Coulomb interaction.
+The bulk material temperature stays null. The [YBCO spectrum](YBCO_SPECTRUM.md)
+tests the frequency approximation independently. Its single-mode result still
+moves by 0.034 K between 64 and 128 frequencies. Use the larger blocks for
+comparisons. An independently screened Coulomb interaction remains missing.

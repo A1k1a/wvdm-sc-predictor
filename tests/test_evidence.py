@@ -18,7 +18,7 @@ def test_coverage_and_cli(capsys):
     assert len(report["systems"]) == 21
     assert report["material_predictions"] == 0
     assert "charged_pair_transport" in report["unmet_requirements"]
-    assert report["coverage"] == {"partial": 8, "reference_only": 3, "missing": 10}
+    assert report["coverage"] == {"partial": 9, "reference_only": 2, "missing": 10}
     assert all(row["material_tc_k"] is None for row in report["systems"].values())
     assert all(e["derived"] is None for row in report["systems"].values()
                for e in row["evidence"] if e["role"] == "reference_only")
@@ -41,7 +41,11 @@ def test_units_and_reference_isolation():
     assert rows["La3Ni2O7 (15 GPa, I4/mmm)"]["status"] == "reference_only"
     energies = [e["derived"]["log_phonon_ev"] for m in rows.values()
                 for e in m["evidence"] if e["kind"] == "phonons"]
-    assert len(energies) == 8
+    assert len(energies) == 9
+    assert out["off_pressure_phonons"]["values"]["pressure_gpa"] == 29.5
+    assert out["off_pressure_phonons"]["derived"] is None
+    assert .03753 not in energies
+    assert .02855 in energies
     assert .0247 in energies and .09286 in energies
 
 

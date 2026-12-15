@@ -21,11 +21,15 @@ def transfer(x, n, energy_mev, loop):
     return d
 
 
-def operator(d):
+def operator(d, mass=None):
     """WP03. Even reflection around -1/2 followed by a Toeplitz product."""
     n = len(d)//2
     weights = np.sqrt(2*np.arange(n)+1)
-    diagonal = 2*np.cumsum(d[:n])-d[0]
+    # YB04 allows distinct pairing and normal self-energy projections.
+    mass = d if mass is None else mass
+    if len(mass) != 2*n or len(d) != 2*n or n < 1:
+        raise ValueError("Expected equal, even transfer grids")
+    diagonal = 2*np.cumsum(mass[:n])-mass[0]
     spectrum = rfft(np.r_[d, 0., d[:0:-1]])
 
     def apply(v):
@@ -43,8 +47,13 @@ def root(coupling, energy_mev, n, loop):
     if type(n) is not int or n < 2:
         raise ValueError("Need at least two frequencies")
 
+    return _crossing(lambda x: operator(transfer(x, n, energy_mev, loop)), coupling, energy_mev, n)
+
+
+def _crossing(build, coupling, energy_mev, n):
+    """EP03, YB06. x uses energy_mev as its reference energy."""
     def evaluate(x):
-        h = operator(transfer(x, n, energy_mev, loop))
+        h = build(x)
         values, vectors = eigsh(h, k=1, which="LA", v0=np.ones(n), tol=1e-13)
         v = vectors[:, 0]
         return float(coupling*values[0]-1), float(np.linalg.norm(h @ v - values[0]*v))

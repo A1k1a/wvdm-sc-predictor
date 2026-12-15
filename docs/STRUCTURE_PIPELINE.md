@@ -87,3 +87,11 @@ and geometry code. The separate theory version includes the reviewed snapshot,
 requirements and adapter. Every rerun evaluates the current adapter even on
 a geometry cache hit. Compare report versions before reuse. Keep temperatures
 null until independently sourced evidence supports every required step.
+
+The direct-pair vacuum tests and projected YBCO phonons leave all five
+requirements in `evidence.REQUIRED` open. The former assume fixed charges
+and the latter omit screened repulsion and transport. The 29.5 GPa
+nickelate reference has no matched target pressure. Accordingly
+`batch.assess` still reports every missing requirement on geometry cache
+hits as well as new cells. No chemical formula, distance or symmetry label
+selects a pairing kernel.
