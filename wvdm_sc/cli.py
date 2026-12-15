@@ -23,6 +23,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Conditional controls. No material Tc predictions.")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("materials", help="Inspect input coverage and missing evidence")
+    pairing = sub.add_parser("pair-scale", help="Conditional phonon instability and alpha sensitivity")
+    pairing.add_argument("--registry", type=Path)
     batch = sub.add_parser("structures", help="Stream CIF geometry and evidence gaps as JSON Lines")
     batch.add_argument("folder", type=Path)
     batch.add_argument("--cache", type=Path, required=True)
@@ -41,7 +43,12 @@ def main(argv=None):
                          lambda row: print(json.dumps(row, allow_nan=False, sort_keys=True), flush=True))
             print(json.dumps(counts), file=sys.stderr)
             return 1 if counts.get("unresolved") else 0
-        if args.command == "materials":
+        if args.command == "pair-scale":
+            from .pair_scale import report
+            data = (json.loads(args.registry.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
+                    if args.registry else None)
+            result = report(data)
+        elif args.command == "materials":
             result = inventory()
         else:
             data = json.loads(args.input.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)

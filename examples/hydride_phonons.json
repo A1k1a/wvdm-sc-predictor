@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "systems": [
+    "H3S (200 GPa)",
+    "H3S (250 GPa)",
+    "D3S (200 GPa)"
+  ],
+  "records": [
+    {
+      "system": "H3S (200 GPa)",
+      "kind": "phonons",
+      "source": "https://arxiv.org/abs/1502.02832",
+      "locator": "Errea et al., Table I, anharmonic columns",
+      "conditions": "Cubic Im-3m H3S at 200 GPa, anharmonic calculation.",
+      "values": {
+        "lambda_ep": 1.84,
+        "log_phonon_mev": 92.86
+      },
+      "limitations": "Use only the indicated isotope, pressure and anharmonic columns. The paper's assumed Coulomb term is excluded.",
+      "uncertainty": "No uncertainty transcribed. Precision is not an error estimate."
+    },
+    {
+      "system": "H3S (250 GPa)",
+      "kind": "phonons",
+      "source": "https://arxiv.org/abs/1502.02832",
+      "locator": "Errea et al., Table I, anharmonic columns",
+      "conditions": "Cubic Im-3m H3S at 250 GPa, anharmonic calculation.",
+      "values": {
+        "lambda_ep": 1.71,
+        "log_phonon_mev": 101.3
+      },
+      "limitations": "Use only the indicated isotope, pressure and anharmonic columns. The paper's assumed Coulomb term is excluded.",
+      "uncertainty": "No uncertainty transcribed. Precision is not an error estimate."
+    },
+    {
+      "system": "D3S (200 GPa)",
+      "kind": "phonons",
+      "source": "https://arxiv.org/abs/1502.02832",
+      "locator": "Errea et al., Table I, anharmonic columns",
+      "conditions": "Cubic Im-3m D3S at 200 GPa, anharmonic calculation.",
+      "values": {
+        "lambda_ep": 1.87,
+        "log_phonon_mev": 73.3
+      },
+      "limitations": "Use only the indicated isotope, pressure and anharmonic columns. The paper's assumed Coulomb term is excluded.",
+      "uncertainty": "No uncertainty transcribed. Precision is not an error estimate."
+    }
+  ]
+}

@@ -14,6 +14,7 @@ Use Python 3.11 or later in a fresh virtual environment. From the checkout run
 ```sh
 python -m pip install -e '.[dev]'
 wvdm-sc materials
+wvdm-sc pair-scale
 wvdm-sc physics-constrained examples/physical_inputs.json
 wvdm-sc field-response examples/field_response.json
 python -m pytest -q
@@ -22,6 +23,7 @@ python -m pytest -q
 | Command | What to inspect |
 | --- | --- |
 | `materials` | [Input coverage](docs/MATERIAL_INPUTS.md) for 21 systems. Four have partial evidence, three have references only and fourteen lack records. All temperatures are null. |
+| `pair-scale` | [Conditional pairing temperatures](docs/PAIR_SCALE.md) from independently computed phonon inputs, including an electromagnetic sensitivity test. |
 | `physics-constrained` | Explicit quantities with units and provenance. The synthetic example includes a uniform XY simulation. Inspect every crossing report before interpreting the curves. |
 | `field-response` | [Binding and twist response](docs/FIELD_RESPONSE.md) from supplied energies. The example tests conventions with synthetic inputs. |
 
