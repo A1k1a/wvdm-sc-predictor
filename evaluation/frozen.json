@@ -1,0 +1,843 @@
+{
+  "theory_version": "edbe2ef414314ff45ec7f828a1be90dedcfdb3c1bccba664cc187ecfd061e1c2",
+  "loop_energy_ev": 510998.9506917531,
+  "systems": [
+    {
+      "system": "Cu (FCC normal metal)",
+      "cases": [],
+      "material_tc_k": null,
+      "status": "missing_matched_phonon_inputs"
+    },
+    {
+      "system": "Au (FCC noble metal)",
+      "cases": [],
+      "material_tc_k": null,
+      "status": "missing_matched_phonon_inputs"
+    },
+    {
+      "system": "La3Ni2O7 (Ambient, Amam)",
+      "cases": [],
+      "material_tc_k": null,
+      "status": "missing_matched_phonon_inputs"
+    },
+    {
+      "system": "CsV3Sb5 (Target-3 SOC Kagome)",
+      "cases": [
+        {
+          "record": {
+            "system": "CsV3Sb5 (Target-3 SOC Kagome)",
+            "kind": "phonons",
+            "source": "https://pure.mpg.de/rest/items/item_3652118_3/component/file_3666529/content",
+            "locator": "Supplementary Table S4, pi-TrH row, 88.48 inverse cm",
+            "conditions": "CsV3Sb5, reconstructed pi-TrH, phonons at 0 K.",
+            "values": {
+              "lambda_ep": 0.68,
+              "log_phonon_mev": 10.970121877369559
+            },
+            "limitations": "Specific stacking hypothesis. Excludes high symmetry structure stabilized at 100 K.",
+            "uncertainty": "No numerical uncertainty transcribed. Printed precision does not bound model error.",
+            "role": "partial",
+            "derived": {
+              "log_phonon_ev": 0.010970121877369558
+            }
+          },
+          "runs": [
+            {
+              "modes": 128,
+              "conventional": {
+                "pair_scale_k": 8.775170685311968,
+                "bracket_width_k": 7.198117031621997e-14,
+                "residual": -1.6653345369377348e-15,
+                "eigen_residual": 9.302552914479155e-16
+              },
+              "loop": {
+                "pair_scale_k": 8.775170685311968,
+                "bracket_width_k": 7.198117031621997e-14,
+                "residual": -2.220446049250313e-15,
+                "eigen_residual": 2.4532965911628266e-16
+              },
+              "delta_k": 0.0,
+              "eigen_shift_bound": 4.898701135767825e-15
+            },
+            {
+              "modes": 512,
+              "conventional": {
+                "pair_scale_k": 8.775171332511874,
+                "bracket_width_k": 7.198117031621997e-14,
+                "residual": 8.881784197001252e-16,
+                "eigen_residual": 1.0568286625443639e-15
+              },
+              "loop": {
+                "pair_scale_k": 8.775171332511874,
+                "bracket_width_k": 7.198117031621997e-14,
+                "residual": -3.3306690738754696e-16,
+                "eigen_residual": 6.08031011955835e-16
+              },
+              "delta_k": 0.0,
+              "eigen_shift_bound": 5.767614559584256e-15
+            },
+            {
+              "modes": 2048,
+              "conventional": {
+                "pair_scale_k": 8.775171335030063,
+                "bracket_width_k": 7.198117031621997e-14,
+                "residual": -8.881784197001252e-16,
+                "eigen_residual": 7.690095318907964e-16
+              },
+              "loop": {
+                "pair_scale_k": 8.775171335030063,
+                "bracket_width_k": 7.198117031621997e-14,
+                "residual": -1.9984014443252818e-15,
+                "eigen_residual": 4.272069432461159e-16
+              },
+              "delta_k": 0.0,
+              "eigen_shift_bound": 6.636529384367774e-15
+            },
+            {
+              "modes": 8192,
+              "conventional": {
+                "pair_scale_k": 8.775171335039852,
+                "bracket_width_k": 7.198117031621997e-14,
+                "residual": 1.9984014443252818e-15,
+                "eigen_residual": 5.803552715468845e-16
+              },
+              "loop": {
+                "pair_scale_k": 8.775171335039852,
+                "bracket_width_k": 7.198117031621997e-14,
+                "residual": 1.5543122344752192e-15,
+                "eigen_residual": 5.339415483290741e-16
+              },
+              "delta_k": 0.0,
+              "eigen_shift_bound": 7.505444296712723e-15
+            }
+          ]
+        }
+      ],
+      "material_tc_k": null,
+      "status": "conditional"
+    },
+    {
+      "system": "LaO0.5F0.5BiS2 (Target-1 Polar)",
+      "cases": [
+        {
+          "record": {
+            "system": "LaO0.5F0.5BiS2 (Target-1 Polar)",
+            "kind": "phonons",
+            "source": "https://arxiv.org/pdf/1210.1743",
+            "locator": "p. 5, integrated spectrum of Fig. 3, 192 K",
+            "conditions": "Calculated LaO0.5F0.5BiS2, original phonon spectrum.",
+            "values": {
+              "lambda_ep": 0.8,
+              "log_phonon_mev": 16.545279863318743
+            },
+            "limitations": "Method-sensitive. Later sampling in arXiv:1701.02909 gives lower coupling. No mixing across papers.",
+            "uncertainty": "No numerical uncertainty transcribed. Printed precision does not bound model error.",
+            "role": "partial",
+            "derived": {
+              "log_phonon_ev": 0.016545279863318742
+            }
+          },
+          "runs": [
+            {
+              "modes": 128,
+              "conventional": {
+                "pair_scale_k": 16.756681577662025,
+                "bracket_width_k": 1.0856293312728804e-13,
+                "residual": -3.3306690738754696e-16,
+                "eigen_residual": 5.224055000321303e-16
+              },
+              "loop": {
+                "pair_scale_k": 16.75668157766192,
+                "bracket_width_k": 1.0856293312728804e-13,
+                "residual": 2.4424906541753444e-15,
+                "eigen_residual": 2.9609480589402767e-16
+              },
+              "delta_k": -1.0658141036401503e-13,
+              "eigen_shift_bound": 1.3109536855697977e-14
+            },
+            {
+              "modes": 512,
+              "conventional": {
+                "pair_scale_k": 16.756682125385364,
+                "bracket_width_k": 1.0856293312728804e-13,
+                "residual": 0.0,
+                "eigen_residual": 2.7527438722386603e-16
+              },
+              "loop": {
+                "pair_scale_k": 16.756682125385257,
+                "bracket_width_k": 1.0856293312728804e-13,
+                "residual": 2.4424906541753444e-15,
+                "eigen_residual": 1.3597034375606294e-16
+              },
+              "delta_k": -1.0658141036401503e-13,
+              "eigen_shift_bound": 1.5434857841450822e-14
+            },
+            {
+              "modes": 2048,
+              "conventional": {
+                "pair_scale_k": 16.756682127518193,
+                "bracket_width_k": 1.0856293312728804e-13,
+                "residual": 1.5543122344752192e-15,
+                "eigen_residual": 1.764472480516247e-16
+              },
+              "loop": {
+                "pair_scale_k": 16.756682127518193,
+                "bracket_width_k": 1.0856293312728804e-13,
+                "residual": -8.881784197001252e-16,
+                "eigen_residual": 4.182207673240966e-16
+              },
+              "delta_k": 0.0,
+              "eigen_shift_bound": 1.776018257636679e-14
+            },
+            {
+              "modes": 8192,
+              "conventional": {
+                "pair_scale_k": 16.756682127526553,
+                "bracket_width_k": 1.0856293312728804e-13,
+                "residual": 0.0,
+                "eigen_residual": 3.284308378958362e-16
+              },
+              "loop": {
+                "pair_scale_k": 16.756682127526553,
+                "bracket_width_k": 1.0856293312728804e-13,
+                "residual": -2.220446049250313e-15,
+                "eigen_residual": 3.228375066442827e-16
+              },
+              "delta_k": 0.0,
+              "eigen_shift_bound": 2.00855075456081e-14
+            }
+          ]
+        }
+      ],
+      "material_tc_k": null,
+      "status": "conditional"
+    },
+    {
+      "system": "CaC6 (Target-2 Coaxial Ring)",
+      "cases": [
+        {
+          "record": {
+            "system": "CaC6 (Target-2 Coaxial Ring)",
+            "kind": "phonons",
+            "source": "https://arxiv.org/abs/cond-mat/0506082",
+            "locator": "Calandra and Mauri, abstract",
+            "conditions": "Bulk graphite intercalation compound CaC6, density functional calculation.",
+            "values": {
+              "lambda_ep": 0.83,
+              "log_phonon_mev": 24.7
+            },
+            "limitations": "Electron-phonon coupling and logarithmic phonon energy. No bridge Debye temperature or phase stiffness inferred.",
+            "uncertainty": "No uncertainty transcribed. Precision is not an error estimate.",
+            "role": "partial",
+            "derived": {
+              "log_phonon_ev": 0.0247
+            }
+          },
+          "runs": [
+            {
+              "modes": 128,
+              "conventional": {
+                "pair_scale_k": 26.264601606294715,
+                "bracket_width_k": 1.6207066126387926e-13,
+                "residual": 1.9984014443252818e-15,
+                "eigen_residual": 3.247471923314949e-16
+              },
+              "loop": {
+                "pair_scale_k": 26.26460160629455,
+                "bracket_width_k": 1.6207066126387926e-13,
+                "residual": 1.3322676295501878e-15,
+                "eigen_residual": 3.3372444367648074e-16
+              },
+              "delta_k": -1.6342482922482304e-13,
+              "eigen_shift_bound": 3.031245599424834e-14
+            },
+            {
+              "modes": 512,
+              "conventional": {
+                "pair_scale_k": 26.264602335496324,
+                "bracket_width_k": 1.6207066126387926e-13,
+                "residual": 2.220446049250313e-15,
+                "eigen_residual": 2.3979743160712344e-16
+              },
+              "loop": {
+                "pair_scale_k": 26.26460233549616,
+                "bracket_width_k": 1.6207066126387926e-13,
+                "residual": 1.1102230246251565e-15,
+                "eigen_residual": 4.542530191392084e-16
+              },
+              "delta_k": -1.6342482922482304e-13,
+              "eigen_shift_bound": 3.568916692072923e-14
+            },
+            {
+              "modes": 2048,
+              "conventional": {
+                "pair_scale_k": 26.26460233833629,
+                "bracket_width_k": 1.6207066126387926e-13,
+                "residual": 1.7763568394002505e-15,
+                "eigen_residual": 2.553183139896355e-16
+              },
+              "loop": {
+                "pair_scale_k": 26.264602338336125,
+                "bracket_width_k": 1.6207066126387926e-13,
+                "residual": 1.5543122344752192e-15,
+                "eigen_residual": 9.5520957767299e-16
+              },
+              "delta_k": -1.6342482922482304e-13,
+              "eigen_shift_bound": 4.106588651619237e-14
+            },
+            {
+              "modes": 8192,
+              "conventional": {
+                "pair_scale_k": 26.26460233834747,
+                "bracket_width_k": 1.6207066126387926e-13,
+                "residual": -1.4432899320127035e-15,
+                "eigen_residual": 4.756648438073172e-16
+              },
+              "loop": {
+                "pair_scale_k": 26.26460233834731,
+                "bracket_width_k": 1.6207066126387926e-13,
+                "residual": -1.7763568394002505e-15,
+                "eigen_residual": 1.0192916245525644e-16
+              },
+              "delta_k": -1.5987211554602254e-13,
+              "eigen_shift_bound": 4.644260665347301e-14
+            }
+          ]
+        }
+      ],
+      "material_tc_k": null,
+      "status": "conditional"
+    },
+    {
+      "system": "FeSe (Layered chalcogenide)",
+      "cases": [
+        {
+          "record": {
+            "system": "FeSe (Layered chalcogenide)",
+            "kind": "phonons",
+            "source": "https://arxiv.org/pdf/0807.4312",
+            "locator": "Subedi et al., p. 2, 113 inverse cm",
+            "conditions": "Bulk FeSe, linear-response calculation.",
+            "values": {
+              "lambda_ep": 0.17,
+              "log_phonon_mev": 14.010214422951629
+            },
+            "limitations": "Does not include an independent spin fluctuation pairing channel.",
+            "uncertainty": "No numerical uncertainty transcribed. Printed precision does not bound model error.",
+            "role": "partial",
+            "derived": {
+              "log_phonon_ev": 0.014010214422951629
+            }
+          },
+          "runs": [
+            {
+              "modes": 128,
+              "conventional": null,
+              "loop": null,
+              "delta_k": null,
+              "eigen_shift_bound": 1.997503790746281e-15
+            },
+            {
+              "modes": 512,
+              "conventional": {
+                "pair_scale_k": 0.1203037022456663,
+                "bracket_width_k": 9.192893586949429e-14,
+                "residual": 4.418687638008123e-14,
+                "eigen_residual": 1.776719332515509e-15
+              },
+              "loop": {
+                "pair_scale_k": 0.1203037022456663,
+                "bracket_width_k": 9.192893586949429e-14,
+                "residual": 4.39648317751562e-14,
+                "eigen_residual": 1.1678696470457375e-15
+              },
+              "delta_k": 0.0,
+              "eigen_shift_bound": 2.351813598550386e-15
+            },
+            {
+              "modes": 2048,
+              "conventional": {
+                "pair_scale_k": 0.12137793071056158,
+                "bracket_width_k": 9.192893586949429e-14,
+                "residual": 8.215650382226158e-15,
+                "eigen_residual": 2.0409557856440228e-15
+              },
+              "loop": {
+                "pair_scale_k": 0.12137793071056158,
+                "bracket_width_k": 9.192893586949429e-14,
+                "residual": 7.993605777301127e-15,
+                "eigen_residual": 2.085080602584465e-15
+              },
+              "delta_k": 0.0,
+              "eigen_shift_bound": 2.7061239776155235e-15
+            },
+            {
+              "modes": 8192,
+              "conventional": {
+                "pair_scale_k": 0.12138282444827127,
+                "bracket_width_k": 9.192893586949429e-14,
+                "residual": -3.197442310920451e-14,
+                "eigen_residual": 2.462431114166925e-15
+              },
+              "loop": {
+                "pair_scale_k": 0.12138282444827127,
+                "bracket_width_k": 9.192893586949429e-14,
+                "residual": -3.2307490016592055e-14,
+                "eigen_residual": 1.9886958965668534e-15
+              },
+              "delta_k": 0.0,
+              "eigen_shift_bound": 3.0604343923848783e-15
+            }
+          ]
+        }
+      ],
+      "material_tc_k": null,
+      "status": "conditional"
+    },
+    {
+      "system": "MgB2 (Honeycomb boride)",
+      "cases": [
+        {
+          "record": {
+            "system": "MgB2 (Honeycomb boride)",
+            "kind": "phonons",
+            "source": "https://arxiv.org/pdf/cond-mat/0102499",
+            "locator": "Kong et al., p. 3, total coupling and logarithmic energy",
+            "conditions": "Bulk MgB2, ab initio Brillouin zone calculation.",
+            "values": {
+              "lambda_ep": 0.87,
+              "log_phonon_mev": 62.0
+            },
+            "limitations": "Total coupling, not transport. Isotropic projection loses band resolution. Excludes adjusted Coulomb term.",
+            "uncertainty": "Reported coupling uncertainty 0.05. Energy rounded by source.",
+            "role": "partial",
+            "derived": {
+              "log_phonon_ev": 0.062
+            }
+          },
+          "runs": [
+            {
+              "modes": 128,
+              "conventional": {
+                "pair_scale_k": 70.0038252610078,
+                "bracket_width_k": 4.06817044468037e-13,
+                "residual": -1.6653345369377348e-15,
+                "eigen_residual": 5.356183469723644e-16
+              },
+              "loop": {
+                "pair_scale_k": 70.00382526100455,
+                "bracket_width_k": 4.06817044468037e-13,
+                "residual": -1.4432899320127035e-15,
+                "eigen_residual": 5.832127938651388e-16
+              },
+              "delta_k": -3.254285729781259e-12,
+              "eigen_shift_bound": 2.001943231611786e-13
+            },
+            {
+              "modes": 512,
+              "conventional": {
+                "pair_scale_k": 70.00382685515578,
+                "bracket_width_k": 4.06817044468037e-13,
+                "residual": 2.220446049250313e-15,
+                "eigen_residual": 9.209064863423723e-16
+              },
+              "loop": {
+                "pair_scale_k": 70.00382685515252,
+                "bracket_width_k": 4.06817044468037e-13,
+                "residual": 1.1102230246251565e-15,
+                "eigen_residual": 3.689373915094786e-16
+              },
+              "delta_k": -3.254285729781259e-12,
+              "eigen_shift_bound": 2.357040490957712e-13
+            },
+            {
+              "modes": 2048,
+              "conventional": {
+                "pair_scale_k": 70.00382686136544,
+                "bracket_width_k": 4.06817044468037e-13,
+                "residual": 1.1102230246251565e-15,
+                "eigen_residual": 5.908942505863041e-16
+              },
+              "loop": {
+                "pair_scale_k": 70.00382686136219,
+                "bracket_width_k": 4.06817044468037e-13,
+                "residual": 2.220446049250313e-16,
+                "eigen_residual": 6.085099205072922e-16
+              },
+              "delta_k": -3.254285729781259e-12,
+              "eigen_shift_bound": 2.7121383228342935e-13
+            },
+            {
+              "modes": 8192,
+              "conventional": {
+                "pair_scale_k": 70.00382686138984,
+                "bracket_width_k": 4.06817044468037e-13,
+                "residual": -1.6653345369377348e-15,
+                "eigen_residual": 6.328529346105419e-16
+              },
+              "loop": {
+                "pair_scale_k": 70.00382686138659,
+                "bracket_width_k": 4.06817044468037e-13,
+                "residual": -1.7763568394002505e-15,
+                "eigen_residual": 5.327731544561346e-16
+              },
+              "delta_k": -3.254285729781259e-12,
+              "eigen_shift_bound": 3.067236190494446e-13
+            }
+          ]
+        }
+      ],
+      "material_tc_k": null,
+      "status": "conditional"
+    },
+    {
+      "system": "LSCO (La1.85Sr0.15CuO4)",
+      "cases": [],
+      "material_tc_k": null,
+      "status": "missing_matched_phonon_inputs"
+    },
+    {
+      "system": "La3Ni2O7 (15 GPa, I4/mmm)",
+      "cases": [],
+      "material_tc_k": null,
+      "status": "missing_matched_phonon_inputs"
+    },
+    {
+      "system": "YBCO (YBa2Cu3O7 ruler)",
+      "cases": [],
+      "material_tc_k": null,
+      "status": "missing_matched_phonon_inputs"
+    },
+    {
+      "system": "Hg-1223 (HgBa2Ca2Cu3O8)",
+      "cases": [],
+      "material_tc_k": null,
+      "status": "missing_matched_phonon_inputs"
+    },
+    {
+      "system": "LaH10 (170 GPa clathrate)",
+      "cases": [
+        {
+          "record": {
+            "system": "LaH10 (170 GPa clathrate)",
+            "kind": "phonons",
+            "source": "https://arxiv.org/pdf/1810.01113",
+            "locator": "Table 1, 170 GPa, 801 K",
+            "conditions": "Cubic Fm-3m LaH10 at 170 GPa.",
+            "values": {
+              "lambda_ep": 3.94,
+              "log_phonon_mev": 69.02483942978289
+            },
+            "limitations": "Strong coupling and phase identity require review. No assumed Coulomb value used.",
+            "uncertainty": "No numerical uncertainty transcribed. Printed precision does not bound model error.",
+            "role": "partial",
+            "derived": {
+              "log_phonon_ev": 0.06902483942978288
+            }
+          },
+          "runs": [
+            {
+              "modes": 128,
+              "conventional": {
+                "pair_scale_k": 264.5185711534565,
+                "bracket_width_k": 1.8116439465616192e-12,
+                "residual": 2.220446049250313e-15,
+                "eigen_residual": 1.6544452194879666e-16
+              },
+              "loop": {
+                "pair_scale_k": 264.518571153413,
+                "bracket_width_k": 1.8116439465616192e-12,
+                "residual": -1.9984014443252818e-15,
+                "eigen_residual": 3.2988614630437073e-16
+              },
+              "delta_k": -4.348521542851813e-11,
+              "eigen_shift_bound": 1.1237149491116523e-12
+            },
+            {
+              "modes": 512,
+              "conventional": {
+                "pair_scale_k": 264.5185715476847,
+                "bracket_width_k": 1.8116439465616192e-12,
+                "residual": -4.884981308350689e-15,
+                "eigen_residual": 1.961169560473318e-16
+              },
+              "loop": {
+                "pair_scale_k": 264.5185715476394,
+                "bracket_width_k": 1.8116439465616192e-12,
+                "residual": 2.4424906541753444e-15,
+                "eigen_residual": 2.540057901849342e-16
+              },
+              "delta_k": -4.530420483206399e-11,
+              "eigen_shift_bound": 1.32303533563147e-12
+            },
+            {
+              "modes": 2048,
+              "conventional": {
+                "pair_scale_k": 264.51857154922095,
+                "bracket_width_k": 1.8116439465616192e-12,
+                "residual": 4.884981308350689e-15,
+                "eigen_residual": 1.82416643578777e-16
+              },
+              "loop": {
+                "pair_scale_k": 264.5185715491775,
+                "bracket_width_k": 1.8116439465616192e-12,
+                "residual": 8.881784197001252e-16,
+                "eigen_residual": 1.385060345131989e-16
+              },
+              "delta_k": -4.3428372009657323e-11,
+              "eigen_shift_bound": 1.5223560435196697e-12
+            },
+            {
+              "modes": 8192,
+              "conventional": {
+                "pair_scale_k": 264.5185715492282,
+                "bracket_width_k": 1.8116439465616192e-12,
+                "residual": -2.6645352591003757e-15,
+                "eigen_residual": 7.703724274271116e-17
+              },
+              "loop": {
+                "pair_scale_k": 264.5185715491829,
+                "bracket_width_k": 1.8116439465616192e-12,
+                "residual": 3.9968028886505635e-15,
+                "eigen_residual": 2.26151164278738e-16
+              },
+              "delta_k": -4.530420483206399e-11,
+              "eigen_shift_bound": 1.7216767714936201e-12
+            }
+          ]
+        }
+      ],
+      "material_tc_k": null,
+      "status": "conditional"
+    },
+    {
+      "system": "Fe (BCC ferromagnet control)",
+      "cases": [],
+      "material_tc_k": null,
+      "status": "missing_matched_phonon_inputs"
+    },
+    {
+      "system": "La2CuO4 (Undoped Mott parent)",
+      "cases": [],
+      "material_tc_k": null,
+      "status": "missing_matched_phonon_inputs"
+    },
+    {
+      "system": "La2NiO4 (Undoped 214 nickelate)",
+      "cases": [],
+      "material_tc_k": null,
+      "status": "missing_matched_phonon_inputs"
+    },
+    {
+      "system": "Nb3Sn (A15 linear-chain SC)",
+      "cases": [
+        {
+          "record": {
+            "system": "Nb3Sn (A15 linear-chain SC)",
+            "kind": "phonons",
+            "source": "https://journals.aps.org/prxenergy/supplemental/10.1103/sb28-fjc9/SI2_21082025033827.pdf",
+            "locator": "Supplement section 7.6, mc3d-22116",
+            "conditions": "Cubic A15 Nb3Sn, space group 223.",
+            "values": {
+              "lambda_ep": 2.4058,
+              "log_phonon_mev": 10.3735
+            },
+            "limitations": "Cubic calculation. No strain or low temperature distortion correction.",
+            "uncertainty": "No numerical uncertainty transcribed. Printed precision does not bound model error.",
+            "role": "partial",
+            "derived": {
+              "log_phonon_ev": 0.0103735
+            }
+          },
+          "runs": [
+            {
+              "modes": 128,
+              "conventional": {
+                "pair_scale_k": 29.03529582068232,
+                "bracket_width_k": 1.3613279389642522e-13,
+                "residual": 2.4424906541753444e-15,
+                "eigen_residual": 1.3096581017474766e-16
+              },
+              "loop": {
+                "pair_scale_k": 29.03529582068232,
+                "bracket_width_k": 1.3613279389642522e-13,
+                "residual": -1.3322676295501878e-15,
+                "eigen_residual": 1.2712981295346322e-16
+              },
+              "delta_k": 0.0,
+              "eigen_shift_bound": 1.5497415237742758e-14
+            },
+            {
+              "modes": 512,
+              "conventional": {
+                "pair_scale_k": 29.035295886143818,
+                "bracket_width_k": 1.3613279389642522e-13,
+                "residual": 1.5543122344752192e-15,
+                "eigen_residual": 8.786967634102219e-17
+              },
+              "loop": {
+                "pair_scale_k": 29.035295886143818,
+                "bracket_width_k": 1.3613279389642522e-13,
+                "residual": -1.3322676295501878e-15,
+                "eigen_residual": 3.490859173539978e-16
+              },
+              "delta_k": 0.0,
+              "eigen_shift_bound": 1.8246289227260253e-14
+            },
+            {
+              "modes": 2048,
+              "conventional": {
+                "pair_scale_k": 29.035295886399204,
+                "bracket_width_k": 1.3613279389642522e-13,
+                "residual": -2.3314683517128287e-15,
+                "eigen_residual": 4.233222713441124e-16
+              },
+              "loop": {
+                "pair_scale_k": 29.035295886399066,
+                "bracket_width_k": 1.3613279389642522e-13,
+                "residual": 1.1102230246251565e-15,
+                "eigen_residual": 1.1994340088004081e-16
+              },
+              "delta_k": -1.3855583347321954e-13,
+              "eigen_shift_bound": 2.0995167648844142e-14
+            },
+            {
+              "modes": 8192,
+              "conventional": {
+                "pair_scale_k": 29.035295886400156,
+                "bracket_width_k": 1.3613279389642522e-13,
+                "residual": 6.661338147750939e-16,
+                "eigen_residual": 3.0180468184595793e-16
+              },
+              "loop": {
+                "pair_scale_k": 29.03529588640002,
+                "bracket_width_k": 1.3613279389642522e-13,
+                "residual": 4.218847493575595e-15,
+                "eigen_residual": 4.471968768839194e-16
+              },
+              "delta_k": -1.3500311979441904e-13,
+              "eigen_shift_bound": 2.374404634743531e-14
+            }
+          ]
+        }
+      ],
+      "material_tc_k": null,
+      "status": "conditional"
+    },
+    {
+      "system": "Ba0.6K0.4BiO3 (Cu-free polar SC)",
+      "cases": [],
+      "material_tc_k": null,
+      "status": "missing_matched_phonon_inputs"
+    },
+    {
+      "system": "Ba0.6K0.4Fe2As2 (122 pnictide)",
+      "cases": [],
+      "material_tc_k": null,
+      "status": "missing_matched_phonon_inputs"
+    },
+    {
+      "system": "Bi-2212 (Bi2Sr2CaCu2O8+d)",
+      "cases": [],
+      "material_tc_k": null,
+      "status": "missing_matched_phonon_inputs"
+    },
+    {
+      "system": "H3S (200 GPa covalent hydride)",
+      "cases": [
+        {
+          "record": {
+            "system": "H3S (200 GPa covalent hydride)",
+            "kind": "phonons",
+            "source": "https://arxiv.org/abs/1502.02832",
+            "locator": "Errea et al., Table I, anharmonic columns",
+            "conditions": "Cubic Im-3m H3S at 200 GPa, anharmonic calculation.",
+            "values": {
+              "lambda_ep": 1.84,
+              "log_phonon_mev": 92.86
+            },
+            "limitations": "Do not mix with harmonic columns, D3S or other pressures. The assumed Coulomb pseudopotential is excluded.",
+            "uncertainty": "No uncertainty transcribed. Precision is not an error estimate.",
+            "role": "partial",
+            "derived": {
+              "log_phonon_ev": 0.09286
+            }
+          },
+          "runs": [
+            {
+              "modes": 128,
+              "conventional": {
+                "pair_scale_k": 214.45712044177492,
+                "bracket_width_k": 1.2186138951387716e-12,
+                "residual": -3.4416913763379853e-15,
+                "eigen_residual": 3.113503685014044e-16
+              },
+              "loop": {
+                "pair_scale_k": 214.4571204417396,
+                "bracket_width_k": 1.2186138951387716e-12,
+                "residual": 1.5543122344752192e-15,
+                "eigen_residual": 3.9199849529157146e-16
+              },
+              "delta_k": -3.532818482199218e-11,
+              "eigen_shift_bound": 9.497828169186064e-13
+            },
+            {
+              "modes": 512,
+              "conventional": {
+                "pair_scale_k": 214.45712112953746,
+                "bracket_width_k": 1.2186138951387716e-12,
+                "residual": -4.440892098500626e-16,
+                "eigen_residual": 2.1817018704407769e-16
+              },
+              "loop": {
+                "pair_scale_k": 214.45712112950332,
+                "bracket_width_k": 1.2186138951387716e-12,
+                "residual": -3.4416913763379853e-15,
+                "eigen_residual": 5.407034740832855e-16
+              },
+              "delta_k": -3.413447302591521e-11,
+              "eigen_shift_bound": 1.1182517674542888e-12
+            },
+            {
+              "modes": 2048,
+              "conventional": {
+                "pair_scale_k": 214.4571211322196,
+                "bracket_width_k": 1.2186138951387716e-12,
+                "residual": -4.440892098500626e-16,
+                "eigen_residual": 3.355142110534422e-16
+              },
+              "loop": {
+                "pair_scale_k": 214.4571211321855,
+                "bracket_width_k": 1.2186138951387716e-12,
+                "residual": -3.3306690738754696e-15,
+                "eigen_residual": 1.5931768652416872e-16
+              },
+              "delta_k": -3.410605131648481e-11,
+              "eigen_shift_bound": 1.286720989615945e-12
+            },
+            {
+              "modes": 8192,
+              "conventional": {
+                "pair_scale_k": 214.45712113222936,
+                "bracket_width_k": 1.2186138951387716e-12,
+                "residual": 3.3306690738754696e-15,
+                "eigen_residual": 1.7793268554030178e-16
+              },
+              "loop": {
+                "pair_scale_k": 214.45712113219525,
+                "bracket_width_k": 1.2186138951387716e-12,
+                "residual": 8.881784197001252e-16,
+                "eigen_residual": 2.402631378711864e-16
+              },
+              "delta_k": -3.410605131648481e-11,
+              "eigen_shift_bound": 1.455190228754416e-12
+            }
+          ]
+        }
+      ],
+      "material_tc_k": null,
+      "status": "conditional"
+    }
+  ],
+  "scope": "WP01-03. Hypothetical rest-frequency vertex versus EP01-03. No Coulomb term, no bulk Tc. Inspect truncation changes before interpreting differences."
+}

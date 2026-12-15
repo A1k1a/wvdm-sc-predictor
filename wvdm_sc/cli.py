@@ -23,6 +23,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Conditional controls. No material Tc predictions.")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("materials", help="Inspect input coverage and missing evidence")
+    sub.add_parser("loop-check", help="Compare conventional and hypothetical loop-filtered phonon kernels")
     pairing = sub.add_parser("pair-scale", help="Conditional phonon instability and alpha sensitivity")
     pairing.add_argument("--registry", type=Path)
     batch = sub.add_parser("structures", help="Stream CIF geometry and evidence gaps as JSON Lines")
@@ -43,7 +44,10 @@ def main(argv=None):
                          lambda row: print(json.dumps(row, allow_nan=False, sort_keys=True), flush=True))
             print(json.dumps(counts), file=sys.stderr)
             return 1 if counts.get("unresolved") else 0
-        if args.command == "pair-scale":
+        if args.command == "loop-check":
+            from .loop_kernel import report
+            result = report()
+        elif args.command == "pair-scale":
             from .pair_scale import report
             data = (json.loads(args.registry.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
                     if args.registry else None)

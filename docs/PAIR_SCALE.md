@@ -10,7 +10,7 @@ wvdm-sc pair-scale --registry examples/hydride_phonons.json
 Each `phonons` entry must supply a dimensionless electron–phonon coupling
 and logarithmic phonon energy in meV from the same source and conditions.
 Different records for one system stay separate. The default registry has
-two eligible systems. The example overlaps it at H3S, 200 GPa.
+eight eligible systems. The table below shows the initial runs. For the larger frequency blocks needed by weak coupling, see [the matched comparison](LOOP_KERNEL.md). The example overlaps it at H3S, 200 GPa.
 
 ## Model and limits
 

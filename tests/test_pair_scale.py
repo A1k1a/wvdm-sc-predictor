@@ -32,9 +32,13 @@ def test_registry_and_sensitivity(capsys):
     rows = json.loads(capsys.readouterr().out)["systems"]
     assert len(rows) == 21 and all(r["material_tc_k"] is None for r in rows)
     cases = [case for row in rows for case in row["cases"]]
-    assert len(cases) == 2
+    assert len(cases) == 8
     for case in cases:
         scale = case["phonon_only"]
+        if scale["last_change_k"] is None:
+            assert case["input"]["values"]["lambda_ep"] == .17
+            assert scale["pair_scale_k"] is None
+            continue
         assert abs(scale["last_change_k"]) < .001
         assert case["sensitivity_minus_alpha"]["pair_scale_k"] < scale["pair_scale_k"]
         assert case["sensitivity_plus_alpha"]["pair_scale_k"] > scale["pair_scale_k"]

@@ -1,0 +1,22 @@
+system,historical_tc_k,status,conventional_k,loop_k,delta_k,conventional_abs_error_k,loop_abs_error_k
+Cu (FCC normal metal),0.0,missing_matched_phonon_inputs,,,,,
+Au (FCC noble metal),0.0,missing_matched_phonon_inputs,,,,,
+"La3Ni2O7 (Ambient, Amam)",0.0,missing_matched_phonon_inputs,,,,,
+CsV3Sb5 (Target-3 SOC Kagome),2.5,conditional,8.775171335039852,8.775171335039852,0.0,6.275171335039852,6.275171335039852
+LaO0.5F0.5BiS2 (Target-1 Polar),10.6,conditional,16.756682127526553,16.756682127526553,0.0,6.156682127526553,6.156682127526553
+CaC6 (Target-2 Coaxial Ring),11.5,conditional,26.26460233834747,26.26460233834731,-1.5987211554602254e-13,14.76460233834747,14.76460233834731
+FeSe (Layered chalcogenide),8.5,conditional,0.12138282444827127,0.12138282444827127,0.0,8.378617175551728,8.378617175551728
+MgB2 (Honeycomb boride),39.0,conditional,70.00382686138984,70.00382686138659,-3.254285729781259e-12,31.00382686138984,31.003826861386585
+LSCO (La1.85Sr0.15CuO4),38.0,missing_matched_phonon_inputs,,,,,
+"La3Ni2O7 (15 GPa, I4/mmm)",80.0,missing_matched_phonon_inputs,,,,,
+YBCO (YBa2Cu3O7 ruler),93.0,missing_matched_phonon_inputs,,,,,
+Hg-1223 (HgBa2Ca2Cu3O8),134.0,missing_matched_phonon_inputs,,,,,
+LaH10 (170 GPa clathrate),250.0,conditional,264.5185715492282,264.5185715491829,-4.530420483206399e-11,14.518571549228227,14.518571549182923
+Fe (BCC ferromagnet control),0.0,missing_matched_phonon_inputs,,,,,
+La2CuO4 (Undoped Mott parent),0.0,missing_matched_phonon_inputs,,,,,
+La2NiO4 (Undoped 214 nickelate),0.0,missing_matched_phonon_inputs,,,,,
+Nb3Sn (A15 linear-chain SC),18.3,conditional,29.035295886400156,29.03529588640002,-1.3500311979441904e-13,10.735295886400156,10.73529588640002
+Ba0.6K0.4BiO3 (Cu-free polar SC),31.0,missing_matched_phonon_inputs,,,,,
+Ba0.6K0.4Fe2As2 (122 pnictide),38.0,missing_matched_phonon_inputs,,,,,
+Bi-2212 (Bi2Sr2CaCu2O8+d),91.0,missing_matched_phonon_inputs,,,,,
+H3S (200 GPa covalent hydride),203.0,conditional,214.45712113222936,214.45712113219525,-3.410605131648481e-11,11.45712113222936,11.457121132195255

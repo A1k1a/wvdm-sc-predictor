@@ -1,0 +1,22 @@
+system,historical_tc_k
+Cu (FCC normal metal),0.0
+Au (FCC noble metal),0.0
+"La3Ni2O7 (Ambient, Amam)",0.0
+CsV3Sb5 (Target-3 SOC Kagome),2.5
+LaO0.5F0.5BiS2 (Target-1 Polar),10.6
+CaC6 (Target-2 Coaxial Ring),11.5
+FeSe (Layered chalcogenide),8.5
+MgB2 (Honeycomb boride),39.0
+LSCO (La1.85Sr0.15CuO4),38.0
+"La3Ni2O7 (15 GPa, I4/mmm)",80.0
+YBCO (YBa2Cu3O7 ruler),93.0
+Hg-1223 (HgBa2Ca2Cu3O8),134.0
+LaH10 (170 GPa clathrate),250.0
+Fe (BCC ferromagnet control),0.0
+La2CuO4 (Undoped Mott parent),0.0
+La2NiO4 (Undoped 214 nickelate),0.0
+Nb3Sn (A15 linear-chain SC),18.3
+Ba0.6K0.4BiO3 (Cu-free polar SC),31.0
+Ba0.6K0.4Fe2As2 (122 pnictide),38.0
+Bi-2212 (Bi2Sr2CaCu2O8+d),91.0
+H3S (200 GPa covalent hydride),203.0

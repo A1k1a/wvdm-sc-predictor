@@ -159,6 +159,84 @@
       },
       "limitations": "Reference only. Model-dependent normal Drude weights. Do not interpolate to another pressure or use as superconducting stiffness.",
       "uncertainty": "Approximate values from the text. No error bars transcribed."
+    },
+    {
+      "system": "CsV3Sb5 (Target-3 SOC Kagome)",
+      "kind": "phonons",
+      "source": "https://pure.mpg.de/rest/items/item_3652118_3/component/file_3666529/content",
+      "locator": "Supplementary Table S4, pi-TrH row, 88.48 inverse cm",
+      "conditions": "CsV3Sb5, reconstructed pi-TrH, phonons at 0 K.",
+      "values": {
+        "lambda_ep": 0.68,
+        "log_phonon_mev": 10.970121877369559
+      },
+      "limitations": "Specific stacking hypothesis. Excludes high symmetry structure stabilized at 100 K.",
+      "uncertainty": "No numerical uncertainty transcribed. Printed precision does not bound model error."
+    },
+    {
+      "system": "FeSe (Layered chalcogenide)",
+      "kind": "phonons",
+      "source": "https://arxiv.org/pdf/0807.4312",
+      "locator": "Subedi et al., p. 2, 113 inverse cm",
+      "conditions": "Bulk FeSe, linear-response calculation.",
+      "values": {
+        "lambda_ep": 0.17,
+        "log_phonon_mev": 14.010214422951629
+      },
+      "limitations": "Does not include an independent spin fluctuation pairing channel.",
+      "uncertainty": "No numerical uncertainty transcribed. Printed precision does not bound model error."
+    },
+    {
+      "system": "MgB2 (Honeycomb boride)",
+      "kind": "phonons",
+      "source": "https://arxiv.org/pdf/cond-mat/0102499",
+      "locator": "Kong et al., p. 3, total coupling and logarithmic energy",
+      "conditions": "Bulk MgB2, ab initio Brillouin zone calculation.",
+      "values": {
+        "lambda_ep": 0.87,
+        "log_phonon_mev": 62.0
+      },
+      "limitations": "Total coupling, not transport. Isotropic projection loses band resolution. Excludes adjusted Coulomb term.",
+      "uncertainty": "Reported coupling uncertainty 0.05. Energy rounded by source."
+    },
+    {
+      "system": "LaH10 (170 GPa clathrate)",
+      "kind": "phonons",
+      "source": "https://arxiv.org/pdf/1810.01113",
+      "locator": "Table 1, 170 GPa, 801 K",
+      "conditions": "Cubic Fm-3m LaH10 at 170 GPa.",
+      "values": {
+        "lambda_ep": 3.94,
+        "log_phonon_mev": 69.02483942978289
+      },
+      "limitations": "Strong coupling and phase identity require review. No assumed Coulomb value used.",
+      "uncertainty": "No numerical uncertainty transcribed. Printed precision does not bound model error."
+    },
+    {
+      "system": "Nb3Sn (A15 linear-chain SC)",
+      "kind": "phonons",
+      "source": "https://journals.aps.org/prxenergy/supplemental/10.1103/sb28-fjc9/SI2_21082025033827.pdf",
+      "locator": "Supplement section 7.6, mc3d-22116",
+      "conditions": "Cubic A15 Nb3Sn, space group 223.",
+      "values": {
+        "lambda_ep": 2.4058,
+        "log_phonon_mev": 10.3735
+      },
+      "limitations": "Cubic calculation. No strain or low temperature distortion correction.",
+      "uncertainty": "No numerical uncertainty transcribed. Printed precision does not bound model error."
+    },
+    {
+      "system": "LaO0.5F0.5BiS2 (Target-1 Polar)",
+      "kind": "phonons",
+      "source": "https://arxiv.org/pdf/1210.1743",
+      "locator": "p. 5, integrated spectrum of Fig. 3, 192 K",
+      "conditions": "Calculated LaO0.5F0.5BiS2, original phonon spectrum.",
+      "values": {
+        "lambda_ep": 0.8,
+        "log_phonon_mev": 16.545279863318743
+      },
+      "limitations": "Method-sensitive. Later sampling in arXiv:1701.02909 gives lower coupling. No mixing across papers.",
+      "uncertainty": "No numerical uncertainty transcribed. Printed precision does not bound model error."
     }
   ]
 }

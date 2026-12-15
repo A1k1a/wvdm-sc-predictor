@@ -6,13 +6,14 @@ units, uncertainty notes and derived quantities. The [registry](../data/independ
 uses the 21 historical system names for alignment only. It contains no target
 temperatures. See the [audit](PHYSICS_AUDIT.md) for unresolved requirements.
 
-Four systems have partial inputs, three have reference material only, and
-fourteen have no records yet. No system has enough independently established
+Eight systems have partial inputs, three have reference material only, and
+ten have no records yet. No system has enough independently established
 inputs for a material transition prediction. A missing temperature is null.
 Coverage describes this collection, independent of whether more data exist elsewhere.
 
 | System | Source and permitted use |
 | --- | --- |
+| Additional phonon records | See [matched kernel inputs](LOOP_KERNEL.md) for the six additions, source conditions and limitations. |
 | FeSe | [Terashima et al., Table I](https://arxiv.org/abs/1405.7749). Four high-field orbits for B parallel to c. Keep the masses and frequencies paired. |
 | MgB₂ | [Kong et al.](https://arxiv.org/abs/cond-mat/0102499). Band DOS sums to 0.355 states per eV per spin per formula unit. The normal directional Drude weight ratio is about 1.104. [Optical fits](https://arxiv.org/abs/cond-mat/0509345) use different dielectric background conventions and stay separate. |
 | CaC₆ | [Calandra and Mauri](https://arxiv.org/abs/cond-mat/0506082). Calculated logarithmic phonon energy 24.7 meV and electron–phonon coupling 0.83. |
