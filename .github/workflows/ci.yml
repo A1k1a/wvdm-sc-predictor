@@ -2,7 +2,7 @@ name: CI Verification
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, research/pairing]
   pull_request:
     branches: [main, master]
 
@@ -11,6 +11,8 @@ permissions:
 
 jobs:
   verify:
+    env:
+      SPGLIB_OLD_ERROR_HANDLING: "0"
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -41,6 +43,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           pip install -e .
+
+      - name: Verify reviewed theory snapshot
+        run: python scripts/sync_theory.py
 
       - name: Run unit and statistical-mechanics test suite
         run: python -m pytest tests/ -v

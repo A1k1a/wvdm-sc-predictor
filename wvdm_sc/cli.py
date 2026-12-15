@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import sys
+import sqlite3
 
 from .evidence import inventory
 from .field_response import evaluate
@@ -22,19 +23,31 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Conditional controls. No material Tc predictions.")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("materials", help="Inspect input coverage and missing evidence")
+    batch = sub.add_parser("structures", help="Stream CIF geometry and evidence gaps as JSON Lines")
+    batch.add_argument("folder", type=Path)
+    batch.add_argument("--cache", type=Path, required=True)
+    batch.add_argument("--radius-a", type=float, required=True)
+    batch.add_argument("--symprec-a", type=float, required=True)
+    batch.add_argument("--conditions", required=True)
     for name, function in (("physics-constrained", evaluate_physics), ("field-response", evaluate)):
         job = sub.add_parser(name, help=function.__doc__)
         job.add_argument("input", type=Path)
         job.set_defaults(run=function)
     args = parser.parse_args(argv)
     try:
+        if args.command == "structures":
+            from .batch import run
+            counts = run(args.folder, args.cache, args.radius_a, args.symprec_a, args.conditions,
+                         lambda row: print(json.dumps(row, allow_nan=False, sort_keys=True), flush=True))
+            print(json.dumps(counts), file=sys.stderr)
+            return 1 if counts.get("unresolved") else 0
         if args.command == "materials":
             result = inventory()
         else:
             data = json.loads(args.input.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
             result = args.run(data)
         print(json.dumps(result, indent=2, allow_nan=False))
-    except (OSError, ValueError, ArithmeticError) as exc:
+    except (OSError, ValueError, ArithmeticError, sqlite3.Error) as exc:
         print(f"Unavailable: {exc}", file=sys.stderr)
         return 2
     return 0

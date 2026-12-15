@@ -1,0 +1,89 @@
+# Batch structure analysis
+
+Use one ordered, three-dimensionally periodic CIF per file. Keep different
+pressure phases, temperatures and sample preparations in separate runs.
+The conditions string records supplied context. It cannot verify that context.
+Only trusted inputs and local cache files should be used.
+
+## Run offline
+
+```sh
+mkdir -p structure-runs
+wvdm-sc structures examples/cifs --radius-a 4 --symprec-a 1e-5 \
+  --conditions "Illustrative fixtures, sample conditions unspecified" \
+  --cache structure-runs/cells.sqlite > structure-runs/first.jsonl
+```
+
+Results stream one JSON object per input in relative path order. The counts
+on stderr include cache hits as a subset. Exit 1 means some inputs were
+unresolved. Retain those rows. Exit 2 indicates a setup or input error.
+Use a new report path for each run. SQLite commits completed geometries
+individually. Rerun after interruption to reconstruct the full output.
+The current implementation is serial. Very large image radii or primitive
+cells can exhaust memory. No industrial throughput has been established.
+
+## Optional Materials Project snapshot
+
+Install `python -m pip install -e '.[mp]'` and provide MP_API_KEY through the
+environment. Request only explicit IDs, one per line. The [official summary
+API](https://docs.materialsproject.org/downloading-data/using-the-api/querying-data)
+supplies structures and provenance. No transition labels are requested.
+
+```sh
+mkdir -p structure-runs
+printf 'mp-30\nmp-149\nmp-2207\n' > structure-runs/ids.txt
+python scripts/fetch_structures.py structure-runs/ids.txt structure-runs/mp
+```
+
+Use the new directory in place of examples/cifs above. Each snapshot records
+the ID, update and retrieval times. Missing active IDs produce an error.
+Check the source and conditions before comparing calculations with experiments.
+On the initial three-record run, copper gave group 225. For silicon and
+NbSe₂ the two symmetry searches disagreed (227/166 and 194/63). Both were
+withheld. A relaxed geometry can be sensitive to coordinate precision.
+
+## Numerical scope and regression
+
+XT01–02 use the row basis in Å and fractional coordinates. The directed
+edge format is `[from, to, image_a, image_b, image_c, distance_A]`, with
+zero-based sites and a translated destination. Only the zero-image self
+edge is excluded. Edges describe distances inside a user-supplied radius.
+They assign no physical bond, conducting plane or electronic filling.
+Check radius sensitivity near a shell boundary. Labels, orientation and
+image indices may change under a basis transformation.
+
+The CIF reader disables rational snapping and uses a fractional site
+tolerance of 1e-7 for symmetry images of rounded coordinates. Inspect warnings.
+The [spglib](https://spglib.readthedocs.io/en/stable/api.html) primitive
+search disables idealization. Group number and site count must agree at
+the requested tolerance and one tenth of it. This cannot certify that
+all smaller distortions have been resolved. Magnetic order, partial
+occupancies and defects require separate physical data.
+
+The regression compares space groups, volume per atom and sorted directed
+element-pair distances under origin shifts, axis cycles, integer shear
+and three supercells. A displaced-site control must change the geometry.
+These checks do not establish graph isomorphism or uniqueness. Run all
+26 archived input fixtures without restoring any predictor code with
+
+```sh
+cells=$(mktemp -d)
+git archive e33dd8a examples/cifs examples/blind_mode_b_cifs | tar -x -C "$cells"
+SC_AUDIT_CIFS="$cells" python -m pytest -q tests/test_structures.py
+```
+
+## Theory updates
+
+The reviewed snapshot covers tracked theory modules, research notes,
+scientific scripts, inputs and results. CI runs `python scripts/sync_theory.py`
+and fails on drift. After reviewing changes and staging new inputs, regenerate
+with `python scripts/sync_theory.py --write`. Rebuild installed packages.
+The checkout checks listed files at batch start. Wheels check bundled files
+and carry hashes of external notes. Changes outside the repository require
+explicit import and review. No running job is silently switched to new theory.
+
+The geometry key uses input bytes, numerical settings, dependency versions
+and geometry code. The separate theory version includes the reviewed snapshot,
+requirements and adapter. Every rerun evaluates the current adapter even on
+a geometry cache hit. Compare report versions before reuse. Keep temperatures
+null until independently sourced evidence supports every required step.

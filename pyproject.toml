@@ -4,19 +4,21 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wvdm-sc-predictor"
-version = "0.8.0.dev1"
+version = "0.8.0.dev2"
 description = "Conditional tests of charge response, pairing and phase stiffness"
 readme = "README.md"
 license = {text = "MIT"}
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "numpy>=1.24",
     "scipy>=1.10",
-    "pymatgen>=2024.1.0",
+    "pymatgen>=2025.1.9",
+    "spglib>=2.8",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=7.4"]
+mp = ["mp-api>=0.41"]
 
 [project.urls]
 Homepage = "https://github.com/A1k1a/wvdm-sc-predictor"

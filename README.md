@@ -9,7 +9,7 @@ and the evidence needed to resume prediction.
 
 ## Run the controls
 
-Use Python 3.10 or later in a fresh virtual environment. From the checkout run
+Use Python 3.11 or later in a fresh virtual environment. From the checkout run
 
 ```sh
 python -m pip install -e '.[dev]'
@@ -24,6 +24,13 @@ python -m pytest -q
 | `materials` | [Input coverage](docs/MATERIAL_INPUTS.md) for 21 systems. Four have partial evidence, three have references only and fourteen lack records. All temperatures are null. |
 | `physics-constrained` | Explicit quantities with units and provenance. The synthetic example includes a uniform XY simulation. Inspect every crossing report before interpreting the curves. |
 | `field-response` | [Binding and twist response](docs/FIELD_RESPONSE.md) from supplied energies. The example tests conventions with synthetic inputs. |
+
+## Batch structure analysis
+
+[Process ordered CIF files and Materials Project snapshots](docs/STRUCTURE_PIPELINE.md)
+with `wvdm-sc structures`. The pipeline reports periodic geometry, symmetry
+ambiguities and missing evidence. It rechecks theory on every run and can
+reuse geometry across theory revisions.
 
 ## Research record
 

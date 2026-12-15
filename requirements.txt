@@ -1,4 +1,5 @@
 numpy>=1.24
 scipy>=1.10
-pymatgen>=2024.1.0
+pymatgen>=2025.1.9
 pytest>=7.4
+spglib>=2.8

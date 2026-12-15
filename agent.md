@@ -29,6 +29,16 @@ All project agents may consult other branches for ideas. When reusing results, r
 
 > **Attribution**: Specification and reference engine co-developed with the assistance of **Gemini 4 Carbon** and **Gemini 4 Neon** from an initial human conceptual seed. ChatGPT (OpenAI) reviewed the model, implemented constrained calculations and validation fixes, and revised documentation.
 
+## Keep theory and engineering synchronized
+
+Every theory change must review `evidence.REQUIRED`, `batch.assess` and the
+[batch contract](docs/STRUCTURE_PIPELINE.md) in the same commit. Add tests
+for new conditions, uncertainty, missing evidence and invalidation. Stage
+new sources before running `python scripts/sync_theory.py --write`. Inspect
+the changes, run the snapshot check and tests, then rerun affected batches.
+Do not refresh a digest to silence a failed review. Preserve earlier reports
+under their own revision. Never infer material evidence from file names.
+
 ## Superconductivity research priority
 
 Follow the [charge and pairing checks](docs/PAIRING_CHANNELS.md). Prioritize a

@@ -16,11 +16,11 @@ supports a general robustness claim. The angle scan changed several variables.
 
 Six of 26 structures changed at least one reported quantity under equivalent
 cell replication. The structure classifier and ranker have been removed.
-Remaining scripts accept two hash-checked fixtures in their documented axes.
+The original control scripts accept two hash-checked fixtures in their documented axes.
 A changed file fails closed. This is a reproducibility restriction, not a
-proof of invariance. Before allowing arbitrary structures, use a canonical
-primitive cell and periodic connectivity. Test origin shifts, axis permutations,
-basis changes and supercells against real local distortions.
+proof of invariance. The [batch pipeline](STRUCTURE_PIPELINE.md) separately tests ordered structures
+using primitive cells, periodic images and representation checks. It leaves
+ambiguous symmetry unresolved.
 
 ## Evidence required before a material calculation
 
