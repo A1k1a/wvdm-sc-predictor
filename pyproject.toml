@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wvdm-sc-predictor"
-version = "0.8.0.dev6"
+version = "0.8.0.dev7"
 description = "Conditional tests of charge response, pairing and phase stiffness"
 readme = "README.md"
 license = {text = "MIT"}

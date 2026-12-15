@@ -102,3 +102,11 @@ hopping derivatives nor the screened interaction or internal spectrum.
 The binding ratio of the auxiliary model must never filter structures.
 The five requirements and the null transition in `batch.assess` remain
 unchanged. The refreshed theory digest triggers review on every rerun.
+
+The [four-oxygen scans](FOUR_OXYGEN.md) keep a negative curvature signed.
+Full and weighted cluster screening lack a matched bulk force matrix.
+The [finite-frequency proof](FINITE_PAIR.md) tests a specified independent
+Hamiltonian. No entry meets all five requirements in `evidence.REQUIRED`.
+The structure adapter cannot infer them from bond lengths, a successful
+variational test or an example file name. The theory digest includes the
+new evidence and derivations. Every structure rerun rechecks these gaps.

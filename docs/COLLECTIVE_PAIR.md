@@ -7,6 +7,9 @@ repulsion its zero-momentum d state lies below two separated electrons for
 Λ/t above approximately **0.80844**. Λ is the induced bond coefficient.
 The WvdM magnetic and electric dipole tests below do not supply this Λ.
 There is no new material energy or transition in the registry.
+See the [four-oxygen follow-up](FOUR_OXYGEN.md) for the signed derivatives
+and the [finite-frequency test](FINITE_PAIR.md) for the cancellation when
+double occupancy is forbidden even between the two hops.
 
 The three calculations use different degrees of freedom. A four-Cu square
 tests charge and spin interactions, a central Cu with four oxygen neighbors
@@ -160,8 +163,8 @@ and charge profile are unknown. These numbers do not bound arbitrary
 soft cores. The [single-oxygen La₂CuO₄ scans](LCO_BRIDGE.md) concern a
 different coordinate and even disagree on the sign of its stiffness.
 They cannot supply this K. Reflection symmetry forbids a linear scalar
-hopping change in the ideal flat control. Buckling allows one in the YBCO
-example but gives no magnitude. The [YBCO averaged spectrum](YBCO_SPECTRUM.md)
+hopping change in the ideal flat control. Buckling permits a linear change. The [four-oxygen scan](FOUR_OXYGEN.md)
+now estimates its magnitude for a specified cluster. The [YBCO averaged spectrum](YBCO_SPECTRUM.md)
 cannot supply the missing spatial vertices either.
 
 ## 4. A local test of charged motion

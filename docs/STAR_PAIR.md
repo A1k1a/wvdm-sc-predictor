@@ -5,6 +5,10 @@ question. Does an alternating modulation of four hoppings around each
 site lower the pair below **two independently dressed carriers**?
 In this auxiliary model the answer is yes over a finite range of ratios.
 The proof and code use no material scales or transition data.
+The [projection-order check](FINITE_PAIR.md) shows that forbidding double
+occupation at every intermediate hop cancels this instantaneous attraction.
+It also gives a separate sufficient condition with explicit finite-frequency
+oscillators and finite onsite repulsion.
 
 ## Hamiltonian and continuum
 

@@ -17,6 +17,7 @@ wvdm-sc materials
 wvdm-sc pair-scale
 wvdm-sc direct-pair --distance-a 3.82 --temperature-k 295
 wvdm-sc collective-pair --a-angstrom 3.82 --b-angstrom 3.89 --height-angstrom 0.26864
+wvdm-sc finite-pair --t 1 --coupling 1 --phonon 400 --onsite 1 --neighbor 0.125
 OPENBLAS_NUM_THREADS=1 wvdm-sc loop-check
 wvdm-sc physics-constrained examples/physical_inputs.json
 wvdm-sc field-response examples/field_response.json
@@ -29,6 +30,7 @@ python -m pytest -q
 | `pair-scale` | [Conditional pairing temperatures](docs/PAIR_SCALE.md) from independently computed phonon inputs, including an electromagnetic sensitivity test. |
 | `direct-pair` | [Two-charge tests](docs/DIRECT_PAIR.md) of static induction, neutral exchange and the absence of a charge transfer term. |
 | `collective-pair` | [Moving ions and internal response](docs/COLLECTIVE_PAIR.md) and an independent [square-lattice d-wave binding test](docs/STAR_PAIR.md). |
+| `finite-pair` | [Two-carrier energy test](docs/FINITE_PAIR.md) with explicit phonons and repulsion. The example uses synthetic ratios. |
 | `loop-check` | [Matched pairing kernels](docs/LOOP_KERNEL.md) at four frequency cutoffs for nine systems. See the [80-bin YBCO check](docs/YBCO_SPECTRUM.md) for the separate s and d projections. |
 | `physics-constrained` | Explicit quantities with units and provenance. The synthetic example includes a uniform XY simulation. Inspect every crossing report before interpreting the curves. |
 | `field-response` | [Binding and twist response](docs/FIELD_RESPONSE.md) from supplied energies. The example tests conventions with synthetic inputs. |
@@ -42,6 +44,8 @@ reuse geometry across theory revisions.
 
 ## Research record
 
+- [Four-oxygen calculations](docs/FOUR_OXYGEN.md) test signs of bond derivatives,
+  clamped curvature, field gradients and electronic screening in two geometries.
 - [Low-frequency response](docs/LOW_FREQUENCY.md) separates propagation from
   an unknown internal dipole response.
 - [Pairing and transport](docs/PAIRING_CHANNELS.md) tests binding and charged motion
