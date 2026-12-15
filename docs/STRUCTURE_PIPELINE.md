@@ -95,3 +95,10 @@ nickelate reference has no matched target pressure. Accordingly
 `batch.assess` still reports every missing requirement on geometry cache
 hits as well as new cells. No chemical formula, distance or symmetry label
 selects a pairing kernel.
+
+The [shared-mode controls](COLLECTIVE_PAIR.md) add an ionic response and
+an auxiliary mobile singlet. Geometry supplies neither the normalized
+hopping derivatives nor the screened interaction or internal spectrum.
+The binding ratio of the auxiliary model must never filter structures.
+The five requirements and the null transition in `batch.assess` remain
+unchanged. The refreshed theory digest triggers review on every rerun.

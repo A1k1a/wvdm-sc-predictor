@@ -24,6 +24,10 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("materials", help="Inspect input coverage and missing evidence")
     sub.add_parser("loop-check", help="Compare conventional and hypothetical loop-filtered phonon kernels")
+    collective = sub.add_parser("collective-pair", help="Test shared oxygen motion and a square-lattice pair")
+    collective.add_argument("--a-angstrom", required=True, type=float)
+    collective.add_argument("--b-angstrom", required=True, type=float)
+    collective.add_argument("--height-angstrom", required=True, type=float)
     direct = sub.add_parser("direct-pair", help="Test two fixed charges and neutral exchange in vacuum")
     direct.add_argument("--distance-a", required=True, type=float)
     direct.add_argument("--temperature-k", required=True, type=float)
@@ -50,6 +54,9 @@ def main(argv=None):
         if args.command == "loop-check":
             from .loop_kernel import report
             result = report()
+        elif args.command == "collective-pair":
+            from .collective import report
+            result = report(args.a_angstrom, args.b_angstrom, args.height_angstrom)
         elif args.command == "direct-pair":
             from .direct_pair import report
             result = report(args.distance_a, args.temperature_k)

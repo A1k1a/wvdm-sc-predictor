@@ -1,0 +1,644 @@
+{
+  "scope": "KV01\u201326. Four vertical oxygen coordinates and a separate instantaneous square-lattice control. No physical scale connects the two.",
+  "oxygen16_mass_u": 15.99491461957,
+  "moment_j_per_t": {
+    "bohr": 9.27401006573807e-24,
+    "matched": 9.284780991283943e-24,
+    "literal_ring": 4.6423904956419716e-24
+  },
+  "plaquette_in_lambda": {
+    "independent_linear": {
+      "s": -1.9999999999999996,
+      "d": -1.9999999999999996,
+      "opposite_edge": 0.0,
+      "adjacent_edge": 0.0
+    },
+    "uniform_linear": {
+      "s": -1.9999999999999996,
+      "d": 0.0,
+      "opposite_edge": -0.4999999999999999,
+      "adjacent_edge": -0.4999999999999999
+    },
+    "alternating_linear": {
+      "s": 0.0,
+      "d": -1.9999999999999996,
+      "opposite_edge": -0.4999999999999999,
+      "adjacent_edge": 0.4999999999999999
+    },
+    "alternating_quadratic": {
+      "s": -0.4999999999999999,
+      "d": 0.0,
+      "opposite_edge": -0.12499999999999997,
+      "adjacent_edge": -0.12499999999999997
+    }
+  },
+  "star_in_lambda": [
+    {
+      "t": 0.0,
+      "v": 0.0,
+      "separated": -10,
+      "trial_d": -10.5,
+      "grids": [
+        {
+          "n": 16,
+          "state": {
+            "energy": -11.536453121012965,
+            "below_global_edge": 1.5364531210129648,
+            "residual": 0.0,
+            "bracket_width": 1.7763568394002505e-15
+          }
+        },
+        {
+          "n": 32,
+          "state": {
+            "energy": -11.535964986609574,
+            "below_global_edge": 1.5359649866095744,
+            "residual": 4.440892098500626e-16,
+            "bracket_width": 1.7763568394002505e-15
+          }
+        },
+        {
+          "n": 64,
+          "state": {
+            "energy": -11.535964962292748,
+            "below_global_edge": 1.5359649622927485,
+            "residual": -2.220446049250313e-16,
+            "bracket_width": 1.7763568394002505e-15
+          }
+        },
+        {
+          "n": 128,
+          "state": {
+            "energy": -11.535964962292748,
+            "below_global_edge": 1.5359649622927485,
+            "residual": -3.3306690738754696e-16,
+            "bracket_width": 1.7763568394002505e-15
+          }
+        },
+        {
+          "n": 256,
+          "state": {
+            "energy": -11.535964962292745,
+            "below_global_edge": 1.535964962292745,
+            "residual": 8.881784197001252e-16,
+            "bracket_width": 1.7763568394002505e-15
+          }
+        }
+      ],
+      "dispersion": [
+        {
+          "q": 0.125,
+          "plus": {
+            "energy": -11.50160883840703,
+            "below_global_edge": 1.50160883840703,
+            "residual": 2.220446049250313e-16,
+            "bracket_width": 1.7763568394002505e-15
+          },
+          "minus": {
+            "energy": -11.50160883840703,
+            "below_global_edge": 1.50160883840703,
+            "residual": 2.220446049250313e-16,
+            "bracket_width": 1.7763568394002505e-15
+          },
+          "diagonal_curvature": 4.397583857371501
+        },
+        {
+          "q": 0.0625,
+          "plus": {
+            "energy": -11.527366799325566,
+            "below_global_edge": 1.5273667993255664,
+            "residual": -4.440892098500626e-16,
+            "bracket_width": 1.7763568394002505e-15
+          },
+          "minus": {
+            "energy": -11.527366799325566,
+            "below_global_edge": 1.5273667993255664,
+            "residual": -4.440892098500626e-16,
+            "bracket_width": 1.7763568394002505e-15
+          },
+          "diagonal_curvature": 4.402259439195404
+        },
+        {
+          "q": 0.03125,
+          "plus": {
+            "energy": -11.533814850660065,
+            "below_global_edge": 1.5338148506600646,
+            "residual": 4.440892098500626e-16,
+            "bracket_width": 1.7763568394002505e-15
+          },
+          "minus": {
+            "energy": -11.533814850660065,
+            "below_global_edge": 1.5338148506600646,
+            "residual": 4.440892098500626e-16,
+            "bracket_width": 1.7763568394002505e-15
+          },
+          "diagonal_curvature": 4.403428623729269
+        },
+        {
+          "q": 0.015625,
+          "plus": {
+            "energy": -11.535427398701682,
+            "below_global_edge": 1.5354273987016818,
+            "residual": 4.440892098500626e-16,
+            "bracket_width": 1.7763568394002505e-15
+          },
+          "minus": {
+            "energy": -11.535427398701682,
+            "below_global_edge": 1.5354273987016818,
+            "residual": 4.440892098500626e-16,
+            "bracket_width": 1.7763568394002505e-15
+          },
+          "diagonal_curvature": 4.403720937989419
+        },
+        {
+          "q": 0.0078125,
+          "plus": {
+            "energy": -11.535830569164766,
+            "below_global_edge": 1.5358305691647658,
+            "residual": 0.0,
+            "bracket_width": 1.7763568394002505e-15
+          },
+          "minus": {
+            "energy": -11.535830569164766,
+            "below_global_edge": 1.5358305691647658,
+            "residual": 0.0,
+            "bracket_width": 1.7763568394002505e-15
+          },
+          "diagonal_curvature": 4.403794017620385
+        }
+      ]
+    },
+    {
+      "t": 1.0,
+      "v": 0.0,
+      "separated": -10.0,
+      "trial_d": -10.5,
+      "grids": [
+        {
+          "n": 16,
+          "state": {
+            "energy": -11.746187386167968,
+            "below_global_edge": 1.7461873861679678,
+            "residual": 0.0,
+            "bracket_width": 1.7763568394002505e-15
+          }
+        },
+        {
+          "n": 32,
+          "state": {
+            "energy": -11.745276576533435,
+            "below_global_edge": 1.7452765765334348,
+            "residual": -1.1102230246251565e-16,
+            "bracket_width": 1.7763568394002505e-15
+          }
+        },
+        {
+          "n": 64,
+          "state": {
+            "energy": -11.745276436501278,
+            "below_global_edge": 1.7452764365012783,
+            "residual": 4.440892098500626e-16,
+            "bracket_width": 1.7763568394002505e-15
+          }
+        },
+        {
+          "n": 128,
+          "state": {
+            "energy": -11.745276436501275,
+            "below_global_edge": 1.7452764365012747,
+            "residual": 2.220446049250313e-16,
+            "bracket_width": 1.7763568394002505e-15
+          }
+        },
+        {
+          "n": 256,
+          "state": {
+            "energy": -11.745276436501275,
+            "below_global_edge": 1.7452764365012747,
+            "residual": 2.220446049250313e-16,
+            "bracket_width": 1.7763568394002505e-15
+          }
+        }
+      ],
+      "dispersion": [
+        {
+          "q": 0.125,
+          "plus": {
+            "energy": -11.711569636980926,
+            "below_global_edge": 1.7115696369809257,
+            "residual": 0.0,
+            "bracket_width": 1.7763568394002505e-15
+          },
+          "minus": {
+            "energy": -11.711569636980926,
+            "below_global_edge": 1.7115696369809257,
+            "residual": 0.0,
+            "bracket_width": 1.7763568394002505e-15
+          },
+          "diagonal_curvature": 4.3144703386046785
+        },
+        {
+          "q": 0.0625,
+          "plus": {
+            "energy": -11.73684001228716,
+            "below_global_edge": 1.7368400122871606,
+            "residual": 4.440892098500626e-16,
+            "bracket_width": 1.7763568394002505e-15
+          },
+          "minus": {
+            "energy": -11.73684001228716,
+            "below_global_edge": 1.7368400122871606,
+            "residual": 4.440892098500626e-16,
+            "bracket_width": 1.7763568394002505e-15
+          },
+          "diagonal_curvature": 4.319449197626454
+        },
+        {
+          "q": 0.03125,
+          "plus": {
+            "energy": -11.743166722695431,
+            "below_global_edge": 1.743166722695431,
+            "residual": -2.220446049250313e-16,
+            "bracket_width": 1.7763568394002505e-15
+          },
+          "minus": {
+            "energy": -11.743166722695431,
+            "below_global_edge": 1.743166722695431,
+            "residual": -2.220446049250313e-16,
+            "bracket_width": 1.7763568394002505e-15
+          },
+          "diagonal_curvature": 4.320693874367862
+        },
+        {
+          "q": 0.015625,
+          "plus": {
+            "energy": -11.744748970065565,
+            "below_global_edge": 1.7447489700655652,
+            "residual": 0.0,
+            "bracket_width": 1.7763568394002505e-15
+          },
+          "minus": {
+            "energy": -11.744748970065565,
+            "below_global_edge": 1.7447489700655652,
+            "residual": 0.0,
+            "bracket_width": 1.7763568394002505e-15
+          },
+          "diagonal_curvature": 4.321005041332683
+        },
+        {
+          "q": 0.0078125,
+          "plus": {
+            "energy": -11.745144567518334,
+            "below_global_edge": 1.7451445675183344,
+            "residual": 6.661338147750939e-16,
+            "bracket_width": 1.7763568394002505e-15
+          },
+          "minus": {
+            "energy": -11.745144567518334,
+            "below_global_edge": 1.7451445675183344,
+            "residual": 6.661338147750939e-16,
+            "bracket_width": 1.7763568394002505e-15
+          },
+          "diagonal_curvature": 4.321082832990214
+        }
+      ]
+    }
+  ],
+  "zero_v_threshold": [
+    {
+      "n": 32,
+      "t_over_lambda": 1.236955108185147,
+      "lambda_over_t": 0.8084367762280346
+    },
+    {
+      "n": 64,
+      "t_over_lambda": 1.236953050483622,
+      "lambda_over_t": 0.8084381210823011
+    },
+    {
+      "n": 128,
+      "t_over_lambda": 1.2369529273519144,
+      "lambda_over_t": 0.8084382015577695
+    },
+    {
+      "n": 256,
+      "t_over_lambda": 1.236952919718615,
+      "lambda_over_t": 0.8084382065466827
+    },
+    {
+      "n": 512,
+      "t_over_lambda": 1.2369529192424968,
+      "lambda_over_t": 0.8084382068578604
+    }
+  ],
+  "material_lambda_ev": null,
+  "material_pair_binding_ev": null,
+  "material_pair_stiffness_ev": null,
+  "material_tc_k": null,
+  "geometries": {
+    "YBa2Cu3O7_example": {
+      "geometry_a": {
+        "a": 3.82,
+        "b": 3.89,
+        "height": 0.2686400000000002
+      },
+      "matched": {
+        "x": {
+          "bare_ev": 3.76954069860414,
+          "min_peak_displacement_to_cancel_bare_a": 1.6443532568710544,
+          "parallel_axial_ev": -1.930513492642255e-06,
+          "parallel_transverse_ev": 9.652567463211275e-07,
+          "static_singlet_dipole_ev": 0.0,
+          "vertical_modes": {
+            "uniform": {
+              "density_numerator_ev2_a2": -1.3137920702879637,
+              "spin_prefactor_ev": 3.017232008584952e-16
+            },
+            "alternating": {
+              "density_numerator_ev2_a2": -0.0007016054833662226,
+              "spin_prefactor_ev": 1.810100853539048e-16
+            },
+            "opposite_x": {
+              "density_numerator_ev2_a2": -0.483797696805377,
+              "spin_prefactor_ev": 5.898614201584417e-15
+            },
+            "opposite_y": {
+              "density_numerator_ev2_a2": 0.4272882203219414,
+              "spin_prefactor_ev": 5.37568605035021e-15
+            }
+          },
+          "spin_singlet_enclosure_ev": [
+            -8.597425535667633e-15,
+            2.0354459073814663e-14
+          ],
+          "spin_norm_bound_ev": 2.9663043546237764e-14,
+          "spin_static_ev": 0.0,
+          "screened_material_interaction_ev": null
+        },
+        "y": {
+          "bare_ev": 3.701708346701238,
+          "min_peak_displacement_to_cancel_bare_a": 1.6147633525057656,
+          "parallel_axial_ev": -1.8281596787993234e-06,
+          "parallel_transverse_ev": 9.140798393996617e-07,
+          "static_singlet_dipole_ev": 0.0,
+          "vertical_modes": {
+            "uniform": {
+              "density_numerator_ev2_a2": -1.3137920702879637,
+              "spin_prefactor_ev": -3.017232008584952e-16
+            },
+            "alternating": {
+              "density_numerator_ev2_a2": -0.0007016054833662215,
+              "spin_prefactor_ev": -1.8101008535390533e-16
+            },
+            "opposite_x": {
+              "density_numerator_ev2_a2": 0.483797696805377,
+              "spin_prefactor_ev": 5.898614201584417e-15
+            },
+            "opposite_y": {
+              "density_numerator_ev2_a2": -0.4272882203219414,
+              "spin_prefactor_ev": 5.37568605035021e-15
+            }
+          },
+          "spin_singlet_enclosure_ev": [
+            -9.07947704259053e-15,
+            1.987104400831276e-14
+          ],
+          "spin_norm_bound_ev": 2.9663043546237764e-14,
+          "spin_static_ev": 0.0,
+          "screened_material_interaction_ev": null
+        }
+      },
+      "bohr": {
+        "x": {
+          "bare_ev": 3.76954069860414,
+          "min_peak_displacement_to_cancel_bare_a": 1.6443532568710544,
+          "parallel_axial_ev": -1.9260370582959544e-06,
+          "parallel_transverse_ev": 9.630185291479772e-07,
+          "static_singlet_dipole_ev": 0.0,
+          "vertical_modes": {
+            "uniform": {
+              "density_numerator_ev2_a2": -1.3137920702879637,
+              "spin_prefactor_ev": 3.0102357140521943e-16
+            },
+            "alternating": {
+              "density_numerator_ev2_a2": -0.0007016054833662226,
+              "spin_prefactor_ev": 1.8059036295041446e-16
+            },
+            "opposite_x": {
+              "density_numerator_ev2_a2": -0.483797696805377,
+              "spin_prefactor_ev": 5.884936618232536e-15
+            },
+            "opposite_y": {
+              "density_numerator_ev2_a2": 0.4272882203219414,
+              "spin_prefactor_ev": 5.363221021868187e-15
+            }
+          },
+          "spin_singlet_enclosure_ev": [
+            -8.577490004989236e-15,
+            2.030726157944559e-14
+          ],
+          "spin_norm_bound_ev": 2.9594261500708286e-14,
+          "spin_static_ev": 0.0,
+          "screened_material_interaction_ev": null
+        },
+        "y": {
+          "bare_ev": 3.701708346701238,
+          "min_peak_displacement_to_cancel_bare_a": 1.6147633525057656,
+          "parallel_axial_ev": -1.8239205803377537e-06,
+          "parallel_transverse_ev": 9.119602901688768e-07,
+          "static_singlet_dipole_ev": 0.0,
+          "vertical_modes": {
+            "uniform": {
+              "density_numerator_ev2_a2": -1.3137920702879637,
+              "spin_prefactor_ev": -3.0102357140521943e-16
+            },
+            "alternating": {
+              "density_numerator_ev2_a2": -0.0007016054833662215,
+              "spin_prefactor_ev": -1.8059036295041394e-16
+            },
+            "opposite_x": {
+              "density_numerator_ev2_a2": 0.483797696805377,
+              "spin_prefactor_ev": 5.884936618232536e-15
+            },
+            "opposite_y": {
+              "density_numerator_ev2_a2": -0.4272882203219414,
+              "spin_prefactor_ev": 5.363221021868187e-15
+            }
+          },
+          "spin_singlet_enclosure_ev": [
+            -9.05842374095094e-15,
+            1.9824967446696034e-14
+          ],
+          "spin_norm_bound_ev": 2.9594261500708286e-14,
+          "spin_static_ev": 0.0,
+          "screened_material_interaction_ev": null
+        }
+      },
+      "central_cage": {
+        "uniform": {
+          "slope_v_m2": 7.370878664657405e+20,
+          "max_softening_ev_a2": 1.5854459459236137e-09
+        },
+        "alternating": {
+          "slope_v_m2": 1.8893981038387397e+19,
+          "max_softening_ev_a2": 1.0417412608850745e-12
+        }
+      }
+    },
+    "La2CuO4_tetragonal": {
+      "geometry_a": {
+        "a": 3.82,
+        "b": 3.82,
+        "height": 0.0
+      },
+      "matched": {
+        "x": {
+          "bare_ev": 3.76954069860414,
+          "min_peak_displacement_to_cancel_bare_a": null,
+          "parallel_axial_ev": -1.930513492642255e-06,
+          "parallel_transverse_ev": 9.652567463211275e-07,
+          "static_singlet_dipole_ev": 0.0,
+          "vertical_modes": {
+            "uniform": {
+              "density_numerator_ev2_a2": -0.0,
+              "spin_prefactor_ev": -0.0
+            },
+            "alternating": {
+              "density_numerator_ev2_a2": -0.0,
+              "spin_prefactor_ev": -0.0
+            },
+            "opposite_x": {
+              "density_numerator_ev2_a2": -0.0,
+              "spin_prefactor_ev": 6.229310333058296e-15
+            },
+            "opposite_y": {
+              "density_numerator_ev2_a2": -0.0,
+              "spin_prefactor_ev": 6.229310333058296e-15
+            }
+          },
+          "spin_singlet_enclosure_ev": [
+            -9.652922358197839e-15,
+            2.2111543024314428e-14
+          ],
+          "spin_norm_bound_ev": 3.2509669534833956e-14,
+          "spin_static_ev": 0.0,
+          "screened_material_interaction_ev": null
+        },
+        "y": {
+          "bare_ev": 3.76954069860414,
+          "min_peak_displacement_to_cancel_bare_a": null,
+          "parallel_axial_ev": -1.930513492642255e-06,
+          "parallel_transverse_ev": 9.652567463211275e-07,
+          "static_singlet_dipole_ev": 0.0,
+          "vertical_modes": {
+            "uniform": {
+              "density_numerator_ev2_a2": -0.0,
+              "spin_prefactor_ev": -0.0
+            },
+            "alternating": {
+              "density_numerator_ev2_a2": -0.0,
+              "spin_prefactor_ev": -0.0
+            },
+            "opposite_x": {
+              "density_numerator_ev2_a2": -0.0,
+              "spin_prefactor_ev": 6.229310333058296e-15
+            },
+            "opposite_y": {
+              "density_numerator_ev2_a2": -0.0,
+              "spin_prefactor_ev": 6.229310333058298e-15
+            }
+          },
+          "spin_singlet_enclosure_ev": [
+            -9.652922358197839e-15,
+            2.211154302431443e-14
+          ],
+          "spin_norm_bound_ev": 3.250966953483395e-14,
+          "spin_static_ev": 0.0,
+          "screened_material_interaction_ev": null
+        }
+      },
+      "bohr": {
+        "x": {
+          "bare_ev": 3.76954069860414,
+          "min_peak_displacement_to_cancel_bare_a": null,
+          "parallel_axial_ev": -1.9260370582959544e-06,
+          "parallel_transverse_ev": 9.630185291479772e-07,
+          "static_singlet_dipole_ev": 0.0,
+          "vertical_modes": {
+            "uniform": {
+              "density_numerator_ev2_a2": -0.0,
+              "spin_prefactor_ev": -0.0
+            },
+            "alternating": {
+              "density_numerator_ev2_a2": -0.0,
+              "spin_prefactor_ev": 1.0390815966235557e-30
+            },
+            "opposite_x": {
+              "density_numerator_ev2_a2": -0.0,
+              "spin_prefactor_ev": 6.2148659384270515e-15
+            },
+            "opposite_y": {
+              "density_numerator_ev2_a2": -0.0,
+              "spin_prefactor_ev": 6.214865938427052e-15
+            }
+          },
+          "spin_singlet_enclosure_ev": [
+            -9.630539363543255e-15,
+            2.2060271240397363e-14
+          ],
+          "spin_norm_bound_ev": 3.243428679244584e-14,
+          "spin_static_ev": 0.0,
+          "screened_material_interaction_ev": null
+        },
+        "y": {
+          "bare_ev": 3.76954069860414,
+          "min_peak_displacement_to_cancel_bare_a": null,
+          "parallel_axial_ev": -1.9260370582959544e-06,
+          "parallel_transverse_ev": 9.630185291479772e-07,
+          "static_singlet_dipole_ev": 0.0,
+          "vertical_modes": {
+            "uniform": {
+              "density_numerator_ev2_a2": -0.0,
+              "spin_prefactor_ev": -0.0
+            },
+            "alternating": {
+              "density_numerator_ev2_a2": -0.0,
+              "spin_prefactor_ev": -5.195407983117778e-31
+            },
+            "opposite_x": {
+              "density_numerator_ev2_a2": -0.0,
+              "spin_prefactor_ev": 6.214865938427052e-15
+            },
+            "opposite_y": {
+              "density_numerator_ev2_a2": -0.0,
+              "spin_prefactor_ev": 6.214865938427054e-15
+            }
+          },
+          "spin_singlet_enclosure_ev": [
+            -9.630539363543249e-15,
+            2.2060271240397363e-14
+          ],
+          "spin_norm_bound_ev": 3.243428679244584e-14,
+          "spin_static_ev": 0.0,
+          "screened_material_interaction_ev": null
+        }
+      },
+      "central_cage": {
+        "uniform": {
+          "slope_v_m2": 8.266310021335249e+20,
+          "max_softening_ev_a2": 1.994051147370277e-09
+        },
+        "alternating": {
+          "slope_v_m2": 0.0,
+          "max_softening_ev_a2": 0.0
+        }
+      }
+    }
+  },
+  "sha256": {
+    "examples/cifs/03_YBa2Cu3O7_bilayer_cuprate.cif": "f128182582562eb404ddf5d56f6c67080fdf311e8b58add797c19b92303de0af",
+    "data/pairing_channels.json": "fbe9e164d5c36556c0805caad4b904dfefb96a6216b5eeb200dcf597536d531a",
+    "scripts/lco_bridge.py": "a4c1dbc9ba15cc3e8fa717fff986ebfac2d5358ee2e06bad6e4906c242d5a9da",
+    "data/lco_response.json": "3d051eca009efbffeabeb7c6330fd971d8709240ba42598e41f856cb5f86ab3b"
+  }
+}
