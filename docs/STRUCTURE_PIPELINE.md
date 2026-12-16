@@ -132,3 +132,13 @@ open. A nonzero d projection, a positive local curvature or a favorable
 synthetic energy difference grants no coverage. The theory digest tracks
 the Hamiltonian, scan, checks and archive. Cached geometry is still usable,
 and every assessment reruns with the new digest.
+
+The [dual-field and spin tests](TWO_ELECTRONS.md) do not determine
+a microscopic two-body current. The [dynamic bath](ENVIRONMENT.md)
+assumes a conventional density coupling in an isolated two-site problem.
+[Finite doping and boundary twists](DOPED.md) keep fixed parent inputs
+and leave bulk stiffness unresolved. We reviewed `evidence.REQUIRED` and
+`batch.assess` together. All five requirements remain open and the
+temperature remains null. Neither a flip on a chosen axis nor a positive
+connected weight on disjoint bonds permits promotion. Source and archive
+changes invalidate the theory digest while retaining cached geometry.

@@ -24,6 +24,8 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("materials", help="Inspect input coverage and missing evidence")
     sub.add_parser("exchange", help="Compare finite-cluster spin correlations and singlet removal spectra")
+    spin = sub.add_parser("two-electrons", help="Separate magnetic flips from isotropic exchange")
+    spin.add_argument("--distance-a", type=float, required=True)
     sub.add_parser("loop-check", help="Compare conventional and hypothetical loop-filtered phonon kernels")
     for command, description in (("finite-pair", "Test a three-state phonon variational bound"),
                                  ("slow-pair", "Test an untruncated coherent phonon trial state")):
@@ -62,6 +64,9 @@ def main(argv=None):
         if args.command == "loop-check":
             from .loop_kernel import report
             result = report()
+        elif args.command == "two-electrons":
+            from .two_electrons import report
+            result = report(args.distance_a)
         elif args.command == "exchange":
             from .exchange import report
             result = report()
