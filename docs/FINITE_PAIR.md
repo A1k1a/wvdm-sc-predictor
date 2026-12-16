@@ -4,7 +4,9 @@ The answer depends on which intermediate charge states the hopping operator
 can reach. **If every hop excludes double occupancy, the attractive singlet
 term of the instantaneous star model cancels exactly.** With finite onsite
 repulsion and an explicit phonon, a separate variational calculation proves
-binding in a high-frequency region. The proof leaves slow modes unresolved.
+binding in a high-frequency region. The three-state proof leaves slow modes unresolved.
+A [coherent phonon calculation](SLOW_PAIR.md) gives a separate sufficient
+condition that reaches the slow limit and checks its displacement scale.
 The [four-oxygen calculation](FOUR_OXYGEN.md) checks why the distinction
 matters for the illustrative cuprate geometries.
 

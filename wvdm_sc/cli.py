@@ -24,9 +24,13 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("materials", help="Inspect input coverage and missing evidence")
     sub.add_parser("loop-check", help="Compare conventional and hypothetical loop-filtered phonon kernels")
-    finite = sub.add_parser("finite-pair", help="Test a phonon variational bound in common energy units")
-    for key in ("t", "coupling", "phonon", "onsite", "neighbor"):
-        finite.add_argument("--"+key, type=float, required=True)
+    for command, description in (("finite-pair", "Test a three-state phonon variational bound"),
+                                 ("slow-pair", "Test an untruncated coherent phonon trial state")):
+        pair = sub.add_parser(command, help=description)
+        for key in ("t", "coupling", "phonon", "onsite", "neighbor"):
+            pair.add_argument("--"+key, type=float, required=True)
+        if command == "slow-pair":
+            pair.add_argument("--lattice", choices=["star", "bond"], required=True)
     collective = sub.add_parser("collective-pair", help="Test shared oxygen motion and a square-lattice pair")
     collective.add_argument("--a-angstrom", required=True, type=float)
     collective.add_argument("--b-angstrom", required=True, type=float)
@@ -57,6 +61,10 @@ def main(argv=None):
         if args.command == "loop-check":
             from .loop_kernel import report
             result = report()
+        elif args.command == "slow-pair":
+            from .slow_pair import slow_pair
+            result = slow_pair(args.t, args.coupling, args.phonon, args.onsite, args.neighbor,
+                               lattice=args.lattice)
         elif args.command == "finite-pair":
             from .retarded_pair import finite_pair
             result = finite_pair(args.t, args.coupling, args.phonon, args.onsite, args.neighbor)

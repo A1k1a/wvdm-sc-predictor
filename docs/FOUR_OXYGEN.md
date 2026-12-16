@@ -6,6 +6,11 @@ The clamped curvatures in these small point-charge embeddings fail the
 stability check. No actual phonon energy, coupling Λ or material transition
 is assigned to either cluster.
 
+The [expanded La boundary](LANTHANUM_CAGE.md) changes the local
+curvature sign in LCO. The [layer calculation](CORE_SHEET.md) includes
+off-center electric dipoles. The [slow phonon calculation](SLOW_PAIR.md)
+tests the compatibility of the trial displacement with these scans.
+
 A separate [finite-frequency calculation](FINITE_PAIR.md) shows that the
 instantaneous d-wave result also depends on retaining virtual double
 occupation. This page tests what physical inputs the clusters can supply.

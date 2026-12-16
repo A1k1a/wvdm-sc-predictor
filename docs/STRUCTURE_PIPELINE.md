@@ -110,3 +110,15 @@ Hamiltonian. No entry meets all five requirements in `evidence.REQUIRED`.
 The structure adapter cannot infer them from bond lengths, a successful
 variational test or an example file name. The theory digest includes the
 new evidence and derivations. Every structure rerun rechecks these gaps.
+
+The [expanded La quantum region](LANTHANUM_CAGE.md) yields a positive
+clamped curvature in a single direction. It cannot establish bulk stability
+or supply a bare spring. The [slow phonon comparison](SLOW_PAIR.md) gives
+a conditional two-particle energy inequality in auxiliary Hamiltonians.
+It leaves charged transport and stiffness open. The [layer and spin
+calculations](CORE_SHEET.md) assume internal spectral constraints or
+localized moments. Review of `evidence.REQUIRED` and `batch.assess` keeps
+all five requirements unchanged and the material temperature null, even if
+a synthetic test succeeds. The theory digest includes these calculations,
+their analysis scripts and the new archive. Geometry reuse is independent
+of all three tests.
