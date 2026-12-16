@@ -24,6 +24,12 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("materials", help="Inspect input coverage and missing evidence")
     sub.add_parser("exchange", help="Compare finite-cluster spin correlations and singlet removal spectra")
+    scan = sub.add_parser("spectrum-scan", help="Bound pairing scales in the pinned JARVIS spectra")
+    scan.add_argument("--bulk", required=True, type=Path)
+    scan.add_argument("--sheet", required=True, type=Path)
+    scan.add_argument("--width-k", type=float, default=0.1)
+    scan.add_argument("--max-n", type=int, default=256)
+    scan.add_argument("--temperature-k", type=float, nargs="+", default=())
     spin = sub.add_parser("two-electrons", help="Separate magnetic flips from isotropic exchange")
     spin.add_argument("--distance-a", type=float, required=True)
     sub.add_parser("loop-check", help="Compare conventional and hypothetical loop-filtered phonon kernels")
@@ -61,7 +67,10 @@ def main(argv=None):
                          lambda row: print(json.dumps(row, allow_nan=False, sort_keys=True), flush=True))
             print(json.dumps(counts), file=sys.stderr)
             return 1 if counts.get("unresolved") else 0
-        if args.command == "loop-check":
+        if args.command == "spectrum-scan":
+            from .jarvis import scan
+            result = scan(args.bulk, args.sheet, args.width_k, args.max_n, args.temperature_k)
+        elif args.command == "loop-check":
             from .loop_kernel import report
             result = report()
         elif args.command == "two-electrons":

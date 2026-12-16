@@ -1,0 +1,443 @@
+{
+  "posthoc_only": true,
+  "source": "arXiv:2205.00060 Table 1, ambient JIDs",
+  "rows": [
+    {
+      "jid": "JVASP-816",
+      "formula": "Al",
+      "groups": [
+        225,
+        225
+      ],
+      "checks": [
+        {
+          "block": 64,
+          "missing_norm_at_least": 0.6375537194200913,
+          "static_fraction_below_rest_at_least": 0.21854815278833084,
+          "gap_must_be_below_mev": 7.402029152351785
+        },
+        {
+          "block": 128,
+          "missing_norm_at_least": 0.6527730767359303,
+          "static_fraction_below_rest_at_least": 0.22215442551268982,
+          "gap_must_be_below_mev": 7.402029019227646
+        }
+      ]
+    },
+    {
+      "jid": "JVASP-1014",
+      "formula": "Ta",
+      "groups": [
+        229,
+        229
+      ],
+      "checks": [
+        {
+          "block": 64,
+          "missing_norm_at_least": 0.7768652513945316,
+          "static_fraction_below_rest_at_least": 0.24980743983256937,
+          "gap_must_be_below_mev": 8.640589087273423
+        },
+        {
+          "block": 128,
+          "missing_norm_at_least": 0.7768986656364028,
+          "static_fraction_below_rest_at_least": 0.2498144934800247,
+          "gap_must_be_below_mev": 8.640589087273423
+        }
+      ]
+    },
+    {
+      "jid": "JVASP-961",
+      "formula": "Pb",
+      "groups": [
+        225,
+        225
+      ],
+      "checks": [
+        {
+          "block": 64,
+          "missing_norm_at_least": 0.11758559441504302,
+          "static_fraction_below_rest_at_least": 0.05406868621947736,
+          "gap_must_be_below_mev": 25.174415795368795
+        },
+        {
+          "block": 128,
+          "missing_norm_at_least": 0.11758590171498717,
+          "static_fraction_below_rest_at_least": 0.054068816269731035,
+          "gap_must_be_below_mev": 25.174415795368795
+        }
+      ]
+    },
+    {
+      "jid": "JVASP-934",
+      "formula": "Nb",
+      "groups": [
+        229,
+        229
+      ],
+      "checks": [
+        {
+          "block": 64,
+          "missing_norm_at_least": 0.48534236319262125,
+          "static_fraction_below_rest_at_least": 0.1794846386123652,
+          "gap_must_be_below_mev": 20.28637943313332
+        },
+        {
+          "block": 128,
+          "missing_norm_at_least": 0.485348337266728,
+          "static_fraction_below_rest_at_least": 0.1794862886712707,
+          "gap_must_be_below_mev": 20.28637943313332
+        }
+      ]
+    },
+    {
+      "jid": "JVASP-19679",
+      "formula": "ZrN",
+      "groups": [
+        225,
+        225
+      ],
+      "checks": [
+        {
+          "block": 64,
+          "missing_norm_at_least": 0.37608850328860455,
+          "static_fraction_below_rest_at_least": 0.1475344901923451,
+          "gap_must_be_below_mev": 34.356930963218744
+        },
+        {
+          "block": 128,
+          "missing_norm_at_least": 0.3761494578493083,
+          "static_fraction_below_rest_at_least": 0.14755336976816924,
+          "gap_must_be_below_mev": 34.356930963218744
+        }
+      ]
+    },
+    {
+      "jid": "JVASP-14960",
+      "formula": "V3Si",
+      "groups": [
+        223,
+        223
+      ],
+      "checks": [
+        {
+          "block": 64,
+          "missing_norm_at_least": 0.4358928780989355,
+          "static_fraction_below_rest_at_least": 0.16547571513703374,
+          "gap_must_be_below_mev": 32.61156113532199
+        },
+        {
+          "block": 128,
+          "missing_norm_at_least": 0.4358946389641578,
+          "static_fraction_below_rest_at_least": 0.16547622683378405,
+          "gap_must_be_below_mev": 32.61156113532199
+        }
+      ]
+    },
+    {
+      "jid": "JVASP-1151",
+      "formula": "MgB2",
+      "groups": [
+        191,
+        191
+      ],
+      "unavailable": "negative_weight"
+    },
+    {
+      "jid": "JVASP-14837",
+      "formula": "V",
+      "groups": [
+        229,
+        229
+      ],
+      "checks": [
+        {
+          "block": 64,
+          "missing_norm_at_least": 1.5102271352882095,
+          "static_fraction_below_rest_at_least": 0.3688341540323121,
+          "gap_must_be_below_mev": 7.013299633571798
+        },
+        {
+          "block": 128,
+          "missing_norm_at_least": 1.5103367429781693,
+          "static_fraction_below_rest_at_least": 0.36884793333616817,
+          "gap_must_be_below_mev": 7.013299633571798
+        }
+      ]
+    },
+    {
+      "jid": "JVASP-15938",
+      "formula": "Nb3Si",
+      "groups": [
+        223,
+        223
+      ],
+      "checks": [
+        {
+          "block": 64,
+          "missing_norm_at_least": 0.34226765973716966,
+          "static_fraction_below_rest_at_least": 0.13686160307977346,
+          "gap_must_be_below_mev": 34.29554699075251
+        },
+        {
+          "block": 128,
+          "missing_norm_at_least": 0.34226818839824724,
+          "static_fraction_below_rest_at_least": 0.1368617730561329,
+          "gap_must_be_below_mev": 34.29554699075251
+        }
+      ]
+    },
+    {
+      "jid": "JVASP-14492",
+      "formula": "NbO",
+      "groups": [
+        221,
+        221
+      ],
+      "checks": [
+        {
+          "block": 64,
+          "missing_norm_at_least": 0.9196131335845537,
+          "static_fraction_below_rest_at_least": 0.2782394450271156,
+          "gap_must_be_below_mev": 5.490153016111794
+        },
+        {
+          "block": 128,
+          "missing_norm_at_least": 0.9364725385954571,
+          "static_fraction_below_rest_at_least": 0.28138822575725597,
+          "gap_must_be_below_mev": 5.490153013328289
+        }
+      ]
+    },
+    {
+      "jid": "JVASP-19889",
+      "formula": "NbC",
+      "groups": [
+        225,
+        225
+      ],
+      "unavailable": "negative_weight"
+    },
+    {
+      "jid": "JVASP-36335",
+      "formula": "NbN",
+      "groups": [
+        221,
+        221
+      ],
+      "checks": [
+        {
+          "block": 64,
+          "missing_norm_at_least": 0.47361363489165687,
+          "static_fraction_below_rest_at_least": 0.17622580319180037,
+          "gap_must_be_below_mev": 31.52263423920202
+        },
+        {
+          "block": 128,
+          "missing_norm_at_least": 0.4736172059937289,
+          "static_fraction_below_rest_at_least": 0.17622680134230762,
+          "gap_must_be_below_mev": 31.52263423920202
+        }
+      ]
+    },
+    {
+      "jid": "JVASP-20620",
+      "formula": "YB6",
+      "groups": [
+        221,
+        160
+      ],
+      "unavailable": "not_stable"
+    },
+    {
+      "jid": "JVASP-11981",
+      "formula": "Nb3Al",
+      "groups": [
+        223,
+        223
+      ],
+      "unavailable": "not_stable"
+    }
+  ],
+  "contradictions": [
+    {
+      "lower_target": "JVASP-1014",
+      "higher_target": "JVASP-961",
+      "tests": {
+        "grid": {
+          "window_k": 0,
+          "ratio_floor_ppm": 1019928,
+          "relative_radius_ppm": 9866
+        },
+        "pole": {
+          "window_k": 0,
+          "ratio_floor_ppm": 1012176,
+          "relative_radius_ppm": 6051
+        },
+        "either": {
+          "window_k": 0,
+          "ratio_floor_ppm": 1004941,
+          "relative_radius_ppm": 2464
+        }
+      }
+    },
+    {
+      "lower_target": "JVASP-1014",
+      "higher_target": "JVASP-934",
+      "tests": {
+        "grid": {
+          "window_k": 0,
+          "ratio_floor_ppm": 1026994,
+          "relative_radius_ppm": 13317
+        },
+        "pole": {
+          "window_k": 0,
+          "ratio_floor_ppm": 1016355,
+          "relative_radius_ppm": 8111
+        },
+        "either": {
+          "window_k": 0,
+          "ratio_floor_ppm": 1009091,
+          "relative_radius_ppm": 4524
+        }
+      }
+    },
+    {
+      "lower_target": "JVASP-1014",
+      "higher_target": "JVASP-19679",
+      "tests": {
+        "pole": {
+          "window_k": 0,
+          "ratio_floor_ppm": 1256130,
+          "relative_radius_ppm": 113526
+        }
+      }
+    },
+    {
+      "lower_target": "JVASP-14837",
+      "higher_target": "JVASP-961",
+      "tests": {
+        "grid": {
+          "window_k": 0,
+          "ratio_floor_ppm": 1308639,
+          "relative_radius_ppm": 133688
+        },
+        "pole": {
+          "window_k": 0,
+          "ratio_floor_ppm": 1297905,
+          "relative_radius_ppm": 129642
+        },
+        "either": {
+          "window_k": 0,
+          "ratio_floor_ppm": 1289409,
+          "relative_radius_ppm": 126412
+        }
+      }
+    },
+    {
+      "lower_target": "JVASP-14837",
+      "higher_target": "JVASP-934",
+      "tests": {
+        "grid": {
+          "window_k": 2,
+          "ratio_floor_ppm": 1262375,
+          "relative_radius_ppm": 115973
+        },
+        "pole": {
+          "window_k": 2,
+          "ratio_floor_ppm": 1252623,
+          "relative_radius_ppm": 112146
+        },
+        "either": {
+          "window_k": 2,
+          "ratio_floor_ppm": 1243104,
+          "relative_radius_ppm": 108378
+        }
+      }
+    },
+    {
+      "lower_target": "JVASP-14837",
+      "higher_target": "JVASP-19679",
+      "tests": {
+        "grid": {
+          "window_k": 1,
+          "ratio_floor_ppm": 1002243,
+          "relative_radius_ppm": 1120
+        },
+        "pole": {
+          "window_k": 1,
+          "ratio_floor_ppm": 1591064,
+          "relative_radius_ppm": 228116
+        },
+        "either": {
+          "window_k": 0,
+          "ratio_floor_ppm": 1600183,
+          "relative_radius_ppm": 230823
+        }
+      }
+    },
+    {
+      "lower_target": "JVASP-14837",
+      "higher_target": "JVASP-36335",
+      "tests": {
+        "grid": {
+          "window_k": 4,
+          "ratio_floor_ppm": 1103084,
+          "relative_radius_ppm": 49016
+        },
+        "pole": {
+          "window_k": 5,
+          "ratio_floor_ppm": 1026804,
+          "relative_radius_ppm": 13224
+        },
+        "either": {
+          "window_k": 4,
+          "ratio_floor_ppm": 1095285,
+          "relative_radius_ppm": 45476
+        }
+      }
+    },
+    {
+      "lower_target": "JVASP-14837",
+      "higher_target": "JVASP-14960",
+      "tests": {
+        "grid": {
+          "window_k": 5,
+          "ratio_floor_ppm": 1017283,
+          "relative_radius_ppm": 8567
+        },
+        "pole": {
+          "window_k": 5,
+          "ratio_floor_ppm": 1000667,
+          "relative_radius_ppm": 333
+        },
+        "either": {
+          "window_k": 4,
+          "ratio_floor_ppm": 1018521,
+          "relative_radius_ppm": 9175
+        }
+      }
+    },
+    {
+      "lower_target": "JVASP-14837",
+      "higher_target": "JVASP-15938",
+      "tests": {
+        "grid": {
+          "window_k": 2,
+          "ratio_floor_ppm": 1009317,
+          "relative_radius_ppm": 4637
+        },
+        "pole": {
+          "window_k": 1,
+          "ratio_floor_ppm": 1000836,
+          "relative_radius_ppm": 418
+        },
+        "either": {
+          "window_k": 0,
+          "ratio_floor_ppm": 1045198,
+          "relative_radius_ppm": 22100
+        }
+      }
+    }
+  ]
+}

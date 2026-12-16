@@ -7,6 +7,16 @@ The empirical predictor, material ranking and fitted fallback paths have been
 removed. See the [audit decisions](docs/PHYSICS_AUDIT.md) for the failure cases
 and the evidence needed to resume prediction.
 
+## Cross-material test
+
+The [spectrum scan](docs/BROAD_SCAN.md) checks 1,219 JARVIS records.
+494 have usable positive spectra. Four reach a conditional pairing
+scale of 40 K on the original grid, three also do so in a single-pole
+control, and none reach 77 K. Across ten matched experimental references,
+eight pairs contradict a shared positive, nonincreasing frequency filter
+as the sole correction. See the [per-record results](evaluation/spectrum_scan.csv)
+and [separate comparison](evaluation/shared_response.json).
+
 ## Run the controls
 
 Use Python 3.11 or later in a fresh virtual environment. From the checkout run
@@ -37,6 +47,7 @@ python -m pytest -q
 | `slow-pair` | [Slow phonons and repulsion](docs/SLOW_PAIR.md) using all phonon numbers in two trial states. The example uses synthetic ratios. |
 | `two-electrons` | [Two-electron sources, phase and magnetic exchange](docs/TWO_ELECTRONS.md). Separate scripts test [dynamic screening](docs/ENVIRONMENT.md) and [finite doping](docs/DOPED.md). |
 | `exchange` | [Spin exchange and singlet spectra](docs/EXCHANGE.md) on four and eight sites. The [Y/Ba calculation](docs/YBCO_CAGE.md) and ten-site check have separate replay scripts. |
+| `spectrum-scan` | [Multi-frequency pairing intervals](docs/BROAD_SCAN.md) from two checksum-pinned archives, with explicit exclusions and temperature queries. |
 | `loop-check` | [Matched pairing kernels](docs/LOOP_KERNEL.md) at four frequency cutoffs for nine systems. See the [80-bin YBCO check](docs/YBCO_SPECTRUM.md) for the separate s and d projections. |
 | `physics-constrained` | Explicit quantities with units and provenance. The synthetic example includes a uniform XY simulation. Inspect every crossing report before interpreting the curves. |
 | `field-response` | [Binding and twist response](docs/FIELD_RESPONSE.md) from supplied energies. The example tests conventions with synthetic inputs. |

@@ -142,3 +142,13 @@ and leave bulk stiffness unresolved. We reviewed `evidence.REQUIRED` and
 temperature remains null. Neither a flip on a chosen axis nor a positive
 connected weight on disjoint bonds permits promotion. Source and archive
 changes invalidate the theory digest while retaining cached geometry.
+
+The [cross-material spectrum test](BROAD_SCAN.md) uses external calculation
+IDs and source hashes independent of the CIF cache. A spectrum can exclude
+an isotropic pairing onset within its assumptions. Neither a positive
+query nor a contradiction supplies a stable charged solution, a derived
+response, binding, transport or stiffness. After joint review, both
+`evidence.REQUIRED` and `batch.assess` retain the five open requirements
+and null material temperature. The spectrum CLI checks the same theory
+digest as the structure pipeline. The separate post-solve reference
+table never enters either prediction path.

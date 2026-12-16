@@ -1,0 +1,65 @@
+{
+  "theory_version": "a944db674a80325d925299114c8618325abe9629121f31d30222bb1ff3655779",
+  "source": "10.6084/m9.figshare.21370572.v4",
+  "sha256": {
+    "3D": "4213651cee9b4c13a376dd74ac1f8d3bd9efcd451f1b8da615255c8df0e1487f",
+    "2D": "2f7edceaaf54bd026fc32c3d2985682cb924a2168b4b52cbddbb99416fcfea69"
+  },
+  "assumptions": "Positive isotropic spectrum, no repulsion, common mass and pairing. WP01 or positive normalized mixtures above the same gap.",
+  "numerics": {
+    "width_k": 0.1,
+    "max_n": 256,
+    "query_n": 512,
+    "gamma_order": 128
+  },
+  "temperatures_k": [
+    4.0,
+    10.0,
+    20.0,
+    40.0,
+    77.0
+  ],
+  "unmet_requirements": [
+    "stable_charged_solution",
+    "conserved_internal_response",
+    "matched_pair_binding",
+    "charged_pair_transport",
+    "thermodynamic_stiffness"
+  ],
+  "material_tc_k": null,
+  "counts": {
+    "conditional": 494,
+    "not_stable": 530,
+    "invalid_grid": 8,
+    "negative_weight": 72,
+    "nonpositive_energy_weight": 115
+  },
+  "grid_vs_single_pole": {
+    "at_4K": {
+      "reaches/reaches": 223,
+      "below/below": 250,
+      "reaches/below": 8,
+      "below/reaches": 13
+    },
+    "at_10K": {
+      "reaches/reaches": 98,
+      "below/below": 385,
+      "below/reaches": 8,
+      "reaches/below": 3
+    },
+    "at_20K": {
+      "below/below": 460,
+      "reaches/reaches": 30,
+      "below/reaches": 3,
+      "reaches/below": 1
+    },
+    "at_40K": {
+      "below/below": 490,
+      "reaches/reaches": 3,
+      "reaches/below": 1
+    },
+    "at_77K": {
+      "below/below": 494
+    }
+  }
+}
