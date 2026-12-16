@@ -23,6 +23,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Conditional controls. No material Tc predictions.")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("materials", help="Inspect input coverage and missing evidence")
+    sub.add_parser("exchange", help="Compare finite-cluster spin correlations and singlet removal spectra")
     sub.add_parser("loop-check", help="Compare conventional and hypothetical loop-filtered phonon kernels")
     for command, description in (("finite-pair", "Test a three-state phonon variational bound"),
                                  ("slow-pair", "Test an untruncated coherent phonon trial state")):
@@ -60,6 +61,9 @@ def main(argv=None):
             return 1 if counts.get("unresolved") else 0
         if args.command == "loop-check":
             from .loop_kernel import report
+            result = report()
+        elif args.command == "exchange":
+            from .exchange import report
             result = report()
         elif args.command == "slow-pair":
             from .slow_pair import slow_pair

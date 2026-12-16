@@ -122,3 +122,13 @@ all five requirements unchanged and the material temperature null, even if
 a synthetic test succeeds. The theory digest includes these calculations,
 their analysis scripts and the new archive. Geometry reuse is independent
 of all three tests.
+
+The [exchange comparison](EXCHANGE.md) distinguishes a symmetry-selected
+singlet matrix element from two-hole binding. The [Y/Ba archive](YBCO_CAGE.md)
+has frozen orbitals, an external embedding and clamped displacements. It
+cannot certify the response or transport of a periodic charged state.
+Review of `evidence.REQUIRED` and `batch.assess` leaves all five checks
+open. A nonzero d projection, a positive local curvature or a favorable
+synthetic energy difference grants no coverage. The theory digest tracks
+the Hamiltonian, scan, checks and archive. Cached geometry is still usable,
+and every assessment reruns with the new digest.
