@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 from pymatgen.core import Structure
 
+from wvdm_sc.weak import pi_bounds
 from wvdm_sc.jarvis import measure, read_source
 from wvdm_sc.spectrum import KB, _matrix, _trial, eigen_bounds, shift_norm
 from wvdm_sc.structures import _primitive
@@ -18,17 +19,6 @@ ROOT = Path(__file__).resolve().parents[1]
 J = 64
 UNIT = 10**12
 KB_EXACT = Q("1.380649e-23")*1000/Q("1.602176634e-19")
-
-
-def _atan_bounds(n):
-    terms = [Q((-1)**i, (2*i+1)*n**(2*i+1)) for i in range(11)]
-    return sum(terms[:-1]), sum(terms)
-
-
-def pi_bounds():
-    a, b = _atan_bounds(5)
-    c, d = _atan_bounds(239)
-    return 16*a-4*d, 16*b-4*c
 
 
 def exact_measures(record):

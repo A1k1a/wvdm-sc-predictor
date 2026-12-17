@@ -38,6 +38,9 @@ def main(argv=None):
     onset.add_argument("--breadth", action="store_true", help="Check quadrature and all 20 Nb columns")
     spin = sub.add_parser("two-electrons", help="Separate magnetic flips from isotropic exchange")
     spin.add_argument("--distance-a", type=float, required=True)
+    virtual = sub.add_parser("virtual-exchange", help="Check electric transitions and a midpoint bridge")
+    virtual.add_argument("--distance-a", type=float, required=True)
+    sub.add_parser("multiband", help="Compare screened finite-band pairing across the system registry")
     sub.add_parser("loop-check", help="Compare conventional and hypothetical loop-filtered phonon kernels")
     for command, description in (("finite-pair", "Test a three-state phonon variational bound"),
                                  ("slow-pair", "Test an untruncated coherent phonon trial state")):
@@ -82,6 +85,13 @@ def main(argv=None):
         elif args.command == "loop-check":
             from .loop_kernel import report
             result = report()
+        elif args.command == "multiband":
+            from .sheet_inputs import report
+            result = report()
+        elif args.command == "virtual-exchange":
+            from .virtual_exchange import report
+            from .batch import theory_version
+            result = dict(theory_version=theory_version(), **report(args.distance_a))
         elif args.command == "two-electrons":
             from .two_electrons import report
             result = report(args.distance_a)

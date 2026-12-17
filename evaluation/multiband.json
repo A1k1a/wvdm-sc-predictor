@@ -1,0 +1,1156 @@
+{
+  "theory_version": "7327f7bf44b55182db7f92e58fe1875d67100a934061d3b2db40aab4c071c563",
+  "systems": [
+    {
+      "system": "Cu (FCC normal metal)",
+      "status": "missing_screened_inputs",
+      "cases": [],
+      "material_tc_k": null,
+      "phonon_scale_limits": [
+        {
+          "split": 8192,
+          "excluded_microkelvin_per_thz": 15834
+        },
+        {
+          "split": 32768,
+          "excluded_microkelvin_per_thz": 15826
+        }
+      ]
+    },
+    {
+      "system": "Au (FCC noble metal)",
+      "status": "missing_screened_inputs",
+      "cases": [],
+      "material_tc_k": null,
+      "phonon_scale_limits": [
+        {
+          "split": 8192,
+          "excluded_microkelvin_per_thz": 171054
+        },
+        {
+          "split": 32768,
+          "excluded_microkelvin_per_thz": 171053
+        }
+      ]
+    },
+    {
+      "system": "La3Ni2O7 (Ambient, Amam)",
+      "status": "missing_screened_inputs",
+      "cases": [],
+      "material_tc_k": null,
+      "phonon_scale_limits": []
+    },
+    {
+      "system": "CsV3Sb5 (Target-3 SOC Kagome)",
+      "status": "missing_screened_inputs",
+      "cases": [],
+      "material_tc_k": null,
+      "phonon_scale_limits": [
+        {
+          "split": 8192,
+          "excluded_microkelvin_per_thz": 4221515
+        },
+        {
+          "split": 32768,
+          "excluded_microkelvin_per_thz": 4221515
+        }
+      ]
+    },
+    {
+      "system": "LaO0.5F0.5BiS2 (Target-1 Polar)",
+      "status": "missing_screened_inputs",
+      "cases": [],
+      "material_tc_k": null,
+      "phonon_scale_limits": [
+        {
+          "split": 8192,
+          "excluded_microkelvin_per_thz": 5175010
+        },
+        {
+          "split": 32768,
+          "excluded_microkelvin_per_thz": 5175010
+        }
+      ]
+    },
+    {
+      "system": "CaC6 (Target-2 Coaxial Ring)",
+      "status": "conditional",
+      "cases": [
+        {
+          "name": "block_full",
+          "bands": 1,
+          "halfwidth_mev": [
+            2500.0
+          ],
+          "screened": [
+            {
+              "lower_k": 13.166106337400153,
+              "upper_k": 13.168762400812984,
+              "modes": 128,
+              "max_normal_residual": 7.40674188648427e-12,
+              "max_eigen_residual": 1.0381059100568096e-15
+            },
+            {
+              "lower_k": 13.14751389351034,
+              "upper_k": 13.15016995692317,
+              "modes": 256,
+              "max_normal_residual": 7.40674188648427e-12,
+              "max_eigen_residual": 1.1131968707786741e-15
+            },
+            {
+              "lower_k": 13.142201766684678,
+              "upper_k": 13.144857830097509,
+              "modes": 512,
+              "max_normal_residual": 7.40674188648427e-12,
+              "max_eigen_residual": 1.056675874518566e-15
+            },
+            {
+              "lower_k": 13.139545703271848,
+              "upper_k": 13.142201766684678,
+              "modes": 1024,
+              "max_normal_residual": 7.406963931089194e-12,
+              "max_eigen_residual": 1.3520932238080926e-15
+            }
+          ],
+          "phonons": {
+            "lower_k": 29.447775058050325,
+            "upper_k": 29.450431121463154,
+            "modes": 1024,
+            "max_normal_residual": 7.406963931089194e-12,
+            "max_eigen_residual": 6.959218932937071e-16
+          },
+          "loop": {
+            "lower_k": 13.139545703271848,
+            "upper_k": 13.142201766684678,
+            "modes": 1024,
+            "max_normal_residual": 7.406963931089194e-12,
+            "max_eigen_residual": 1.644410460807955e-15
+          }
+        },
+        {
+          "name": "three_block_full",
+          "bands": 3,
+          "halfwidth_mev": [
+            2500.0,
+            2500.0,
+            2500.0
+          ],
+          "screened": [
+            {
+              "lower_k": 18.491513480125047,
+              "upper_k": 18.49416954353788,
+              "modes": 128,
+              "max_normal_residual": 1.4128698211379742e-12,
+              "max_eigen_residual": 6.734769276468885e-16
+            },
+            {
+              "lower_k": 18.478233163060892,
+              "upper_k": 18.480889226473725,
+              "modes": 256,
+              "max_normal_residual": 1.4133139103478243e-12,
+              "max_eigen_residual": 1.1250883954861294e-15
+            },
+            {
+              "lower_k": 18.472921036235235,
+              "upper_k": 18.475577099648063,
+              "modes": 512,
+              "max_normal_residual": 1.4133139103478243e-12,
+              "max_eigen_residual": 9.172891177051134e-16
+            },
+            {
+              "lower_k": 18.472921036235235,
+              "upper_k": 18.475577099648063,
+              "modes": 1024,
+              "max_normal_residual": 1.4133139103478243e-12,
+              "max_eigen_residual": 1.1608578381083114e-15
+            }
+          ],
+          "phonons": {
+            "lower_k": 35.012227907929955,
+            "upper_k": 35.01488397134278,
+            "modes": 1024,
+            "max_normal_residual": 1.4133139103478243e-12,
+            "max_eigen_residual": 6.525787554858657e-16
+          },
+          "loop": {
+            "lower_k": 18.472921036235235,
+            "upper_k": 18.475577099648063,
+            "modes": 1024,
+            "max_normal_residual": 1.4128698211379742e-12,
+            "max_eigen_residual": 1.0776737208426124e-15
+          },
+          "common_phi": {
+            "lower_k": 14.329462112219852,
+            "upper_k": 14.332118175632683,
+            "modes": 1024,
+            "max_normal_residual": 1.4133139103478243e-12,
+            "max_eigen_residual": 9.953326472325853e-16
+          }
+        },
+        {
+          "name": "block_half",
+          "bands": 1,
+          "halfwidth_mev": [
+            5000.0
+          ],
+          "screened": [
+            {
+              "lower_k": 14.1674422440372,
+              "upper_k": 14.170098307450031,
+              "modes": 128,
+              "max_normal_residual": 1.269429006356404e-12,
+              "max_eigen_residual": 6.725180840059526e-16
+            },
+            {
+              "lower_k": 14.148849800147387,
+              "upper_k": 14.151505863560217,
+              "modes": 256,
+              "max_normal_residual": 1.269429006356404e-12,
+              "max_eigen_residual": 9.854417504045022e-16
+            },
+            {
+              "lower_k": 14.143537673321726,
+              "upper_k": 14.146193736734556,
+              "modes": 512,
+              "max_normal_residual": 1.269429006356404e-12,
+              "max_eigen_residual": 1.6356273830380118e-15
+            },
+            {
+              "lower_k": 14.140881609908895,
+              "upper_k": 14.143537673321726,
+              "modes": 1024,
+              "max_normal_residual": 1.269429006356404e-12,
+              "max_eigen_residual": 2.099052949456533e-15
+            }
+          ],
+          "phonons": {
+            "lower_k": 29.402621980032208,
+            "upper_k": 29.405278043445037,
+            "modes": 1024,
+            "max_normal_residual": 1.269429006356404e-12,
+            "max_eigen_residual": 6.267179697864501e-16
+          },
+          "loop": {
+            "lower_k": 14.140881609908895,
+            "upper_k": 14.143537673321726,
+            "modes": 1024,
+            "max_normal_residual": 1.269651050961329e-12,
+            "max_eigen_residual": 1.363963150547718e-15
+          }
+        },
+        {
+          "name": "three_block_half",
+          "bands": 3,
+          "halfwidth_mev": [
+            5000.0,
+            5000.0,
+            5000.0
+          ],
+          "screened": [
+            {
+              "lower_k": 19.53003427454172,
+              "upper_k": 19.532690337954552,
+              "modes": 128,
+              "max_normal_residual": 3.683164884193957e-12,
+              "max_eigen_residual": 1.2389396401323668e-15
+            },
+            {
+              "lower_k": 19.51675395747757,
+              "upper_k": 19.519410020890398,
+              "modes": 256,
+              "max_normal_residual": 3.682942839589032e-12,
+              "max_eigen_residual": 1.0939297972891081e-15
+            },
+            {
+              "lower_k": 19.511441830651908,
+              "upper_k": 19.51409789406474,
+              "modes": 512,
+              "max_normal_residual": 3.682831817286569e-12,
+              "max_eigen_residual": 9.91388111159556e-16
+            },
+            {
+              "lower_k": 19.511441830651908,
+              "upper_k": 19.51409789406474,
+              "modes": 1024,
+              "max_normal_residual": 3.683164884193957e-12,
+              "max_eigen_residual": 1.2233558111436789e-15
+            }
+          ],
+          "phonons": {
+            "lower_k": 34.964418766499016,
+            "upper_k": 34.96707482991185,
+            "modes": 1024,
+            "max_normal_residual": 3.683164884193957e-12,
+            "max_eigen_residual": 5.714378057039636e-16
+          },
+          "loop": {
+            "lower_k": 19.511441830651908,
+            "upper_k": 19.51409789406474,
+            "modes": 1024,
+            "max_normal_residual": 3.682942839589032e-12,
+            "max_eigen_residual": 1.5485893129742262e-15
+          },
+          "common_phi": {
+            "lower_k": 15.336110145682564,
+            "upper_k": 15.338766209095395,
+            "modes": 1024,
+            "max_normal_residual": 3.683164884193957e-12,
+            "max_eigen_residual": 1.642981813808397e-15
+          }
+        },
+        {
+          "name": "valence_full",
+          "bands": 1,
+          "halfwidth_mev": [
+            10000.0
+          ],
+          "screened": [
+            {
+              "lower_k": 15.08909624828934,
+              "upper_k": 15.09175231170217,
+              "modes": 128,
+              "max_normal_residual": 3.864464304115245e-12,
+              "max_eigen_residual": 1.5209747015321273e-15
+            },
+            {
+              "lower_k": 15.07315986781236,
+              "upper_k": 15.07581593122519,
+              "modes": 256,
+              "max_normal_residual": 3.864908393325095e-12,
+              "max_eigen_residual": 9.344823056566308e-16
+            },
+            {
+              "lower_k": 15.067847740986698,
+              "upper_k": 15.070503804399529,
+              "modes": 512,
+              "max_normal_residual": 3.864908393325095e-12,
+              "max_eigen_residual": 8.8728816542154e-16
+            },
+            {
+              "lower_k": 15.065191677573868,
+              "upper_k": 15.067847740986698,
+              "modes": 1024,
+              "max_normal_residual": 3.864908393325095e-12,
+              "max_eigen_residual": 1.4883728399424282e-15
+            }
+          ],
+          "phonons": {
+            "lower_k": 29.378717409316735,
+            "upper_k": 29.381373472729567,
+            "modes": 1024,
+            "max_normal_residual": 3.864908393325095e-12,
+            "max_eigen_residual": 4.939582247820977e-16
+          },
+          "loop": {
+            "lower_k": 15.065191677573868,
+            "upper_k": 15.067847740986698,
+            "modes": 1024,
+            "max_normal_residual": 3.864908393325095e-12,
+            "max_eigen_residual": 1.3058620665616942e-15
+          }
+        },
+        {
+          "name": "three_valence_full",
+          "bands": 3,
+          "halfwidth_mev": [
+            10000.0,
+            10000.0,
+            10000.0
+          ],
+          "screened": [
+            {
+              "lower_k": 20.486217103160648,
+              "upper_k": 20.48887316657348,
+              "modes": 128,
+              "max_normal_residual": 8.406608742461685e-12,
+              "max_eigen_residual": 8.675055183844702e-16
+            },
+            {
+              "lower_k": 20.475592849509326,
+              "upper_k": 20.478248912922158,
+              "modes": 256,
+              "max_normal_residual": 8.417488928103012e-12,
+              "max_eigen_residual": 1.2403884881633292e-15
+            },
+            {
+              "lower_k": 20.47028072268367,
+              "upper_k": 20.472936786096497,
+              "modes": 512,
+              "max_normal_residual": 8.418821195732562e-12,
+              "max_eigen_residual": 9.33676738996261e-16
+            },
+            {
+              "lower_k": 20.47028072268367,
+              "upper_k": 20.472936786096497,
+              "modes": 1024,
+              "max_normal_residual": 8.418821195732562e-12,
+              "max_eigen_residual": 1.4325679290335682e-15
+            }
+          ],
+          "phonons": {
+            "lower_k": 34.93785813237071,
+            "upper_k": 34.940514195783535,
+            "modes": 1024,
+            "max_normal_residual": 8.418821195732562e-12,
+            "max_eigen_residual": 4.2771894522281536e-16
+          },
+          "loop": {
+            "lower_k": 20.47028072268367,
+            "upper_k": 20.472936786096497,
+            "modes": 1024,
+            "max_normal_residual": 8.418821195732562e-12,
+            "max_eigen_residual": 1.5170444892428677e-15
+          },
+          "common_phi": {
+            "lower_k": 16.268388403586023,
+            "upper_k": 16.271044466998855,
+            "modes": 1024,
+            "max_normal_residual": 8.418821195732562e-12,
+            "max_eigen_residual": 1.6128590934833223e-15
+          }
+        },
+        {
+          "name": "valence_half",
+          "bands": 1,
+          "halfwidth_mev": [
+            20000.0
+          ],
+          "screened": [
+            {
+              "lower_k": 15.923100159918077,
+              "upper_k": 15.925756223330907,
+              "modes": 128,
+              "max_normal_residual": 9.869882688917642e-13,
+              "max_eigen_residual": 5.960165344788416e-16
+            },
+            {
+              "lower_k": 15.909819842853924,
+              "upper_k": 15.912475906266755,
+              "modes": 256,
+              "max_normal_residual": 9.872103134966892e-13,
+              "max_eigen_residual": 7.436244812185068e-16
+            },
+            {
+              "lower_k": 15.904507716028263,
+              "upper_k": 15.907163779441094,
+              "modes": 512,
+              "max_normal_residual": 9.872103134966892e-13,
+              "max_eigen_residual": 8.474479562403855e-16
+            },
+            {
+              "lower_k": 15.904507716028263,
+              "upper_k": 15.907163779441094,
+              "modes": 1024,
+              "max_normal_residual": 9.869882688917642e-13,
+              "max_eigen_residual": 1.2803296585017477e-15
+            }
+          ],
+          "phonons": {
+            "lower_k": 29.365437092252584,
+            "upper_k": 29.368093155665413,
+            "modes": 1024,
+            "max_normal_residual": 9.869882688917642e-13,
+            "max_eigen_residual": 4.549973784478422e-16
+          },
+          "loop": {
+            "lower_k": 15.904507716028263,
+            "upper_k": 15.907163779441094,
+            "modes": 1024,
+            "max_normal_residual": 9.869882688917642e-13,
+            "max_eigen_residual": 1.3705364625829371e-15
+          }
+        },
+        {
+          "name": "three_valence_half",
+          "bands": 3,
+          "halfwidth_mev": [
+            20000.0,
+            20000.0,
+            20000.0
+          ],
+          "screened": [
+            {
+              "lower_k": 21.354749839156185,
+              "upper_k": 21.357405902569013,
+              "modes": 128,
+              "max_normal_residual": 2.3863133691293115e-12,
+              "max_eigen_residual": 7.874825136541619e-16
+            },
+            {
+              "lower_k": 21.341469522092034,
+              "upper_k": 21.344125585504862,
+              "modes": 256,
+              "max_normal_residual": 2.3860913245243864e-12,
+              "max_eigen_residual": 1.1804484512387922e-15
+            },
+            {
+              "lower_k": 21.3388134586792,
+              "upper_k": 21.341469522092034,
+              "modes": 512,
+              "max_normal_residual": 2.3863133691293115e-12,
+              "max_eigen_residual": 1.1610350272511518e-15
+            },
+            {
+              "lower_k": 21.3388134586792,
+              "upper_k": 21.341469522092034,
+              "modes": 1024,
+              "max_normal_residual": 2.3863133691293115e-12,
+              "max_eigen_residual": 1.9312349759403533e-15
+            }
+          ],
+          "phonons": {
+            "lower_k": 34.92457781530656,
+            "upper_k": 34.92723387871939,
+            "modes": 1024,
+            "max_normal_residual": 2.3863133691293115e-12,
+            "max_eigen_residual": 4.62414996583509e-16
+          },
+          "loop": {
+            "lower_k": 21.3388134586792,
+            "upper_k": 21.341469522092034,
+            "modes": 1024,
+            "max_normal_residual": 2.3863133691293115e-12,
+            "max_eigen_residual": 1.4283646796690833e-15
+          },
+          "common_phi": {
+            "lower_k": 17.115672632278915,
+            "upper_k": 17.118328695691744,
+            "modes": 1024,
+            "max_normal_residual": 2.3863133691293115e-12,
+            "max_eigen_residual": 1.5925307734853876e-15
+          }
+        }
+      ],
+      "material_tc_k": null,
+      "phonon_scale_limits": [
+        {
+          "split": 8192,
+          "excluded_microkelvin_per_thz": 5397347
+        },
+        {
+          "split": 32768,
+          "excluded_microkelvin_per_thz": 5397347
+        }
+      ]
+    },
+    {
+      "system": "FeSe (Layered chalcogenide)",
+      "status": "missing_screened_inputs",
+      "cases": [],
+      "material_tc_k": null,
+      "phonon_scale_limits": [
+        {
+          "split": 8192,
+          "excluded_microkelvin_per_thz": 55816
+        },
+        {
+          "split": 32768,
+          "excluded_microkelvin_per_thz": 55814
+        }
+      ]
+    },
+    {
+      "system": "MgB2 (Honeycomb boride)",
+      "status": "conditional",
+      "cases": [
+        {
+          "name": "forward",
+          "bands": 2,
+          "halfwidth_mev": [
+            500.0,
+            3000.0
+          ],
+          "screened": [
+            {
+              "lower_k": 27.66300668716483,
+              "upper_k": 27.6656981647565,
+              "modes": 128,
+              "max_normal_residual": 8.730127731837456e-12,
+              "max_eigen_residual": 6.996193558384106e-16
+            },
+            {
+              "lower_k": 27.65224077679816,
+              "upper_k": 27.654932254389827,
+              "modes": 256,
+              "max_normal_residual": 8.730349776442381e-12,
+              "max_eigen_residual": 1.4301014145252304e-15
+            },
+            {
+              "lower_k": 27.65224077679816,
+              "upper_k": 27.654932254389827,
+              "modes": 512,
+              "max_normal_residual": 8.729905687232531e-12,
+              "max_eigen_residual": 1.0937240424806305e-15
+            },
+            {
+              "lower_k": 27.64954929920649,
+              "upper_k": 27.65224077679816,
+              "modes": 1024,
+              "max_normal_residual": 8.730349776442381e-12,
+              "max_eigen_residual": 8.513502186799687e-16
+            }
+          ],
+          "phonons": {
+            "lower_k": 60.719734468032556,
+            "upper_k": 60.722425945624224,
+            "modes": 1024,
+            "max_normal_residual": 8.730349776442381e-12,
+            "max_eigen_residual": 5.901502639383083e-16
+          },
+          "loop": {
+            "lower_k": 27.64954929920649,
+            "upper_k": 27.65224077679816,
+            "modes": 1024,
+            "max_normal_residual": 8.730349776442381e-12,
+            "max_eigen_residual": 9.93938304687042e-16
+          },
+          "common_phi": {
+            "lower_k": 9.04067323041318,
+            "upper_k": 9.043364708004848,
+            "modes": 1024,
+            "max_normal_residual": 8.730349776442381e-12,
+            "max_eigen_residual": 8.283846113529758e-16
+          }
+        },
+        {
+          "name": "other_phonons_forward",
+          "bands": 2,
+          "halfwidth_mev": [
+            500.0,
+            3000.0
+          ],
+          "screened": [
+            {
+              "lower_k": 43.65038358167341,
+              "upper_k": 43.65307505926508,
+              "modes": 128,
+              "max_normal_residual": 7.615241770508874e-12,
+              "max_eigen_residual": 9.645257585786987e-16
+            },
+            {
+              "lower_k": 43.645000626490074,
+              "upper_k": 43.64769210408174,
+              "modes": 256,
+              "max_normal_residual": 7.614908703601486e-12,
+              "max_eigen_residual": 1.5768690069912706e-15
+            },
+            {
+              "lower_k": 43.645000626490074,
+              "upper_k": 43.64769210408174,
+              "modes": 512,
+              "max_normal_residual": 7.614908703601486e-12,
+              "max_eigen_residual": 1.094183004414418e-15
+            },
+            {
+              "lower_k": 43.645000626490074,
+              "upper_k": 43.64769210408174,
+              "modes": 1024,
+              "max_normal_residual": 7.614797681299024e-12,
+              "max_eigen_residual": 7.901159614553838e-16
+            }
+          ],
+          "phonons": {
+            "lower_k": 78.42965702120873,
+            "upper_k": 78.4323484988004,
+            "modes": 1024,
+            "max_normal_residual": 7.614797681299024e-12,
+            "max_eigen_residual": 4.645156060124331e-16
+          },
+          "loop": {
+            "lower_k": 43.645000626490074,
+            "upper_k": 43.64769210408174,
+            "modes": 1024,
+            "max_normal_residual": 7.614908703601486e-12,
+            "max_eigen_residual": 1.0328435031125105e-15
+          },
+          "common_phi": {
+            "lower_k": 23.58272665819598,
+            "upper_k": 23.58541813578765,
+            "modes": 1024,
+            "max_normal_residual": 7.614797681299024e-12,
+            "max_eigen_residual": 1.0413580750896779e-15
+          }
+        },
+        {
+          "name": "symmetric",
+          "bands": 2,
+          "halfwidth_mev": [
+            500.0,
+            3000.0
+          ],
+          "screened": [
+            {
+              "lower_k": 28.088260146648395,
+              "upper_k": 28.090951624240063,
+              "modes": 128,
+              "max_normal_residual": 8.882450330816027e-12,
+              "max_eigen_residual": 9.231649101682389e-16
+            },
+            {
+              "lower_k": 28.077494236281723,
+              "upper_k": 28.08018571387339,
+              "modes": 256,
+              "max_normal_residual": 8.882450330816027e-12,
+              "max_eigen_residual": 1.0130087079353827e-15
+            },
+            {
+              "lower_k": 28.074802758690055,
+              "upper_k": 28.077494236281723,
+              "modes": 512,
+              "max_normal_residual": 8.882450330816027e-12,
+              "max_eigen_residual": 1.5544643753223635e-15
+            },
+            {
+              "lower_k": 28.074802758690055,
+              "upper_k": 28.077494236281723,
+              "modes": 1024,
+              "max_normal_residual": 8.882450330816027e-12,
+              "max_eigen_residual": 1.29387862799357e-15
+            }
+          ],
+          "phonons": {
+            "lower_k": 61.62407093883304,
+            "upper_k": 61.62676241642471,
+            "modes": 1024,
+            "max_normal_residual": 8.882450330816027e-12,
+            "max_eigen_residual": 4.603184433575813e-16
+          },
+          "loop": {
+            "lower_k": 28.074802758690055,
+            "upper_k": 28.077494236281723,
+            "modes": 1024,
+            "max_normal_residual": 8.882228286211102e-12,
+            "max_eigen_residual": 9.97285574662841e-16
+          },
+          "common_phi": {
+            "lower_k": 10.101115401530414,
+            "upper_k": 10.103806879122082,
+            "modes": 1024,
+            "max_normal_residual": 8.882450330816027e-12,
+            "max_eigen_residual": 8.599873589437308e-16
+          }
+        },
+        {
+          "name": "other_phonons_symmetric",
+          "bands": 2,
+          "halfwidth_mev": [
+            500.0,
+            3000.0
+          ],
+          "screened": [
+            {
+              "lower_k": 43.40007616564827,
+              "upper_k": 43.40276764323994,
+              "modes": 128,
+              "max_normal_residual": 7.615241770508874e-12,
+              "max_eigen_residual": 1.1466218726802793e-15
+            },
+            {
+              "lower_k": 43.394693210464936,
+              "upper_k": 43.397384688056604,
+              "modes": 256,
+              "max_normal_residual": 7.614908703601486e-12,
+              "max_eigen_residual": 8.629132329018252e-16
+            },
+            {
+              "lower_k": 43.394693210464936,
+              "upper_k": 43.397384688056604,
+              "modes": 512,
+              "max_normal_residual": 7.614908703601486e-12,
+              "max_eigen_residual": 1.355655025003971e-15
+            },
+            {
+              "lower_k": 43.394693210464936,
+              "upper_k": 43.397384688056604,
+              "modes": 1024,
+              "max_normal_residual": 7.614797681299024e-12,
+              "max_eigen_residual": 9.61501564563989e-16
+            }
+          ],
+          "phonons": {
+            "lower_k": 78.42965702120873,
+            "upper_k": 78.4323484988004,
+            "modes": 1024,
+            "max_normal_residual": 7.614797681299024e-12,
+            "max_eigen_residual": 4.645156060124331e-16
+          },
+          "loop": {
+            "lower_k": 43.394693210464936,
+            "upper_k": 43.397384688056604,
+            "modes": 1024,
+            "max_normal_residual": 7.614908703601486e-12,
+            "max_eigen_residual": 1.6261583125085791e-15
+          },
+          "common_phi": {
+            "lower_k": 23.055197050229026,
+            "upper_k": 23.057888527820694,
+            "modes": 1024,
+            "max_normal_residual": 7.614797681299024e-12,
+            "max_eigen_residual": 6.891594292869835e-16
+          }
+        },
+        {
+          "name": "reverse",
+          "bands": 2,
+          "halfwidth_mev": [
+            500.0,
+            3000.0
+          ],
+          "screened": [
+            {
+              "lower_k": 28.731523291057073,
+              "upper_k": 28.73421476864874,
+              "modes": 128,
+              "max_normal_residual": 9.087619545766756e-12,
+              "max_eigen_residual": 1.3018300054518024e-15
+            },
+            {
+              "lower_k": 28.718065903098733,
+              "upper_k": 28.7207573806904,
+              "modes": 256,
+              "max_normal_residual": 9.087841590371681e-12,
+              "max_eigen_residual": 1.2805807392933495e-15
+            },
+            {
+              "lower_k": 28.718065903098733,
+              "upper_k": 28.7207573806904,
+              "modes": 512,
+              "max_normal_residual": 9.088063634976606e-12,
+              "max_eigen_residual": 1.3756302304850536e-15
+            },
+            {
+              "lower_k": 28.718065903098733,
+              "upper_k": 28.7207573806904,
+              "modes": 1024,
+              "max_normal_residual": 9.088063634976606e-12,
+              "max_eigen_residual": 1.5358110070436586e-15
+            }
+          ],
+          "phonons": {
+            "lower_k": 62.870225063775365,
+            "upper_k": 62.87291654136704,
+            "modes": 1024,
+            "max_normal_residual": 9.088063634976606e-12,
+            "max_eigen_residual": 6.046271291221827e-16
+          },
+          "loop": {
+            "lower_k": 28.718065903098733,
+            "upper_k": 28.7207573806904,
+            "modes": 1024,
+            "max_normal_residual": 9.088063634976606e-12,
+            "max_eigen_residual": 1.2642428495900673e-15
+          },
+          "common_phi": {
+            "lower_k": 11.352652481656087,
+            "upper_k": 11.355343959247755,
+            "modes": 1024,
+            "max_normal_residual": 9.088063634976606e-12,
+            "max_eigen_residual": 1.0990053599717942e-15
+          }
+        },
+        {
+          "name": "other_phonons_reverse",
+          "bands": 2,
+          "halfwidth_mev": [
+            500.0,
+            3000.0
+          ],
+          "screened": [
+            {
+              "lower_k": 43.18206648072315,
+              "upper_k": 43.18475795831482,
+              "modes": 128,
+              "max_normal_residual": 7.615241770508874e-12,
+              "max_eigen_residual": 1.0046554075508303e-15
+            },
+            {
+              "lower_k": 43.176683525539815,
+              "upper_k": 43.17937500313148,
+              "modes": 256,
+              "max_normal_residual": 7.614908703601486e-12,
+              "max_eigen_residual": 1.0879938927218668e-15
+            },
+            {
+              "lower_k": 43.176683525539815,
+              "upper_k": 43.17937500313148,
+              "modes": 512,
+              "max_normal_residual": 7.614908703601486e-12,
+              "max_eigen_residual": 1.6696909621492254e-15
+            },
+            {
+              "lower_k": 43.176683525539815,
+              "upper_k": 43.17937500313148,
+              "modes": 1024,
+              "max_normal_residual": 7.614797681299024e-12,
+              "max_eigen_residual": 9.82516313881287e-16
+            }
+          ],
+          "phonons": {
+            "lower_k": 78.42965702120873,
+            "upper_k": 78.4323484988004,
+            "modes": 1024,
+            "max_normal_residual": 7.614797681299024e-12,
+            "max_eigen_residual": 4.645156060124331e-16
+          },
+          "loop": {
+            "lower_k": 43.176683525539815,
+            "upper_k": 43.17937500313148,
+            "modes": 1024,
+            "max_normal_residual": 7.614908703601486e-12,
+            "max_eigen_residual": 9.366308989109882e-16
+          },
+          "common_phi": {
+            "lower_k": 22.471146412837044,
+            "upper_k": 22.47383789042871,
+            "modes": 1024,
+            "max_normal_residual": 7.614797681299024e-12,
+            "max_eigen_residual": 9.591177697455311e-16
+          }
+        }
+      ],
+      "material_tc_k": null,
+      "phonon_scale_limits": [
+        {
+          "split": 8192,
+          "excluded_microkelvin_per_thz": 5684778
+        },
+        {
+          "split": 32768,
+          "excluded_microkelvin_per_thz": 5684778
+        }
+      ]
+    },
+    {
+      "system": "LSCO (La1.85Sr0.15CuO4)",
+      "status": "missing_screened_inputs",
+      "cases": [],
+      "material_tc_k": null,
+      "phonon_scale_limits": []
+    },
+    {
+      "system": "La3Ni2O7 (15 GPa, I4/mmm)",
+      "status": "missing_screened_inputs",
+      "cases": [],
+      "material_tc_k": null,
+      "phonon_scale_limits": []
+    },
+    {
+      "system": "YBCO (YBa2Cu3O7 ruler)",
+      "status": "missing_screened_inputs",
+      "cases": [],
+      "material_tc_k": null,
+      "phonon_scale_limits": [
+        {
+          "split": 8192,
+          "excluded_microkelvin_per_thz": 342925
+        },
+        {
+          "split": 32768,
+          "excluded_microkelvin_per_thz": 342925
+        }
+      ]
+    },
+    {
+      "system": "Hg-1223 (HgBa2Ca2Cu3O8)",
+      "status": "missing_screened_inputs",
+      "cases": [],
+      "material_tc_k": null,
+      "phonon_scale_limits": []
+    },
+    {
+      "system": "LaH10 (170 GPa clathrate)",
+      "status": "missing_screened_inputs",
+      "cases": [],
+      "material_tc_k": null,
+      "phonon_scale_limits": [
+        {
+          "split": 8192,
+          "excluded_microkelvin_per_thz": 17441757
+        },
+        {
+          "split": 32768,
+          "excluded_microkelvin_per_thz": 17441757
+        }
+      ]
+    },
+    {
+      "system": "Fe (BCC ferromagnet control)",
+      "status": "missing_screened_inputs",
+      "cases": [],
+      "material_tc_k": null,
+      "phonon_scale_limits": []
+    },
+    {
+      "system": "La2CuO4 (Undoped Mott parent)",
+      "status": "missing_screened_inputs",
+      "cases": [],
+      "material_tc_k": null,
+      "phonon_scale_limits": []
+    },
+    {
+      "system": "La2NiO4 (Undoped 214 nickelate)",
+      "status": "missing_screened_inputs",
+      "cases": [],
+      "material_tc_k": null,
+      "phonon_scale_limits": []
+    },
+    {
+      "system": "Nb3Sn (A15 linear-chain SC)",
+      "status": "missing_screened_inputs",
+      "cases": [],
+      "material_tc_k": null,
+      "phonon_scale_limits": [
+        {
+          "split": 8192,
+          "excluded_microkelvin_per_thz": 12905311
+        },
+        {
+          "split": 32768,
+          "excluded_microkelvin_per_thz": 12905311
+        }
+      ]
+    },
+    {
+      "system": "Ba0.6K0.4BiO3 (Cu-free polar SC)",
+      "status": "missing_screened_inputs",
+      "cases": [],
+      "material_tc_k": null,
+      "phonon_scale_limits": []
+    },
+    {
+      "system": "Ba0.6K0.4Fe2As2 (122 pnictide)",
+      "status": "missing_screened_inputs",
+      "cases": [],
+      "material_tc_k": null,
+      "phonon_scale_limits": []
+    },
+    {
+      "system": "Bi-2212 (Bi2Sr2CaCu2O8+d)",
+      "status": "missing_screened_inputs",
+      "cases": [],
+      "material_tc_k": null,
+      "phonon_scale_limits": []
+    },
+    {
+      "system": "H3S (200 GPa covalent hydride)",
+      "status": "conditional",
+      "cases": [
+        {
+          "name": "full",
+          "bands": 1,
+          "halfwidth_mev": [
+            10000.0
+          ],
+          "screened": [
+            {
+              "lower_k": 152.72486714156176,
+              "upper_k": 152.72897784237034,
+              "modes": 128,
+              "max_normal_residual": 4.360067862307915e-12,
+              "max_eigen_residual": 8.621593127533507e-16
+            },
+            {
+              "lower_k": 152.70431363751882,
+              "upper_k": 152.7084243383274,
+              "modes": 256,
+              "max_normal_residual": 4.36028990691284e-12,
+              "max_eigen_residual": 1.7241979849508805e-15
+            },
+            {
+              "lower_k": 152.70431363751882,
+              "upper_k": 152.7084243383274,
+              "modes": 512,
+              "max_normal_residual": 4.36028990691284e-12,
+              "max_eigen_residual": 8.768621859362937e-16
+            },
+            {
+              "lower_k": 152.70431363751882,
+              "upper_k": 152.7084243383274,
+              "modes": 1024,
+              "max_normal_residual": 4.36028990691284e-12,
+              "max_eigen_residual": 2.040087392259285e-15
+            }
+          ],
+          "phonons": {
+            "lower_k": 214.344272262333,
+            "upper_k": 214.34838296314157,
+            "modes": 1024,
+            "max_normal_residual": 4.36028990691284e-12,
+            "max_eigen_residual": 9.407719361473417e-16
+          },
+          "loop": {
+            "lower_k": 152.70431363751882,
+            "upper_k": 152.7084243383274,
+            "modes": 1024,
+            "max_normal_residual": 4.360511951517765e-12,
+            "max_eigen_residual": 1.4244724298453182e-15
+          }
+        },
+        {
+          "name": "half",
+          "bands": 1,
+          "halfwidth_mev": [
+            20000.0
+          ],
+          "screened": [
+            {
+              "lower_k": 156.9054498638983,
+              "upper_k": 156.9095605647069,
+              "modes": 128,
+              "max_normal_residual": 9.374279130724972e-12,
+              "max_eigen_residual": 1.0332066031457608e-15
+            },
+            {
+              "lower_k": 156.88078565904675,
+              "upper_k": 156.88489635985536,
+              "modes": 256,
+              "max_normal_residual": 9.37505628684221e-12,
+              "max_eigen_residual": 8.307446557329055e-16
+            },
+            {
+              "lower_k": 156.87667495823817,
+              "upper_k": 156.88078565904675,
+              "modes": 512,
+              "max_normal_residual": 9.375278331447134e-12,
+              "max_eigen_residual": 1.1868036526369216e-15
+            },
+            {
+              "lower_k": 156.87667495823817,
+              "upper_k": 156.88078565904675,
+              "modes": 1024,
+              "max_normal_residual": 9.37505628684221e-12,
+              "max_eigen_residual": 1.8964845186455814e-15
+            }
+          ],
+          "phonons": {
+            "lower_k": 214.41004347527044,
+            "upper_k": 214.41415417607902,
+            "modes": 1024,
+            "max_normal_residual": 9.37505628684221e-12,
+            "max_eigen_residual": 8.11353019210319e-16
+          },
+          "loop": {
+            "lower_k": 156.87667495823817,
+            "upper_k": 156.88078565904675,
+            "modes": 1024,
+            "max_normal_residual": 9.37505628684221e-12,
+            "max_eigen_residual": 1.8122383756972914e-15
+          }
+        }
+      ],
+      "material_tc_k": null,
+      "phonon_scale_limits": [
+        {
+          "split": 8192,
+          "excluded_microkelvin_per_thz": 10775431
+        },
+        {
+          "split": 32768,
+          "excluded_microkelvin_per_thz": 10775431
+        }
+      ]
+    }
+  ],
+  "wvdm_exchange_ev": null,
+  "scope": "WB01-06. Flat electronic bands with static Coulomb matrices. Sensitivity cases, no fitted pseudopotential or bulk prediction."
+}

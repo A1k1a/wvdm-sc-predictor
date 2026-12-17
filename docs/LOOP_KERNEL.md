@@ -76,7 +76,7 @@ gives 0.14 and 37.53 meV. It cannot stand in for ambient or 15 GPa.
 [A separate study, pp. 6–7 and Fig. 3](https://arxiv.org/pdf/2503.07929v1#page=7)
 finds stable Amam phonons at zero pressure and imaginary modes in Amam
 at 15 GPa. Its plotted coupling is for Fmmm at 29.5 GPa. Neither meets
-the required combination of phase and pressure. The remaining ten systems have
+the required combination of phase and pressure. Cu and Au now have total coupling alone. Eight systems have
 no registered inputs. Missing coverage describes this dataset alone.
 
 ## Reproduce and score
@@ -103,3 +103,8 @@ are unavailable. No full-set score is reported. In particular, neither
 arm establishes binding, transport or thermodynamic stiffness. A useful
 next test would require an independent low-energy vertex or a different
 pairing channel with matched screened repulsion.
+
+**Pressure correction.** The historical H₃S row pairs 203 K, associated
+with [155 GPa](https://www.nature.com/articles/nature17175), with 200 GPa
+inputs. Keep the old discrepancy for traceability only. The new
+[screened comparison](MULTIBAND.md) separates these conditions.

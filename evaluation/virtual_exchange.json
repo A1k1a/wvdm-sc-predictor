@@ -1,0 +1,62 @@
+{
+  "theory_version": "7327f7bf44b55182db7f92e58fe1875d67100a934061d3b2db40aab4c071c563",
+  "distance_a": 3.82,
+  "wvdm_exchange_ev": null,
+  "material_tc_k": null,
+  "synthetic_doublets": {
+    "gaps_in_E0": [
+      1,
+      2,
+      3
+    ],
+    "x_in_d0_fourth_per_E0": [
+      "1/12",
+      "1/60"
+    ],
+    "second_order_spin_ratio": "5"
+  },
+  "static_controls": {
+    "assumed_radius_a": 0.0019330387828328734,
+    "even_dipole_span_upper_ev": 7.881288330876812e-07,
+    "full_coulomb_span_upper_ev": 3.872773552045617e-06,
+    "conventional_dimer_ev": 0.22599631166122558,
+    "necessary_support_for_dimer_a": 0.3464002293175765
+  },
+  "orbital_only": {
+    "moment_target_in_bohr": 1.0011614097320927,
+    "maximum_antialigned_in_bohr": 0.5,
+    "minimum_weight_ratio": 2.0023228194641853
+  },
+  "illustrative_bridge": [
+    {
+      "oscillator_mev": 31,
+      "eta_static": 17.984120035523265,
+      "x2_eta_bound": 6.476887677552927e-08,
+      "instantaneous_definite": true,
+      "transverse_integral_upper": -0.0902104514150705,
+      "ordered_spectrum_triplet_below_singlet": true,
+      "vacuum_spin_span_upper_ev": 1.6054605577349676e-26,
+      "bridge_spin_span_upper_ev": 1.6054623744242303e-26
+    },
+    {
+      "oscillator_mev": 32,
+      "eta_static": 16.877675150525253,
+      "x2_eta_bound": 6.476887677552927e-08,
+      "instantaneous_definite": true,
+      "transverse_integral_upper": -0.09021121563583337,
+      "ordered_spectrum_triplet_below_singlet": true,
+      "vacuum_spin_span_upper_ev": 1.6054605577349676e-26,
+      "bridge_spin_span_upper_ev": 1.605462270034888e-26
+    },
+    {
+      "oscillator_mev": 33,
+      "eta_static": 15.870284071751934,
+      "x2_eta_bound": 6.476887677552927e-08,
+      "instantaneous_definite": true,
+      "transverse_integral_upper": -0.09021191144019666,
+      "ordered_spectrum_triplet_below_singlet": true,
+      "vacuum_spin_span_upper_ev": 1.6054605577349676e-26,
+      "bridge_spin_span_upper_ev": 1.605462174990938e-26
+    }
+  ]
+}

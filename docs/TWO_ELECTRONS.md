@@ -224,3 +224,7 @@ microscopic coefficient here. The [screening](ENVIRONMENT.md) and
 Run `wvdm-sc two-electrons --distance-a 3.82`. The magnetic controls
 and the dimensionless counterexample are separate JSON objects.
 Both the independent WvdM exchange and the material temperature stay null.
+
+The [virtual-transition calculation](VIRTUAL_EXCHANGE.md) now tests
+whether electric internal excitations can supply a spin flip, including
+a bound on the complete static Coulomb interaction for separated cores.

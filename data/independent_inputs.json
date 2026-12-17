@@ -264,6 +264,131 @@
       },
       "limitations": "Method-sensitive. Later sampling in arXiv:1701.02909 gives lower coupling. No mixing across papers.",
       "uncertainty": "No numerical uncertainty transcribed. Printed precision does not bound model error."
+    },
+    {
+      "system": "CaC6 (Target-2 Coaxial Ring)",
+      "kind": "screened_block",
+      "source": "https://doi.org/10.1088/2515-7639/ac6041",
+      "locator": "Published Table 1 and section 3.1",
+      "conditions": "Bulk CaC6, isotropic Fermi surface averages.",
+      "values": {
+        "lambda_ep": 0.78,
+        "log_phonon_mev": 30.0,
+        "mu_static": 0.27,
+        "block_ev": 5.0,
+        "valence_ev": 20.0
+      },
+      "limitations": "Reduced to a flat symmetric band and a single pole. The two widths describe a Coulomb block and the valence bandwidth.",
+      "uncertainty": "Printed precision only. Width estimates and cross-source combinations carry unknown errors."
+    },
+    {
+      "system": "CaC6 (Target-2 Coaxial Ring)",
+      "kind": "three_sheet",
+      "source": "https://arxiv.org/pdf/0811.2194#page=9",
+      "locator": "Page 9, CaC6 Vph matrix and DOS column",
+      "conditions": "CaC6 external pi, Ca sphere and internal pi sheets.",
+      "values": {
+        "n1_per_ev": 0.79,
+        "n2_per_ev": 0.27,
+        "n3_per_ev": 0.45,
+        "v11_ev": 0.363,
+        "v12_ev": 0.651,
+        "v13_ev": 0.492,
+        "v22_ev": 1.177,
+        "v23_ev": 0.932,
+        "v33_ev": 0.678
+      },
+      "limitations": "Multiply Vph by the DOS in this same convention. No resolved Coulomb matrix or log energies here.",
+      "uncertainty": "Printed precision only. Width estimates and cross-source combinations carry unknown errors."
+    },
+    {
+      "system": "MgB2 (Honeycomb boride)",
+      "kind": "screened_two_sheet",
+      "source": "https://doi.org/10.1088/2515-7639/ac6041",
+      "locator": "Published Table 1 and section 3.2",
+      "conditions": "Bulk MgB2, sigma and pi projections. DOS per cell, spin and eV.",
+      "values": {
+        "n1_per_ev": 0.145,
+        "n2_per_ev": 0.191,
+        "lambda_11": 0.812,
+        "lambda_22": 0.267,
+        "lambda_cross": 0.199,
+        "mu_11": 0.19,
+        "mu_22": 0.19,
+        "mu_cross": 0.07,
+        "e11_mev": 60.8,
+        "e22_mev": 56.7,
+        "e12_mev": 51.3
+      },
+      "limitations": "Only one cross entry is printed for each interaction. Test three reciprocal conventions separately. Use the published PDF.",
+      "uncertainty": "Printed precision only. Width estimates and cross-source combinations carry unknown errors."
+    },
+    {
+      "system": "MgB2 (Honeycomb boride)",
+      "kind": "sheet_widths",
+      "source": "https://arxiv.org/pdf/cond-mat/0310284#page=3",
+      "locator": "Finite-band discussion, x = 0",
+      "conditions": "Undoped MgB2 estimates for sigma and pi half-bandwidths.",
+      "values": {
+        "halfwidth1_ev": 0.5,
+        "halfwidth2_ev": 3.0
+      },
+      "limitations": "Only independent electronic widths. Exclude fitted Coulomb pseudopotentials and all transition data.",
+      "uncertainty": "Printed precision only. Width estimates and cross-source combinations carry unknown errors."
+    },
+    {
+      "system": "MgB2 (Honeycomb boride)",
+      "kind": "two_sheet",
+      "source": "https://arxiv.org/pdf/0811.2194#page=9",
+      "locator": "Page 9, MgB2 Vph matrix and DOS column",
+      "conditions": "Bulk MgB2, sigma and pi bands.",
+      "values": {
+        "n1_per_ev": 0.3,
+        "n2_per_ev": 0.41,
+        "v11_ev": 3.39,
+        "v12_ev": 0.52,
+        "v22_ev": 1.093
+      },
+      "limitations": "Use both Vph and DOS from this source only. Independent sensitivity check.",
+      "uncertainty": "Printed precision only. Width estimates and cross-source combinations carry unknown errors."
+    },
+    {
+      "system": "H3S (200 GPa covalent hydride)",
+      "kind": "screened_width",
+      "source": "https://arxiv.org/pdf/2503.03559#page=15",
+      "locator": "Supplement Table II, H3S at 200 GPa, mu from W and electronic bandwidth",
+      "conditions": "Cubic H3S, 200 GPa, static screened interaction at the Fermi surface.",
+      "values": {
+        "mu_static": 0.29,
+        "bandwidth_ev": 20.0,
+        "pressure_gpa": 200.0
+      },
+      "limitations": "Exclude both pseudopotentials and both phonon cutoffs. The DOS peak is absent in a flat-band approximation.",
+      "uncertainty": "Printed precision only. Width estimates and cross-source combinations carry unknown errors."
+    },
+    {
+      "system": "Cu (FCC normal metal)",
+      "kind": "total_coupling",
+      "source": "https://doi.org/10.1016/j.mtphys.2019.100175",
+      "locator": "Table 1, column lambda",
+      "conditions": "Bulk FCC Cu, calculated Eliashberg spectral weight.",
+      "values": {
+        "lambda_ep": 0.14
+      },
+      "limitations": "Total coupling only. No frequency, transport coupling or empirical pseudopotential imported.",
+      "uncertainty": "Fixed printed value for a necessary-scale test. No uncertainty assigned."
+    },
+    {
+      "system": "Au (FCC noble metal)",
+      "kind": "total_coupling",
+      "source": "https://doi.org/10.1016/j.mtphys.2019.100175",
+      "locator": "Table 1, column lambda",
+      "conditions": "Bulk FCC Au, calculated Eliashberg spectral weight.",
+      "values": {
+        "lambda_ep": 0.21
+      },
+      "limitations": "Total coupling only. No frequency, transport coupling or empirical pseudopotential imported.",
+      "uncertainty": "Fixed printed value for a necessary-scale test. No uncertainty assigned."
     }
   ]
 }

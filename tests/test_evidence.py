@@ -18,7 +18,7 @@ def test_coverage_and_cli(capsys):
     assert len(report["systems"]) == 21
     assert report["material_predictions"] == 0
     assert "charged_pair_transport" in report["unmet_requirements"]
-    assert report["coverage"] == {"partial": 9, "reference_only": 2, "missing": 10}
+    assert report["coverage"] == {"partial": 11, "reference_only": 2, "missing": 8}
     assert all(row["material_tc_k"] is None for row in report["systems"].values())
     assert all(e["derived"] is None for row in report["systems"].values()
                for e in row["evidence"] if e["role"] == "reference_only")

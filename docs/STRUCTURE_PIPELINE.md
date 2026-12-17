@@ -167,3 +167,15 @@ conflicts and structure lookups do not feed either solver or the geometry
 cache. Review of `evidence.REQUIRED` and `batch.assess` keeps all five
 requirements open and material Tc null. The post-solve comparison leaves
 the solver inputs and theory digest unchanged.
+
+The [virtual exchange](VIRTUAL_EXCHANGE.md) calculation tests a local
+electric interaction between stationary doublets. The [sheet solver](MULTIBAND.md)
+uses separate conventional material data. Both check the reviewed revision.
+Our joint review of `evidence.REQUIRED` and `batch.assess` leaves all five
+requirements open. A singlet ordering in a synthetic tensor, an onset
+bracket and a row bound do not establish a microscopic WvdM current,
+charge transport or phase stiffness. The new input fields and solver
+sources invalidate the theory snapshot. Cached geometry is reusable.
+Post-solve pressures and labels stay outside the inference path.
+WE18–20 use synthetic transition spectra to check identifiability.
+They provide no measured input or evidence for any of the five requirements.

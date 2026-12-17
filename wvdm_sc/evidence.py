@@ -8,7 +8,18 @@ from scipy import constants as c
 from pathlib import Path
 from .physics import orbit_geometry
 
+SHEET_FIELDS = {
+    "screened_block": {"block_ev", "lambda_ep", "log_phonon_mev", "mu_static", "valence_ev"},
+    "three_sheet": {"n1_per_ev", "n2_per_ev", "n3_per_ev", "v11_ev", "v12_ev", "v13_ev", "v22_ev", "v23_ev", "v33_ev"},
+    "screened_two_sheet": {"e11_mev", "e12_mev", "e22_mev", "lambda_11", "lambda_22", "lambda_cross", "mu_11", "mu_22", "mu_cross", "n1_per_ev", "n2_per_ev"},
+    "sheet_widths": {"halfwidth1_ev", "halfwidth2_ev"},
+    "two_sheet": {"n1_per_ev", "n2_per_ev", "v11_ev", "v12_ev", "v22_ev"},
+    "screened_width": {"bandwidth_ev", "mu_static", "pressure_gpa"},
+}
+
 FIELDS = {
+    "total_coupling": {"lambda_ep"},
+    **SHEET_FIELDS,
     "oscillations": {"frequency_t", "mass_me", "mass_error_me", "published_ef_mev"},
     "band_structure": {"a_angstrom", "c_over_a", "dos_sigma_light_per_ev",
                        "dos_sigma_heavy_per_ev", "dos_pi_per_ev", "plasma_ab_ev", "plasma_c_ev"},
@@ -51,7 +62,7 @@ def _derive(kind, values):
             raise ValueError("Duplicate orbit")
         return rows
     _numbers(values, FIELDS[kind])
-    if kind in REFERENCE_ONLY:
+    if kind in REFERENCE_ONLY or kind in SHEET_FIELDS or kind == "total_coupling":
         return None
     if kind == "phonons":
         return {"log_phonon_ev": values["log_phonon_mev"] / 1000}

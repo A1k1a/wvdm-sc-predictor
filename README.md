@@ -7,6 +7,16 @@ The empirical predictor, material ranking and fitted fallback paths have been
 removed. See the [audit decisions](docs/PHYSICS_AUDIT.md) for the failure cases
 and the evidence needed to resume prediction.
 
+## Exchange and multiband pairing
+
+[Two stationary doublets](docs/VIRTUAL_EXCHANGE.md) acquire a spin coupling through virtual electric transitions under additional quantum assumptions. Its sign depends on the interaction tensor. The static vacuum term favors triplets in this model.
+
+A [pair of explicit models](docs/VIRTUAL_EXCHANGE.md#what-can-one-electron-measurements-identify) has identical charge distributions, orbital moments and scalar electric dipole response at every frequency. Their second-order spin interactions differ by a factor of five. The distinguishing quantity is the spin-dependent part of the transition spectrum.
+
+[Screened sheet calculations](docs/MULTIBAND.md) now cover CaC₆, MgB₂ and H₃S. See the [21-system comparison](evaluation/sheet_comparison.csv) for separate pressure references, missing inputs and necessary phonon scales.
+
+The [16 individual cases](evaluation/sheet_cases.csv) separate input choices that give different results. The minimum and maximum in the summary are extrema of discrete runs. For MgB₂ no run gives 39 K. Each error column compares the screened midpoint with one endpoint of the reference. Regenerate the cases after the multiband run with `python -m evaluation.compare_sheets --details > evaluation/sheet_cases.csv`.
+
 ## Cross-material test
 
 The [spectrum scan](docs/BROAD_SCAN.md) checks 1,219 JARVIS records.
@@ -43,6 +53,8 @@ wvdm-sc collective-pair --a-angstrom 3.82 --b-angstrom 3.89 --height-angstrom 0.
 wvdm-sc finite-pair --t 1 --coupling 1 --phonon 400 --onsite 1 --neighbor 0.125
 wvdm-sc slow-pair --lattice bond --t 1 --coupling 8 --phonon 0.03125 --onsite 1 --neighbor 0.125
 wvdm-sc two-electrons --distance-a 3.82
+wvdm-sc virtual-exchange --distance-a 3.82
+OPENBLAS_NUM_THREADS=1 wvdm-sc multiband
 OPENBLAS_NUM_THREADS=1 wvdm-sc exchange
 OPENBLAS_NUM_THREADS=1 wvdm-sc loop-check
 wvdm-sc physics-constrained examples/physical_inputs.json
@@ -52,13 +64,15 @@ python -m pytest -q
 
 | Command | What to inspect |
 | --- | --- |
-| `materials` | [Input coverage](docs/MATERIAL_INPUTS.md) for 21 systems. Nine have partial evidence, two have references only and ten lack records. All temperatures are null. |
+| `materials` | [Input coverage](docs/MATERIAL_INPUTS.md) for 21 systems. Eleven have partial evidence, two have references only and eight lack records. All temperatures are null. |
 | `pair-scale` | [Conditional pairing temperatures](docs/PAIR_SCALE.md) from independently computed phonon inputs, including an electromagnetic sensitivity test. |
 | `direct-pair` | [Two-charge tests](docs/DIRECT_PAIR.md) of static induction, neutral exchange and the absence of a charge transfer term. |
 | `collective-pair` | [Moving ions and internal response](docs/COLLECTIVE_PAIR.md) and an independent [square-lattice d-wave binding test](docs/STAR_PAIR.md). |
 | `finite-pair` | [Two-carrier energy test](docs/FINITE_PAIR.md) with explicit phonons and repulsion. The example uses synthetic ratios. |
 | `slow-pair` | [Slow phonons and repulsion](docs/SLOW_PAIR.md) using all phonon numbers in two trial states. The example uses synthetic ratios. |
 | `two-electrons` | [Two-electron sources, phase and magnetic exchange](docs/TWO_ELECTRONS.md). Separate scripts test [dynamic screening](docs/ENVIRONMENT.md) and [finite doping](docs/DOPED.md). |
+| `virtual-exchange` | [Spin ordering and compact-charge bounds](docs/VIRTUAL_EXCHANGE.md) with and without an assumed gap floor. |
+| `multiband` | [Screened sheet comparisons and necessary scales](docs/MULTIBAND.md). |
 | `exchange` | [Spin exchange and singlet spectra](docs/EXCHANGE.md) on four and eight sites. The [Y/Ba calculation](docs/YBCO_CAGE.md) and ten-site check have separate replay scripts. |
 | `screened-onset` | [Finite-band controls](docs/SCREENED_ONSET.md) with independent DOS, phonons and static W. |
 | `spectrum-scan` | [Multi-frequency pairing intervals](docs/BROAD_SCAN.md) from two checksum-pinned archives, with explicit exclusions and temperature queries. |
