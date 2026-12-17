@@ -160,3 +160,10 @@ and null material Tc. An energy-resolved Coulomb input is insufficient to
 establish an internal WvdM vertex or thermodynamic stiffness. Trial vectors
 and source files are never inferred from CIFs. The reviewed theory digest
 covers the solvers, input hashes, verification scripts and assumptions.
+
+The [phase and reference audit](../evaluation/PHASE_AUDIT.md) reads
+frozen comparison results and external references after solving. Its
+conflicts and structure lookups do not feed either solver or the geometry
+cache. Review of `evidence.REQUIRED` and `batch.assess` keeps all five
+requirements open and material Tc null. The post-solve comparison leaves
+the solver inputs and theory digest unchanged.

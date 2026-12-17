@@ -24,6 +24,12 @@ survive arbitrary repulsion under a flat frequency projection, with
 integer witnesses for 15 structures at 10 K and two at 20 K across
 both spectral representations.
 
+An independent [phase and reference audit](evaluation/PHASE_AUDIT.md)
+checks 250 MC3D entries. On 69 strictly positive experimental intervals,
+a single phonon pole per material and a shared positive, nonincreasing
+response alone imply R² ≤ 0.814057. This is a conditional upper bound.
+The finite-band solver includes additional physics outside this test.
+
 ## Run the controls
 
 Use Python 3.11 or later in a fresh virtual environment. From the checkout run
