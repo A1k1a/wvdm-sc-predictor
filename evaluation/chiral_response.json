@@ -1,0 +1,208 @@
+{
+  "theory_version": "a4a0a55661c9dbc43a282020db226c36d3044fafec34b88b4ea8ea0980dd4472",
+  "distance_a": 3.82,
+  "material_tc_k": null,
+  "wvdm_spin_exchange_ev": null,
+  "spin_assignment": null,
+  "assumption": "Guided one-photon sector with charge proportional to normalized energy",
+  "radius_a": 0.0019307963371761876,
+  "gap_ev": 1021997.9013835066,
+  "current_moment_in_bohr": 0.5,
+  "field_checks": [
+    {
+      "modes": 4,
+      "samples": 32,
+      "circular": true,
+      "normalization_error": 3.160054866873013e-16,
+      "continuity_error": 2.0520814115631265e-14,
+      "direction_flip_norm": 0.0,
+      "commutator_on_first_ground": 0.9999999999999996,
+      "residues": [
+        {
+          "direction": 1,
+          "polarization": 1,
+          "v_over_e2r2": [
+            -0.24999999999999992,
+            6.785893788426901e-34,
+            2.8630152329531503e-32
+          ],
+          "current_over_c": 0.9999999999999998
+        },
+        {
+          "direction": 1,
+          "polarization": -1,
+          "v_over_e2r2": [
+            -0.24999999999999992,
+            6.785893788426901e-34,
+            2.8630152329531503e-32
+          ],
+          "current_over_c": 0.9999999999999998
+        },
+        {
+          "direction": -1,
+          "polarization": 1,
+          "v_over_e2r2": [
+            0.24999999999999992,
+            -6.785893788426901e-34,
+            -2.8630152329531503e-32
+          ],
+          "current_over_c": -0.9999999999999998
+        },
+        {
+          "direction": -1,
+          "polarization": -1,
+          "v_over_e2r2": [
+            0.24999999999999992,
+            -6.785893788426901e-34,
+            -2.8630152329531503e-32
+          ],
+          "current_over_c": -0.9999999999999998
+        }
+      ]
+    },
+    {
+      "modes": 8,
+      "samples": 64,
+      "circular": true,
+      "normalization_error": 2.386900077510032e-16,
+      "continuity_error": 1.1752046347489718e-13,
+      "direction_flip_norm": 0.0,
+      "commutator_on_first_ground": 1.0,
+      "residues": [
+        {
+          "direction": 1,
+          "polarization": 1,
+          "v_over_e2r2": [
+            -0.24999999999999994,
+            8.608380229941776e-34,
+            8.04611777205646e-33,
+            5.996337742866587e-33,
+            -1.1239982943014647e-32,
+            1.4174957238147735e-32,
+            2.624455707419872e-33
+          ],
+          "current_over_c": 0.9999999999999999
+        },
+        {
+          "direction": 1,
+          "polarization": -1,
+          "v_over_e2r2": [
+            -0.24999999999999994,
+            8.608380229941776e-34,
+            8.04611777205646e-33,
+            5.996337742866587e-33,
+            -1.1239982943014647e-32,
+            1.4174957238147735e-32,
+            2.624455707419872e-33
+          ],
+          "current_over_c": 0.9999999999999999
+        },
+        {
+          "direction": -1,
+          "polarization": 1,
+          "v_over_e2r2": [
+            0.24999999999999994,
+            -8.608380229941776e-34,
+            -8.04611777205646e-33,
+            -5.996337742866587e-33,
+            1.1239982943014647e-32,
+            -1.4174957238147735e-32,
+            -2.624455707419872e-33
+          ],
+          "current_over_c": -0.9999999999999999
+        },
+        {
+          "direction": -1,
+          "polarization": -1,
+          "v_over_e2r2": [
+            0.24999999999999994,
+            -8.608380229941776e-34,
+            -8.04611777205646e-33,
+            -5.996337742866587e-33,
+            1.1239982943014647e-32,
+            -1.4174957238147735e-32,
+            -2.624455707419872e-33
+          ],
+          "current_over_c": -0.9999999999999999
+        }
+      ]
+    },
+    {
+      "modes": 4,
+      "samples": 32,
+      "circular": false,
+      "normalization_error": 3.0406689131298024e-16,
+      "continuity_error": 1.9557895013796405e-14,
+      "direction_flip_norm": 0.0,
+      "commutator_on_first_ground": 1.0,
+      "residues": [
+        {
+          "direction": 1,
+          "polarization": 1,
+          "v_over_e2r2": [
+            -0.24999999999999997,
+            -1.4700262153643199e-33,
+            2.819982735758248e-32
+          ],
+          "current_over_c": 1.0
+        },
+        {
+          "direction": 1,
+          "polarization": -1,
+          "v_over_e2r2": [
+            -0.24999999999999997,
+            -1.4700262153643199e-33,
+            2.819982735758248e-32
+          ],
+          "current_over_c": 1.0
+        },
+        {
+          "direction": -1,
+          "polarization": 1,
+          "v_over_e2r2": [
+            0.24999999999999997,
+            1.4700262153643199e-33,
+            -2.819982735758248e-32
+          ],
+          "current_over_c": -1.0
+        },
+        {
+          "direction": -1,
+          "polarization": -1,
+          "v_over_e2r2": [
+            0.24999999999999997,
+            1.4700262153643199e-33,
+            -2.819982735758248e-32
+          ],
+          "current_over_c": -1.0
+        }
+      ]
+    }
+  ],
+  "orientation_interactions": [
+    {
+      "tolerance": 1e-08,
+      "static_axial_ev": 5.671517807330288e-20,
+      "static_in_plane_ev": -1.1343035614660576e-19,
+      "retarded_axial_ev": 1.1772200862380993e-28,
+      "retarded_in_plane_ev": -8.158963388543877e-29,
+      "arbitrary_shape_abs_bound_ev": 1.9931264480524166e-28
+    },
+    {
+      "tolerance": 1e-12,
+      "static_axial_ev": 5.671517807330288e-20,
+      "static_in_plane_ev": -1.1343035614660576e-19,
+      "retarded_axial_ev": 1.1772200862380993e-28,
+      "retarded_in_plane_ev": -8.158963388543874e-29,
+      "arbitrary_shape_abs_bound_ev": 1.9931264480524166e-28
+    }
+  ],
+  "mobile_control": {
+    "input_t_ev": 0.482,
+    "input_u_ev": 4.995,
+    "input_v_ev": 1.109,
+    "conventional_gap_ev": 0.2259963116612254,
+    "splitting_change_bound_ev": 3.986252896104833e-28,
+    "worst_threshold_ev": 1.967903627865411e-14
+  }
+}

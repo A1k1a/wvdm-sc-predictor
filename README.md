@@ -7,6 +7,14 @@ The empirical predictor, material ranking and fitted fallback paths have been
 removed. See the [audit decisions](docs/PHYSICS_AUDIT.md) for the failure cases
 and the evidence needed to resume prediction.
 
+## What the internal field can supply
+
+The [guided-field calculation](docs/CHIRAL_RESPONSE.md) derives a directional electric spectrum from electric and magnetic modes under an explicit charge hypothesis. Every projection on two internal states has at most one spin axis. This rules out a nonzero isotropic exchange from these vertices at fixed centers. The [mobile comparison](evaluation/chiral_response.json) separates the splitting from added fermionic hopping.
+
+A [common screening test](docs/DENSITY_CONTROL.md) now yields ten conditional pairing crossings with no fitted pseudopotential. The [21-row comparison](evaluation/control_comparison.csv) leaves eleven cases without these inputs. The finite ring size shifts the matched boosted gas results by less than 0.0003 K. The weak phonon channels still miss FeSe and YBCO by orders of magnitude.
+
+For Nb₃Sn the [published spectrum and DOS test](docs/SOURCE_SPECTRUM.md) shifts the pairing crossing from 24.7 to 21.2 K when electronic energy dependence is restored at fixed phonons. The published inputs give materially different comparisons for MgB₂ as well.
+
 ## Exchange and multiband pairing
 
 [Two stationary doublets](docs/VIRTUAL_EXCHANGE.md) acquire a spin coupling through virtual electric transitions under additional quantum assumptions. Its sign depends on the interaction tensor. The static vacuum term favors triplets in this model.
@@ -64,13 +72,16 @@ python -m pytest -q
 
 | Command | What to inspect |
 | --- | --- |
-| `materials` | [Input coverage](docs/MATERIAL_INPUTS.md) for 21 systems. Eleven have partial evidence, two have references only and eight lack records. All temperatures are null. |
+| `materials` | [Input coverage](docs/MATERIAL_INPUTS.md) for 21 systems. Twelve have partial evidence, two have references only and seven lack records. All temperatures are null. |
 | `pair-scale` | [Conditional pairing temperatures](docs/PAIR_SCALE.md) from independently computed phonon inputs, including an electromagnetic sensitivity test. |
 | `direct-pair` | [Two-charge tests](docs/DIRECT_PAIR.md) of static induction, neutral exchange and the absence of a charge transfer term. |
 | `collective-pair` | [Moving ions and internal response](docs/COLLECTIVE_PAIR.md) and an independent [square-lattice d-wave binding test](docs/STAR_PAIR.md). |
 | `finite-pair` | [Two-carrier energy test](docs/FINITE_PAIR.md) with explicit phonons and repulsion. The example uses synthetic ratios. |
 | `slow-pair` | [Slow phonons and repulsion](docs/SLOW_PAIR.md) using all phonon numbers in two trial states. The example uses synthetic ratios. |
 | `two-electrons` | [Two-electron sources, phase and magnetic exchange](docs/TWO_ELECTRONS.md). Separate scripts test [dynamic screening](docs/ENVIRONMENT.md) and [finite doping](docs/DOPED.md). |
+| `chiral-response` | [Field reconstruction and the spin rank test](docs/CHIRAL_RESPONSE.md). |
+| `density-control` | [Ten common gas controls with low-temperature checks](docs/DENSITY_CONTROL.md). |
+| `source-spectrum` | [Independent RPA and vector spectrum checks](docs/SOURCE_SPECTRUM.md) requiring the reviewed PDF. |
 | `virtual-exchange` | [Spin ordering and compact-charge bounds](docs/VIRTUAL_EXCHANGE.md) with and without an assumed gap floor. |
 | `multiband` | [Screened sheet comparisons and necessary scales](docs/MULTIBAND.md). |
 | `exchange` | [Spin exchange and singlet spectra](docs/EXCHANGE.md) on four and eight sites. The [Y/Ba calculation](docs/YBCO_CAGE.md) and ten-site check have separate replay scripts. |

@@ -179,3 +179,12 @@ sources invalidate the theory snapshot. Cached geometry is reusable.
 Post-solve pressures and labels stay outside the inference path.
 WE18–20 use synthetic transition spectra to check identifiability.
 They provide no measured input or evidence for any of the five requirements.
+
+The [guided field](CHIRAL_RESPONSE.md) assumes a charge map and fails
+the isotropic spin test. The [gas controls](DENSITY_CONTROL.md) assume
+statistics and an electronic band. The [spectrum test](SOURCE_SPECTRUM.md)
+uses independently calculated phonons. Reviewing `evidence.REQUIRED`
+and `batch.assess` leaves all five requirements open. A source record,
+a sign bracket and a change of orbital geometry cannot certify them.
+Recheck the digest, then replay geometry and material controls. Only
+the separate evaluation step may use historical labels.

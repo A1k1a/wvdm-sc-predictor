@@ -40,6 +40,11 @@ def main(argv=None):
     spin.add_argument("--distance-a", type=float, required=True)
     virtual = sub.add_parser("virtual-exchange", help="Check electric transitions and a midpoint bridge")
     virtual.add_argument("--distance-a", type=float, required=True)
+    chiral = sub.add_parser("chiral-response", help="Probe electromagnetic modes and directional coupling")
+    chiral.add_argument("--distance-a", type=float, required=True)
+    source = sub.add_parser("source-spectrum", help="Check the reviewed RPA and spectral inputs")
+    source.add_argument("pdf", type=Path, help="Pellegrini et al., arXiv:2304.14682, pinned PDF")
+    sub.add_parser("density-control", help="Compare nominal valence gases with identical phonons")
     sub.add_parser("multiband", help="Compare screened finite-band pairing across the system registry")
     sub.add_parser("loop-check", help="Compare conventional and hypothetical loop-filtered phonon kernels")
     for command, description in (("finite-pair", "Test a three-state phonon variational bound"),
@@ -84,6 +89,15 @@ def main(argv=None):
             result = scan(args.bulk, args.sheet, args.width_k, args.max_n, args.temperature_k)
         elif args.command == "loop-check":
             from .loop_kernel import report
+            result = report()
+        elif args.command == "chiral-response":
+            from .chiral import report
+            result = report(args.distance_a)
+        elif args.command == "source-spectrum":
+            from .source_spectrum import report
+            result = report(args.pdf)
+        elif args.command == "density-control":
+            from .density import report
             result = report()
         elif args.command == "multiband":
             from .sheet_inputs import report

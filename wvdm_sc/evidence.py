@@ -17,7 +17,15 @@ SHEET_FIELDS = {
     "screened_width": {"bandwidth_ev", "mu_static", "pressure_gpa"},
 }
 
+CONTROL_FIELDS = {
+    "valence_cell": {"valence_per_formula", "volume_a3_per_formula"},
+    "bkbo_dfpt": {"lambda_ep", "log_phonon_k"},
+    "bkbo_gwpt": {"lambda_ep", "log_phonon_k"},
+    "published_rpa": {"lambda_ep", "log_phonon_mev", "mu_static"},
+}
+
 FIELDS = {
+    **CONTROL_FIELDS,
     "total_coupling": {"lambda_ep"},
     **SHEET_FIELDS,
     "oscillations": {"frequency_t", "mass_me", "mass_error_me", "published_ef_mev"},
@@ -62,7 +70,7 @@ def _derive(kind, values):
             raise ValueError("Duplicate orbit")
         return rows
     _numbers(values, FIELDS[kind])
-    if kind in REFERENCE_ONLY or kind in SHEET_FIELDS or kind == "total_coupling":
+    if kind in CONTROL_FIELDS or kind in REFERENCE_ONLY or kind in SHEET_FIELDS or kind == "total_coupling":
         return None
     if kind == "phonons":
         return {"log_phonon_ev": values["log_phonon_mev"] / 1000}

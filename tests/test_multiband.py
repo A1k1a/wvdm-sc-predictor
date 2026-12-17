@@ -93,7 +93,8 @@ def test_invalid_sheets_and_unmatched_input():
     systems = inventory()["systems"]
     records = next(r["evidence"] for r in systems.values() if
                    any(s["kind"] == "screened_width" for s in r["evidence"]))
-    records[-1]["values"]["pressure_gpa"] = 155
+    width, = [s for s in records if s["kind"] == "screened_width"]
+    width["values"]["pressure_gpa"] = 155
     with pytest.raises(ValueError):
         list(cases(records))
 

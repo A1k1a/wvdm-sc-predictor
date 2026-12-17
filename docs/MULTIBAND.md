@@ -1,5 +1,7 @@
 # Screened pairing and necessary phonon scales in the 21 systems
 
+This comparison retains the original input subset. The newer [gas controls](DENSITY_CONTROL.md) include separate bismuthate calculations.
+
 Three systems now have conditional finite-band comparisons with
 independently supplied static repulsion. Nine have an unscreened
 isotropic pole calculation. Eleven have total electron–phonon coupling

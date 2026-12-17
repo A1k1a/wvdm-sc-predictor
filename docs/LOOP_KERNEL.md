@@ -1,5 +1,7 @@
 # Does a rest-frequency internal mode change phonon pairing?
 
+This comparison retains the original input subset. The newer [gas controls](DENSITY_CONTROL.md) include separate bismuthate calculations.
+
 **The two calculations agree to 0.01 K on all nine eligible systems.**
 Twelve systems lack matched phonon inputs. The comparison supplies no
 independent bulk transition, negative-control accuracy or discovery ranking.

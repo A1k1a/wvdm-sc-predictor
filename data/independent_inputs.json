@@ -389,6 +389,204 @@
       },
       "limitations": "Total coupling only. No frequency, transport coupling or empirical pseudopotential imported.",
       "uncertainty": "Fixed printed value for a necessary-scale test. No uncertainty assigned."
+    },
+    {
+      "system": "Nb3Sn (A15 linear-chain SC)",
+      "kind": "published_rpa",
+      "source": "https://arxiv.org/pdf/2304.14682",
+      "locator": "Pellegrini, Kukkonen and Sanna, Table I, RPA, lambda and omega_log columns",
+      "conditions": "Cubic A15 Nb3Sn.",
+      "values": {
+        "lambda_ep": 1.86,
+        "log_phonon_mev": 14.5,
+        "mu_static": 0.589
+      },
+      "limitations": "Fermi surface average. No energy dependent interaction or band widths in this record.",
+      "uncertainty": "Printed inputs. Physical uncertainty and any change of structure are unquantified."
+    },
+    {
+      "system": "MgB2 (Honeycomb boride)",
+      "kind": "published_rpa",
+      "source": "https://arxiv.org/pdf/2304.14682",
+      "locator": "Pellegrini, Kukkonen and Sanna, Table I, RPA, lambda and omega_log columns",
+      "conditions": "Isotropic average for MgB2.",
+      "values": {
+        "lambda_ep": 0.67,
+        "log_phonon_mev": 61.3,
+        "mu_static": 0.265
+      },
+      "limitations": "Fermi surface average. No energy dependent interaction or band widths in this record.",
+      "uncertainty": "Printed inputs. Physical uncertainty and any change of structure are unquantified."
+    },
+    {
+      "system": "H3S (200 GPa covalent hydride)",
+      "kind": "published_rpa",
+      "source": "https://arxiv.org/pdf/2304.14682",
+      "locator": "Pellegrini, Kukkonen and Sanna, Table I, RPA, lambda and omega_log columns",
+      "conditions": "Cubic SH3, nominal 200 GPa context in text.",
+      "values": {
+        "lambda_ep": 1.9,
+        "log_phonon_mev": 91.6,
+        "mu_static": 0.22
+      },
+      "limitations": "Fermi surface average. No energy dependent interaction or band widths in this record.",
+      "uncertainty": "Printed inputs. Physical uncertainty and any change of structure are unquantified."
+    },
+    {
+      "system": "Ba0.6K0.4BiO3 (Cu-free polar SC)",
+      "kind": "bkbo_dfpt",
+      "source": "https://arxiv.org/pdf/1902.06212",
+      "locator": "Li et al., Table I, DFPT",
+      "conditions": "Cubic Ba0.6K0.4BiO3, DFPT",
+      "values": {
+        "lambda_ep": 0.47,
+        "log_phonon_k": 488.2
+      },
+      "limitations": "Keep the perturbation theories separate. No mu-star or temperature estimate imported.",
+      "uncertainty": "Printed inputs. Physical uncertainty and any change of structure are unquantified."
+    },
+    {
+      "system": "Ba0.6K0.4BiO3 (Cu-free polar SC)",
+      "kind": "bkbo_gwpt",
+      "source": "https://arxiv.org/pdf/1902.06212",
+      "locator": "Li et al., Table I, GWPT",
+      "conditions": "Cubic Ba0.6K0.4BiO3, GWPT",
+      "values": {
+        "lambda_ep": 1.14,
+        "log_phonon_k": 491.3
+      },
+      "limitations": "Keep the perturbation theories separate. No mu-star or temperature estimate imported.",
+      "uncertainty": "Printed inputs. Physical uncertainty and any change of structure are unquantified."
+    },
+    {
+      "system": "CsV3Sb5 (Target-3 SOC Kagome)",
+      "kind": "valence_cell",
+      "source": "https://www.nature.com/articles/s41535-023-00609-z",
+      "locator": "Nonlinear phonon dynamics, a=5.45, c=9.35 A, one formula",
+      "conditions": "P6/mmm parent volume only. Distorted kagome phase not matched.",
+      "values": {
+        "valence_per_formula": 41,
+        "volume_a3_per_formula": 240.51116784773313
+      },
+      "limitations": "WG01 nominal chemical valence. Geometric density only. No identification of itinerant carriers.",
+      "uncertainty": "Printed inputs. Physical uncertainty and any change of structure are unquantified."
+    },
+    {
+      "system": "LaO0.5F0.5BiS2 (Target-1 Polar)",
+      "kind": "valence_cell",
+      "source": "https://arxiv.org/pdf/1210.1743",
+      "locator": "Table I, 226.59 cubic A per two formulas",
+      "conditions": "Tetragonal nominal half F content, averaged composition.",
+      "values": {
+        "valence_per_formula": 26.5,
+        "volume_a3_per_formula": 113.295
+      },
+      "limitations": "WG01 nominal chemical valence. Geometric density only. No identification of itinerant carriers.",
+      "uncertainty": "Printed inputs. Physical uncertainty and any change of structure are unquantified."
+    },
+    {
+      "system": "CaC6 (Target-2 Coaxial Ring)",
+      "kind": "valence_cell",
+      "source": "https://arxiv.org/pdf/0911.3337",
+      "locator": "p. 2, a=4.333, c=13.572 A, three formulas",
+      "conditions": "Hexagonal setting of the rhombohedral structure.",
+      "values": {
+        "valence_per_formula": 26,
+        "volume_a3_per_formula": 73.55811746240215
+      },
+      "limitations": "WG01 nominal chemical valence. Geometric density only. No identification of itinerant carriers.",
+      "uncertainty": "Printed inputs. Physical uncertainty and any change of structure are unquantified."
+    },
+    {
+      "system": "FeSe (Layered chalcogenide)",
+      "kind": "valence_cell",
+      "source": "https://arxiv.org/pdf/0807.4312",
+      "locator": "Table I, a=3.765, c=5.518 A, two formulas",
+      "conditions": "Tetragonal FeSe volume.",
+      "values": {
+        "valence_per_formula": 14,
+        "volume_a3_per_formula": 39.109445775000005
+      },
+      "limitations": "WG01 nominal chemical valence. Geometric density only. No identification of itinerant carriers.",
+      "uncertainty": "Printed inputs. Physical uncertainty and any change of structure are unquantified."
+    },
+    {
+      "system": "MgB2 (Honeycomb boride)",
+      "kind": "valence_cell",
+      "source": "https://arxiv.org/pdf/cond-mat/0102499",
+      "locator": "Cell parameters a=3.083 A and c/a=1.142, one formula",
+      "conditions": "Hexagonal MgB2.",
+      "values": {
+        "valence_per_formula": 8,
+        "volume_a3_per_formula": 28.98126311582511
+      },
+      "limitations": "WG01 nominal chemical valence. Geometric density only. No identification of itinerant carriers.",
+      "uncertainty": "Printed inputs. Physical uncertainty and any change of structure are unquantified."
+    },
+    {
+      "system": "YBCO (YBa2Cu3O7 ruler)",
+      "kind": "valence_cell",
+      "source": "https://ntrs.nasa.gov/api/citations/19910010150/downloads/19910010150.pdf",
+      "locator": "Orthorhombic YBCO, rounded 3.82 by 3.89 by 11.68 A, one formula",
+      "conditions": "Nominal O7, includes filled Cu d electrons.",
+      "values": {
+        "valence_per_formula": 82,
+        "volume_a3_per_formula": 173.562464
+      },
+      "limitations": "WG01 nominal chemical valence. Geometric density only. No identification of itinerant carriers.",
+      "uncertainty": "Printed inputs. Physical uncertainty and any change of structure are unquantified."
+    },
+    {
+      "system": "LaH10 (170 GPa clathrate)",
+      "kind": "valence_cell",
+      "source": "https://arxiv.org/pdf/2012.04787",
+      "locator": "p. 5, calculated volume of pure LaH10, cubic A per formula",
+      "conditions": "170 GPa. Excludes the Y alloy.",
+      "values": {
+        "valence_per_formula": 13,
+        "volume_a3_per_formula": 31.2
+      },
+      "limitations": "WG01 nominal chemical valence. Geometric density only. No identification of itinerant carriers.",
+      "uncertainty": "Printed inputs. Physical uncertainty and any change of structure are unquantified."
+    },
+    {
+      "system": "Nb3Sn (A15 linear-chain SC)",
+      "kind": "valence_cell",
+      "source": "https://arxiv.org/pdf/2304.14682",
+      "locator": "Appendix A, a=5.22 A, two formulas",
+      "conditions": "Cubic A15 phase, no tetragonal correction.",
+      "values": {
+        "valence_per_formula": 19,
+        "volume_a3_per_formula": 71.11832399999999
+      },
+      "limitations": "WG01 nominal chemical valence. Geometric density only. No identification of itinerant carriers.",
+      "uncertainty": "Printed inputs. Physical uncertainty and any change of structure are unquantified."
+    },
+    {
+      "system": "Ba0.6K0.4BiO3 (Cu-free polar SC)",
+      "kind": "valence_cell",
+      "source": "https://arxiv.org/pdf/1902.06212",
+      "locator": "Methods, relaxed a=4.268 A, one formula",
+      "conditions": "Cubic virtual composition at x=0.4.",
+      "values": {
+        "valence_per_formula": 24.6,
+        "volume_a3_per_formula": 77.74513683199999
+      },
+      "limitations": "WG01 nominal chemical valence. Geometric density only. No identification of itinerant carriers.",
+      "uncertainty": "Printed inputs. Physical uncertainty and any change of structure are unquantified."
+    },
+    {
+      "system": "H3S (200 GPa covalent hydride)",
+      "kind": "valence_cell",
+      "source": "https://doi.org/10.1002/andp.202500553",
+      "locator": "Cubic a=2.986 A, two formulas",
+      "conditions": "Im-3m hydride, 200 GPa.",
+      "values": {
+        "valence_per_formula": 9,
+        "volume_a3_per_formula": 13.311880628000003
+      },
+      "limitations": "WG01 nominal chemical valence. Geometric density only. No identification of itinerant carriers.",
+      "uncertainty": "Printed inputs. Physical uncertainty and any change of structure are unquantified."
     }
   ]
 }
