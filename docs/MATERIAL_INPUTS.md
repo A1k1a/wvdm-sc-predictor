@@ -6,13 +6,14 @@ units, uncertainty notes and derived quantities. The [registry](../data/independ
 uses the 21 historical system names for alignment only. It contains no target
 temperatures. See the [audit](PHYSICS_AUDIT.md) for unresolved requirements.
 
-Twelve systems have partial inputs, two have reference material only, and
-seven have no records yet. No system has enough independently established
+Twelve systems have partial inputs, three have reference material only, and
+six have no records yet. No system has enough independently established
 inputs for a material transition prediction. A missing temperature is null.
 Coverage describes this collection, independent of whether more data exist elsewhere.
 
 | System | Source and permitted use |
 | --- | --- |
+| Ba₀.₆K₀.₄Fe₂As₂ | [Boeri et al., Fig. 3](https://arxiv.org/pdf/1004.1943#page=4) gives a rigid-band estimate for the [conditional rms test](EXPANDED_SCREENING.md) only. No doped phonon energy is assigned. |
 | Ba₀.₆K₀.₄BiO₃ | [Li et al., Table I](https://arxiv.org/pdf/1902.06212#page=10) supplies separate DFPT and GWPT phonon pairs. |
 | Cell and static inputs | [WG01–06](DENSITY_CONTROL.md) use ten nominal formula volumes. [WN01–04](SOURCE_SPECTRUM.md) keep independent RPA records for three systems. |
 | Cu and Au | [Giri et al., Table 1](https://doi.org/10.1016/j.mtphys.2019.100175) gives the total coupling. [Figure 3 controls](NOBLE_CONTROLS.md) independently extract their frequency moments and use two FCC cells. See [necessary scales](MULTIBAND.md). |

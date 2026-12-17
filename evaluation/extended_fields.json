@@ -1,0 +1,201 @@
+{
+  "theory_version": "fb3e9221e75ca13a055d2ffccd97f2a32aabea59c386603ee467afe1145a1fba",
+  "period_a": 3.82,
+  "kappa_over_carrier": 0.006351597474817585,
+  "simultaneous_dilation": 1978.4582798550334,
+  "remaining_energy_fraction": 0.0005054440673236094,
+  "field_checks": [
+    {
+      "samples": 8,
+      "transverse": false,
+      "max_field_residual": 5.440238510330195e-17,
+      "energy_contrast": 0.9999949571384746,
+      "mean_energy": 1.0,
+      "mean_flux_over_cu": [
+        1.5466927634481116e-20,
+        -1.2197274440461925e-19,
+        0.9999949571384757
+      ],
+      "max_abs_charge_mean": 1.1102230246251565e-16,
+      "peak_abs_charge": 1.4142117794511806,
+      "peak_abs_pivot": 1.4142117794511806
+    },
+    {
+      "samples": 32,
+      "transverse": false,
+      "max_field_residual": 2.8183041485779876e-16,
+      "energy_contrast": 0.9999949571384743,
+      "mean_energy": 1.0,
+      "mean_flux_over_cu": [
+        1.0957637497564652e-20,
+        -7.453889935837843e-20,
+        0.9999949571384843
+      ],
+      "max_abs_charge_mean": 1.0755285551056204e-16,
+      "peak_abs_charge": 1.4142117794511806,
+      "peak_abs_pivot": 1.4142117794511806
+    },
+    {
+      "samples": 8,
+      "transverse": true,
+      "max_field_residual": 2.2887833992611187e-16,
+      "energy_contrast": 0.9999899143023795,
+      "mean_energy": 1.0,
+      "mean_flux_over_cu": [
+        6.569633042632293e-21,
+        -5.421010862427522e-20,
+        0.9999949571384756
+      ],
+      "max_abs_charge_mean": 5.421041881700493e-20,
+      "peak_abs_charge": 4.336808689942018e-19,
+      "peak_abs_pivot": 0.0
+    },
+    {
+      "samples": 32,
+      "transverse": true,
+      "max_field_residual": 4.47545209131181e-16,
+      "energy_contrast": 0.9999899143023794,
+      "mean_energy": 1.0,
+      "mean_flux_over_cu": [
+        -1.3356713021419566e-20,
+        -1.0206747014414319e-19,
+        0.999994957138471
+      ],
+      "max_abs_charge_mean": 7.792703114739563e-20,
+      "peak_abs_charge": 8.673617379884035e-19,
+      "peak_abs_pivot": 0.0
+    }
+  ],
+  "static_exchange_times_volume_ev_a3": -0.0013491635260776842,
+  "label_triplet_minus_singlet_times_volume_ev_a3": 0.0026983270521553685,
+  "angular_checks": [
+    {
+      "directions": 4,
+      "direct_shift": [
+        0,
+        -3,
+        -4,
+        -3
+      ],
+      "crossed_shift": [
+        -1.3552527156068805e-20,
+        8.068802235741142e-05,
+        8.06872085377925e-05,
+        8.068802235741141e-05
+      ],
+      "max_error": 2.6897446955851914e-15,
+      "analytic_ordering_certified": true,
+      "symmetric_minimum": 2,
+      "antisymmetric_minimum": 2
+    },
+    {
+      "directions": 8,
+      "direct_shift": [
+        0,
+        -7,
+        -12,
+        -15,
+        -16,
+        -15,
+        -12,
+        -7
+      ],
+      "crossed_shift": [
+        0.0,
+        0.0001613760447148227,
+        0.0001613744170920009,
+        0.00016137441710841694,
+        0.00016137441710841678,
+        0.000161374417108417,
+        0.00016137441709200096,
+        0.0001613760447148226
+      ],
+      "max_error": 1.853389336088586e-14,
+      "analytic_ordering_certified": true,
+      "symmetric_minimum": 4,
+      "antisymmetric_minimum": 4
+    },
+    {
+      "directions": 12,
+      "direct_shift": [
+        0,
+        -11,
+        -20,
+        -27,
+        -32,
+        -35,
+        -36,
+        -35,
+        -32,
+        -27,
+        -20,
+        -11
+      ],
+      "crossed_shift": [
+        -2.710505431213761e-20,
+        0.00024206406707223408,
+        0.00024206162563800135,
+        0.0002420616256626255,
+        0.00024206162566262526,
+        0.0002420616256626253,
+        0.0002420616256626252,
+        0.0002420616256626252,
+        0.00024206162566262513,
+        0.00024206162566262537,
+        0.0002420616256380015,
+        0.00024206406707223408
+      ],
+      "max_error": 8.151747010744114e-14,
+      "analytic_ordering_certified": true,
+      "symmetric_minimum": 6,
+      "antisymmetric_minimum": 6
+    },
+    {
+      "directions": 16,
+      "direct_shift": [
+        0,
+        -15,
+        -28,
+        -39,
+        -48,
+        -55,
+        -60,
+        -63,
+        -64,
+        -63,
+        -60,
+        -55,
+        -48,
+        -39,
+        -28,
+        -15
+      ],
+      "crossed_shift": [
+        0.0,
+        0.00032275208942964543,
+        0.00032274883418400186,
+        0.00032274883421683405,
+        0.0003227488342168337,
+        0.00032274883421683367,
+        0.00032274883421683367,
+        0.00032274883421683356,
+        0.0003227488342168336,
+        0.00032274883421683345,
+        0.00032274883421683383,
+        0.00032274883421683356,
+        0.00032274883421683323,
+        0.0003227488342168339,
+        0.00032274883418400175,
+        0.0003227520894296454
+      ],
+      "max_error": 2.7458355817003727e-13,
+      "analytic_ordering_certified": true,
+      "symmetric_minimum": 8,
+      "antisymmetric_minimum": 8
+    }
+  ],
+  "hypothesis": "Normalized energy and flux assigned -e, extra fermionic statistics",
+  "charge_from_field_c": null,
+  "physical_spin_exchange_ev": null,
+  "material_tc_k": null
+}

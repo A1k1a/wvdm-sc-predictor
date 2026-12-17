@@ -18,6 +18,7 @@ SHEET_FIELDS = {
 }
 
 CONTROL_FIELDS = {
+    "rigid_band_estimate": {"lambda_upper_estimate", "holes_per_fe"},
     "valence_cell": {"valence_per_formula", "volume_a3_per_formula"},
     "bkbo_dfpt": {"lambda_ep", "log_phonon_k"},
     "bkbo_gwpt": {"lambda_ep", "log_phonon_k"},
@@ -38,7 +39,7 @@ FIELDS = {
     "nickelate_reference": {"plasma_ab_squared_ev2", "plasma_c_squared_ev2"},
     "nearby_sample": {"chain_mode_mev"},
 }
-REFERENCE_ONLY = {"optical_fit", "nearby_sample", "nickelate_reference", "off_pressure_phonons"}
+REFERENCE_ONLY = {"rigid_band_estimate", "optical_fit", "nearby_sample", "nickelate_reference", "off_pressure_phonons"}
 
 
 def _numbers(values, expected):

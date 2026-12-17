@@ -1,0 +1,28 @@
+{
+  "theory_version": "fb3e9221e75ca13a055d2ffccd97f2a32aabea59c386603ee467afe1145a1fba",
+  "period_a": 3.82,
+  "assumption": "Prescribed opposite axial wave numbers, no confining boundary",
+  "planar_speed_over_c": 0.006351469358110934,
+  "carrier_increment_ev": 10.307457845312909,
+  "product": [
+    0.9999798292150658,
+    -2.0170581503511056e-05
+  ],
+  "closure_error": 4.034197672815173e-05,
+  "max_axial_vertex_lower_bound": 6.723594977589207e-06,
+  "fixed_max_axial_vertex": 1.0085392466896742e-05,
+  "last_edge_if_two_cancel": 2.0170988364075866e-05,
+  "field_checks": [
+    {
+      "samples": 8,
+      "error": 1.7237137678721355e-17
+    },
+    {
+      "samples": 32,
+      "error": 2.250761230801931e-17
+    }
+  ],
+  "charge_from_field_c": null,
+  "physical_spin_exchange_ev": null,
+  "material_tc_k": null
+}

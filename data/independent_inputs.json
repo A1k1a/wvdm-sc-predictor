@@ -613,6 +613,19 @@
       },
       "limitations": "WG13 nominal valence, including filled d states. No identification with mobile density.",
       "uncertainty": "Rounded lattice constant. Electronic structure error unquantified."
+    },
+    {
+      "system": "Ba0.6K0.4Fe2As2 (122 pnictide)",
+      "kind": "rigid_band_estimate",
+      "source": "https://arxiv.org/pdf/1004.1943#page=4",
+      "locator": "Boeri et al., Fig. 3 and subsequent discussion of the paramagnetic states",
+      "conditions": "BaFe2As2 rigid bands with 0.2 holes per Fe, the nominal K substitution in Ba0.6K0.4Fe2As2. Use only as a conditional ceiling.",
+      "values": {
+        "lambda_upper_estimate": 0.35,
+        "holes_per_fe": 0.2
+      },
+      "limitations": "Same-spin electron-phonon estimate. Table I moments refer to the parent. No pole supplied for the doped system.",
+      "uncertainty": "Approximate theoretical envelope. The quoted rigid-band uncertainty is about 20 percent in the indicated range."
     }
   ]
 }

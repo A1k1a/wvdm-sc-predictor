@@ -40,6 +40,10 @@ def main(argv=None):
     spin.add_argument("--distance-a", type=float, required=True)
     virtual = sub.add_parser("virtual-exchange", help="Check electric transitions and a midpoint bridge")
     virtual.add_argument("--distance-a", type=float, required=True)
+    extended = sub.add_parser("extended-fields", help="Test slow field envelopes and pair scattering")
+    extended.add_argument("--period-a", type=float, required=True)
+    envelope = sub.add_parser("expanded-screening", help="Compare extended orbital screening")
+    envelope.add_argument("--elemental-pdf", type=Path, help="Optional pinned Giri et al. source")
     orientation = sub.add_parser("orientation-exchange", help="Test a covariant spinor orientation")
     orientation.add_argument("--distance-a", type=float, required=True)
     chiral = sub.add_parser("chiral-response", help="Probe electromagnetic modes and directional coupling")
@@ -94,6 +98,12 @@ def main(argv=None):
         elif args.command == "loop-check":
             from .loop_kernel import report
             result = report()
+        elif args.command == "extended-fields":
+            from .extended_fields import report
+            result = report(args.period_a)
+        elif args.command == "expanded-screening":
+            from .expanded_screening import report
+            result = report(args.elemental_pdf)
         elif args.command == "orientation-exchange":
             from .orientation import report
             result = report(args.distance_a)

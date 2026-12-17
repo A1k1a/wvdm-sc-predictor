@@ -7,6 +7,22 @@ The empirical predictor, material ranking and fitted fallback paths have been
 removed. See the [audit decisions](docs/PHYSICS_AUDIT.md) for the failure cases
 and the evidence needed to resume prediction.
 
+## What can extend across a crystal?
+
+An [explicit field reconstruction](docs/EXTENDED_FIELDS.md) produces strong lattice-scale energy modulation while the extra Gauss charge averages to zero. For a smooth linear scalar field, regular intraband transitions below the speed of light carry no such charge, even at reciprocal lattice transfers. A [two-direction test](evaluation/AXIAL_AUDIT.md) gives slow planar motion with an imposed axial scale. Canceling the mean axial flow still leaves local circulation in some coherent superpositions.
+
+An extra charge assignment and fermionic antisymmetrization give a conditional exchange integral. The lowest angular harmonic moves from 2 to 4, 6 and 8 as the number of directions doubles from four to eight and then increases to twelve and sixteen. The four-direction result cannot establish d-wave selection.
+
+The [profile comparison](docs/EXPANDED_SCREENING.md) retains [all 21 historical systems](evaluation/expanded_comparison.csv). Twelve have conditional crossings and nine lack inputs. The [upper bounds](evaluation/expansion_bounds.csv) exclude a crossing at 93 K for YBCO and 8.5 K for FeSe even without repulsion, under the specified single-band phonon assumptions. Changing only the shape of the static charge cannot repair these cases.
+
+| Reference used for H₃S | Boosted point MAE (K) | Extended profile MAE (K) | No repulsion MAE (K) |
+| --- | ---: | ---: | ---: |
+| Historical 203 K | 17.66 | 15.07 | 17.33 |
+| 200 GPa comparison at 172 K | 15.07 | 16.00 | 19.91 |
+| 200 GPa comparison at 184 K | 16.07 | 15.00 | 18.91 |
+
+Each row averages the same twelve primary cases, including Cu and Au. Only the H₃S comparison changes. The apparent improvement depends on the reference pressure. The ten positive historical cases alone give 21.19, 18.08 and 20.77 K respectively. These are post-solve diagnostics of conventional inputs and trial profiles. The WvdM material prediction count remains zero.
+
 ## What changes when the ring plane can rotate?
 
 A [coherent orientation calculation](docs/ORIENTATION_EXCHANGE.md) gives a nonzero electric spin-flip amplitude if a quantum spinor is supplied. A complete first quartet fixes the antisymmetric to scalar spectral ratio at −1/2. The circulating field then supplies only a third of the assumed angular momentum. The vacuum term favors a triplet and is much too small to explain the observed temperature scales.
@@ -65,6 +81,7 @@ Use Python 3.11 or later in a fresh virtual environment. From the checkout run
 ```sh
 python -m pip install -e '.[dev]'
 wvdm-sc materials
+wvdm-sc extended-fields --period-a 3.82
 wvdm-sc pair-scale
 wvdm-sc direct-pair --distance-a 3.82 --temperature-k 295
 wvdm-sc collective-pair --a-angstrom 3.82 --b-angstrom 3.89 --height-angstrom 0.26864
@@ -82,7 +99,9 @@ python -m pytest -q
 
 | Command | What to inspect |
 | --- | --- |
-| `materials` | [Input coverage](docs/MATERIAL_INPUTS.md) for 21 systems. Twelve have partial evidence, two have references only and seven lack records. All temperatures are null. |
+| `materials` | [Input coverage](docs/MATERIAL_INPUTS.md) for 21 systems. Twelve have partial evidence, three have references only and six lack records. All temperatures are null. |
+| `extended-fields` | [Real fields, conditional vertices and angular checks](docs/EXTENDED_FIELDS.md). |
+| `expanded-screening` | [Static profiles and a zero-repulsion comparison](docs/EXPANDED_SCREENING.md). The elemental PDF adds Cu and Au. |
 | `pair-scale` | [Conditional pairing temperatures](docs/PAIR_SCALE.md) from independently computed phonon inputs, including an electromagnetic sensitivity test. |
 | `direct-pair` | [Two-charge tests](docs/DIRECT_PAIR.md) of static induction, neutral exchange and the absence of a charge transfer term. |
 | `collective-pair` | [Moving ions and internal response](docs/COLLECTIVE_PAIR.md) and an independent [square-lattice d-wave binding test](docs/STAR_PAIR.md). |

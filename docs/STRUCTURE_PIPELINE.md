@@ -196,3 +196,11 @@ Reviewing `batch.assess` and `evidence.REQUIRED` again leaves all five
 requirements unmet. Keep the fixed-temperature operator diagnostic and
 all labels outside batch inference. The snapshot changes for both new
 calculations. Replay the structure checks under the new digest.
+
+The [extended field](EXTENDED_FIELDS.md) permits energy modulation without
+deriving a static electric charge. The [profile comparison](EXPANDED_SCREENING.md)
+changes the static repulsion under extra assumptions. The rigid-band
+estimate is reference-only. The review of `evidence.REQUIRED` and
+`batch.assess` leaves all five requirements unmet. Reuse geometry only
+and replay the assessment under the new snapshot. Keep the spectral
+bounds at measured temperatures in evaluation, outside inference.
