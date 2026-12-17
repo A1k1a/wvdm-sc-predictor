@@ -1,6 +1,6 @@
 # A common screening calculation across ten systems
 
-**The same static rule yields ten conditional crossings.** The [comparison](../evaluation/control_comparison.csv) preserves all 21 rows. The other eleven lack the required inputs. No normal-metal control has full inputs. No conclusion about specificity, false positives or a 21-system score follows.
+**The same static rule yields ten conditional crossings.** The [comparison](../evaluation/control_comparison.csv) preserves all 21 rows. The other eleven lack these particular inputs. Two [elemental controls](NOBLE_CONTROLS.md) use separate digitized curves. No conclusion about specificity, false positives or a 21-system score follows.
 
 ## Inputs and separation
 
@@ -55,3 +55,27 @@ python -m evaluation.compare_controls > evaluation/control_comparison.csv
 ```
 
 Run the [source-spectrum step](SOURCE_SPECTRUM.md) at the same revision before joining the two archives. Only the evaluation step reads historical labels. Every material Tc remains unset.
+
+## How large a change would be needed at a reference temperature?
+
+WG10–11 are a separate [post-solve evaluation](../evaluation/operator_deficit.csv).
+At a positive reference temperature let K be the dimensionless symmetric
+matrix after the static high tail has been eliminated. For every Hermitian
+change Δ on that same space, a unit vector changes its Rayleigh quotient
+by at most ‖Δ‖₂. Maximizing before and after the change bounds the
+shift of the leading eigenvalue by the same norm. Thus an instability
+requires at least max(0,1−λmax(K)) and equality at the reference requires
+at least |1−λmax(K)|. This holds for the finite matrix. It does not price
+a change of degrees of freedom or determine any microscopic coupling.
+
+For FeSe at 8.5 K the point value is 0.2663 and for YBCO at 93 K it
+is 0.1901. The corresponding necessary changes are at least 0.7337
+and 0.8099 on these grids. In the same comparison MgB₂ is slightly
+above one at 39 K. The ring form factor changes none of the leading
+eigenvalues by as much as 0.000001 at fixed boosted dispersion.
+The fine-grid changes and the coarser span changes are recorded separately.
+No correction is inferred or inserted from this diagnostic.
+
+Run `OPENBLAS_NUM_THREADS=1 python -m evaluation.check_deficit > evaluation/operator_deficit.csv`.
+The [two noble-metal curves](NOBLE_CONTROLS.md) use an additional source
+and have no positive historical reference in this list.

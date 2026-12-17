@@ -7,11 +7,21 @@ The empirical predictor, material ranking and fitted fallback paths have been
 removed. See the [audit decisions](docs/PHYSICS_AUDIT.md) for the failure cases
 and the evidence needed to resume prediction.
 
+## What changes when the ring plane can rotate?
+
+A [coherent orientation calculation](docs/ORIENTATION_EXCHANGE.md) gives a nonzero electric spin-flip amplitude if a quantum spinor is supplied. A complete first quartet fixes the antisymmetric to scalar spectral ratio at −1/2. The circulating field then supplies only a third of the assumed angular momentum. The vacuum term favors a triplet and is much too small to explain the observed temperature scales.
+
+The [combined comparison](evaluation/all_controls.csv) now covers twelve of 21 systems. Two [elemental controls](docs/NOBLE_CONTROLS.md) give small positive crossings. No threshold turns them into zero. The [post-solve diagnostic](evaluation/operator_deficit.csv) quantifies how far the computed operators are from instability at the reference temperatures.
+
+At the YBCO reference of 93 K the largest dimensionless eigenvalue in the nominal point model is 0.190. A crossing requires one. On the same finite grid, replacing a boosted point charge by a uniform ring changes the operator by only 0.00000854 in spectral norm. A [separate uniform-frequency bound](evaluation/check_deficit.py) on this size effect alone gives less than 0.000055, even with infinitely many frequencies. This comparison cannot establish the true infinite-grid crossing.
+
+Regenerate the combined table with `python -m evaluation.all_controls > evaluation/all_controls.csv`. The two source PDFs are needed only to regenerate the upstream spectra.
+
 ## What the internal field can supply
 
 The [guided-field calculation](docs/CHIRAL_RESPONSE.md) derives a directional electric spectrum from electric and magnetic modes under an explicit charge hypothesis. Every projection on two internal states has at most one spin axis. This rules out a nonzero isotropic exchange from these vertices at fixed centers. The [mobile comparison](evaluation/chiral_response.json) separates the splitting from added fermionic hopping.
 
-A [common screening test](docs/DENSITY_CONTROL.md) now yields ten conditional pairing crossings with no fitted pseudopotential. The [21-row comparison](evaluation/control_comparison.csv) leaves eleven cases without these inputs. The finite ring size shifts the matched boosted gas results by less than 0.0003 K. The weak phonon channels still miss FeSe and YBCO by orders of magnitude.
+A [common screening test](docs/DENSITY_CONTROL.md) now yields ten conditional pairing crossings with no fitted pseudopotential. The [ten-system calculation](evaluation/control_comparison.csv) excludes the separately digitized elemental curves. The finite ring size shifts the matched boosted gas results by less than 0.0003 K. The weak phonon channels still miss FeSe and YBCO by orders of magnitude.
 
 For Nb₃Sn the [published spectrum and DOS test](docs/SOURCE_SPECTRUM.md) shifts the pairing crossing from 24.7 to 21.2 K when electronic energy dependence is restored at fixed phonons. The published inputs give materially different comparisons for MgB₂ as well.
 
@@ -79,6 +89,8 @@ python -m pytest -q
 | `finite-pair` | [Two-carrier energy test](docs/FINITE_PAIR.md) with explicit phonons and repulsion. The example uses synthetic ratios. |
 | `slow-pair` | [Slow phonons and repulsion](docs/SLOW_PAIR.md) using all phonon numbers in two trial states. The example uses synthetic ratios. |
 | `two-electrons` | [Two-electron sources, phase and magnetic exchange](docs/TWO_ELECTRONS.md). Separate scripts test [dynamic screening](docs/ENVIRONMENT.md) and [finite doping](docs/DOPED.md). |
+| `orientation-exchange` | [Quantum orientation, spectral rank and vacuum spin flips](docs/ORIENTATION_EXCHANGE.md). |
+| `noble-control` | [Cu and Au cumulative spectra](docs/NOBLE_CONTROLS.md) requiring the reviewed PDF. |
 | `chiral-response` | [Field reconstruction and the spin rank test](docs/CHIRAL_RESPONSE.md). |
 | `density-control` | [Ten common gas controls with low-temperature checks](docs/DENSITY_CONTROL.md). |
 | `source-spectrum` | [Independent RPA and vector spectrum checks](docs/SOURCE_SPECTRUM.md) requiring the reviewed PDF. |

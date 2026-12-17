@@ -40,8 +40,12 @@ def main(argv=None):
     spin.add_argument("--distance-a", type=float, required=True)
     virtual = sub.add_parser("virtual-exchange", help="Check electric transitions and a midpoint bridge")
     virtual.add_argument("--distance-a", type=float, required=True)
+    orientation = sub.add_parser("orientation-exchange", help="Test a covariant spinor orientation")
+    orientation.add_argument("--distance-a", type=float, required=True)
     chiral = sub.add_parser("chiral-response", help="Probe electromagnetic modes and directional coupling")
     chiral.add_argument("--distance-a", type=float, required=True)
+    noble = sub.add_parser("noble-control", help="Replay two elemental cumulative spectra")
+    noble.add_argument("pdf", type=Path, help="Giri et al., Materials Today Physics 12, 100175")
     source = sub.add_parser("source-spectrum", help="Check the reviewed RPA and spectral inputs")
     source.add_argument("pdf", type=Path, help="Pellegrini et al., arXiv:2304.14682, pinned PDF")
     sub.add_parser("density-control", help="Compare nominal valence gases with identical phonons")
@@ -90,9 +94,15 @@ def main(argv=None):
         elif args.command == "loop-check":
             from .loop_kernel import report
             result = report()
+        elif args.command == "orientation-exchange":
+            from .orientation import report
+            result = report(args.distance_a)
         elif args.command == "chiral-response":
             from .chiral import report
             result = report(args.distance_a)
+        elif args.command == "noble-control":
+            from .noble import report
+            result = report(args.pdf)
         elif args.command == "source-spectrum":
             from .source_spectrum import report
             result = report(args.pdf)

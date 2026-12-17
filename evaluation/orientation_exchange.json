@@ -1,0 +1,109 @@
+{
+  "theory_version": "c137de8f68ed8fb76f7fdc9ac6b83bb328d9421be458859ef10ea9becc9de05d",
+  "material_tc_k": null,
+  "wvdm_spin_exchange_ev": null,
+  "assumption": "Additional covariant spinor orientation and a complete first quartet",
+  "projected_flow_over_required_spin": 0.3333333333333333,
+  "projected_moment_in_bohr": -0.16666666666666666,
+  "trace_moment": "-39/8",
+  "checks": [
+    {
+      "polar_nodes": 4,
+      "azimuthal_nodes": 8,
+      "maximum_identity_error": 3.774758283725532e-15,
+      "spin_tensor_over_a2": [
+        [
+          -0.3333333333333339,
+          -3.409231778869953e-17,
+          -9.492592714152597e-19
+        ],
+        [
+          -4.358733189426994e-17,
+          -0.3333333333333339,
+          3.497916871849093e-17
+        ],
+        [
+          -8.6366355346967e-18,
+          5.3898519008810275e-18,
+          -0.3333333333333326
+        ]
+      ],
+      "static_pair_eigenvalues_in_a4k2_over_d": [
+        -1.8888888888888924,
+        -1.2222222222222265,
+        -1.222222222222225,
+        -1.0000000000000004
+      ],
+      "flip_in_a4k2_over_d": -0.444444444444446
+    },
+    {
+      "polar_nodes": 8,
+      "azimuthal_nodes": 16,
+      "maximum_identity_error": 5.10702591327572e-15,
+      "spin_tensor_over_a2": [
+        [
+          -0.3333333333333328,
+          1.3982188651082834e-18,
+          -6.7000545473795855e-18
+        ],
+        [
+          1.919542503566008e-18,
+          -0.33333333333333276,
+          -4.717216959256775e-17
+        ],
+        [
+          -1.2301099607601812e-17,
+          -2.5080832368238415e-17,
+          -0.3333333333333347
+        ]
+      ],
+      "static_pair_eigenvalues_in_a4k2_over_d": [
+        -1.8888888888888857,
+        -1.2222222222222214,
+        -1.222222222222217,
+        -1.0000000000000004
+      ],
+      "flip_in_a4k2_over_d": -0.444444444444443
+    }
+  ],
+  "interactions": [
+    {
+      "distance_a": 3.82,
+      "static": {
+        "transverse_ev": -1.2603372905178417e-20,
+        "longitudinal_ev": 6.3016864525892086e-21,
+        "isotropic_pauli_ev": -6.301686452589208e-21,
+        "flip_ev": -2.5206745810356834e-20,
+        "t0_minus_s_ev": -5.041349162071367e-20,
+        "parallel_minus_s_ev": -1.2603372905178417e-20
+      },
+      "retarded": {
+        "transverse_ev": -9.06551487615986e-30,
+        "longitudinal_ev": 1.3080223180423326e-29,
+        "isotropic_pauli_ev": -1.6836021906321316e-30,
+        "flip_ev": -1.813102975231972e-29,
+        "t0_minus_s_ev": -3.626205950463944e-29,
+        "parallel_minus_s_ev": 8.029416608526931e-30
+      }
+    },
+    {
+      "distance_a": 7.64,
+      "static": {
+        "transverse_ev": -1.9692770164341277e-22,
+        "longitudinal_ev": 9.846385082170638e-23,
+        "isotropic_pauli_ev": -9.846385082170637e-23,
+        "flip_ev": -3.9385540328682554e-22,
+        "t0_minus_s_ev": -7.877108065736511e-22,
+        "parallel_minus_s_ev": -1.9692770164341277e-22
+      },
+      "retarded": {
+        "transverse_ev": -1.7706138702095135e-32,
+        "longitudinal_ev": 2.554741907349443e-32,
+        "isotropic_pauli_ev": -3.288286110231947e-33,
+        "flip_ev": -3.541227740419027e-32,
+        "t0_minus_s_ev": -7.082455480838054e-32,
+        "parallel_minus_s_ev": 1.568256074279859e-32
+      }
+    }
+  ]
+}

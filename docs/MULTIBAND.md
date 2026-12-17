@@ -169,7 +169,7 @@ frequency, with exact SI h and kB. It does not assume a frequency.
 | YBa₂Cu₃O₇ | 0.246 | 0.342925 | >1121.57 meV at 93 K |
 
 Only total calculated λ from [Giri et al., Table 1](https://doi.org/10.1016/j.mtphys.2019.100175)
-enters for Cu and Au. Missing phonon frequencies are left open.
+enters here for Cu and Au. A [separate calculation](NOBLE_CONTROLS.md) adds the Fig. 3 moments.
 The last two rows assume their averaged coupling applies isotropically.
 If all relevant energies lie inside the plotted ranges of
 [FeSe Fig. 4](https://arxiv.org/pdf/0807.4312#page=3) (400 cm⁻¹)

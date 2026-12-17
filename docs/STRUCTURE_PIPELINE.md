@@ -188,3 +188,11 @@ and `batch.assess` leaves all five requirements open. A source record,
 a sign bracket and a change of orbital geometry cannot certify them.
 Recheck the digest, then replay geometry and material controls. Only
 the separate evaluation step may use historical labels.
+
+The [spinor extension](ORIENTATION_EXCHANGE.md) requires extra orientation
+degrees of freedom and fails the flow-only angular momentum check.
+The [Cu and Au tests](NOBLE_CONTROLS.md) use independent cumulative curves.
+Reviewing `batch.assess` and `evidence.REQUIRED` again leaves all five
+requirements unmet. Keep the fixed-temperature operator diagnostic and
+all labels outside batch inference. The snapshot changes for both new
+calculations. Replay the structure checks under the new digest.

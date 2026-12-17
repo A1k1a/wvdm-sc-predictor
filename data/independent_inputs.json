@@ -587,6 +587,32 @@
       },
       "limitations": "WG01 nominal chemical valence. Geometric density only. No identification of itinerant carriers.",
       "uncertainty": "Printed inputs. Physical uncertainty and any change of structure are unquantified."
+    },
+    {
+      "system": "Cu (FCC normal metal)",
+      "kind": "valence_cell",
+      "source": "https://publikationen.uni-tuebingen.de/xmlui/bitstream/handle/10900/56266/Dissertation_Buerker_2014.pdf#page=40",
+      "locator": "Table 3.1, unit cell constant a=3.615 A, four atoms per conventional cell",
+      "conditions": "Elemental FCC lattice, conventional volume divided by four.",
+      "values": {
+        "valence_per_formula": 11,
+        "volume_a3_per_formula": 11.810408343750002
+      },
+      "limitations": "WG13 nominal valence, including filled d states. No identification with mobile density.",
+      "uncertainty": "Rounded lattice constant. Electronic structure error unquantified."
+    },
+    {
+      "system": "Au (FCC noble metal)",
+      "kind": "valence_cell",
+      "source": "https://publikationen.uni-tuebingen.de/xmlui/bitstream/handle/10900/56266/Dissertation_Buerker_2014.pdf#page=40",
+      "locator": "Table 3.1, unit cell constant a=4.078 A, four atoms per conventional cell",
+      "conditions": "Elemental FCC lattice, conventional volume divided by four.",
+      "values": {
+        "valence_per_formula": 11,
+        "volume_a3_per_formula": 16.954370638000004
+      },
+      "limitations": "WG13 nominal valence, including filled d states. No identification with mobile density.",
+      "uncertainty": "Rounded lattice constant. Electronic structure error unquantified."
     }
   ]
 }

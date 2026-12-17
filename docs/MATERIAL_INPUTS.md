@@ -15,7 +15,7 @@ Coverage describes this collection, independent of whether more data exist elsew
 | --- | --- |
 | Ba₀.₆K₀.₄BiO₃ | [Li et al., Table I](https://arxiv.org/pdf/1902.06212#page=10) supplies separate DFPT and GWPT phonon pairs. |
 | Cell and static inputs | [WG01–06](DENSITY_CONTROL.md) use ten nominal formula volumes. [WN01–04](SOURCE_SPECTRUM.md) keep independent RPA records for three systems. |
-| Cu and Au | [Giri et al., Table 1](https://doi.org/10.1016/j.mtphys.2019.100175) gives total coupling only. See [necessary scales](MULTIBAND.md). |
+| Cu and Au | [Giri et al., Table 1](https://doi.org/10.1016/j.mtphys.2019.100175) gives the total coupling. [Figure 3 controls](NOBLE_CONTROLS.md) independently extract their frequency moments and use two FCC cells. See [necessary scales](MULTIBAND.md). |
 | Screened and sheet inputs | [WB04–05](MULTIBAND.md) adds normal inputs for CaC₆, MgB₂ and H₃S. Keep the cross-source scenarios separate. |
 | Additional phonon records | See [matched kernel inputs](LOOP_KERNEL.md) for the seven additions, source conditions and limitations. |
 | FeSe | [Terashima et al., Table I](https://arxiv.org/abs/1405.7749). Four high-field orbits for B parallel to c. Keep the masses and frequencies paired. |
