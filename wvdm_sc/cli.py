@@ -30,6 +30,12 @@ def main(argv=None):
     scan.add_argument("--width-k", type=float, default=0.1)
     scan.add_argument("--max-n", type=int, default=256)
     scan.add_argument("--temperature-k", type=float, nargs="+", default=())
+    onset = sub.add_parser("screened-onset", help="Compare finite-band phonon and screened pairing")
+    onset.add_argument("folder", type=Path, help="Reviewed IsoME and Mantel inputs")
+    onset.add_argument("--bulk", required=True, type=Path, help="JARVIS 3D ZIP")
+    onset.add_argument("--modes", type=int, default=256)
+    onset.add_argument("--subdivisions", type=int, default=2)
+    onset.add_argument("--breadth", action="store_true", help="Check quadrature and all 20 Nb columns")
     spin = sub.add_parser("two-electrons", help="Separate magnetic flips from isotropic exchange")
     spin.add_argument("--distance-a", type=float, required=True)
     sub.add_parser("loop-check", help="Compare conventional and hypothetical loop-filtered phonon kernels")
@@ -67,7 +73,10 @@ def main(argv=None):
                          lambda row: print(json.dumps(row, allow_nan=False, sort_keys=True), flush=True))
             print(json.dumps(counts), file=sys.stderr)
             return 1 if counts.get("unresolved") else 0
-        if args.command == "spectrum-scan":
+        if args.command == "screened-onset":
+            from .onset_inputs import run
+            result = run(args.folder, args.bulk, args.modes, args.subdivisions, breadth=args.breadth)
+        elif args.command == "spectrum-scan":
             from .jarvis import scan
             result = scan(args.bulk, args.sheet, args.width_k, args.max_n, args.temperature_k)
         elif args.command == "loop-check":

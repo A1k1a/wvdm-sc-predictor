@@ -152,3 +152,11 @@ response, binding, transport or stiffness. After joint review, both
 and null material temperature. The spectrum CLI checks the same theory
 digest as the structure pipeline. The separate post-solve reference
 table never enters either prediction path.
+
+The [finite-band](SCREENED_ONSET.md) and [static-window](STATIC_WINDOW.md)
+calculations address two different projections of pairing. Joint review
+of `evidence.REQUIRED` and `batch.assess` retains all five requirements
+and null material Tc. An energy-resolved Coulomb input is insufficient to
+establish an internal WvdM vertex or thermodynamic stiffness. Trial vectors
+and source files are never inferred from CIFs. The reviewed theory digest
+covers the solvers, input hashes, verification scripts and assumptions.

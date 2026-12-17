@@ -17,6 +17,13 @@ eight pairs contradict a shared positive, nonincreasing frequency filter
 as the sole correction. See the [per-record results](evaluation/spectrum_scan.csv)
 and [separate comparison](evaluation/shared_response.json).
 
+The [screened calculation](docs/SCREENED_ONSET.md) includes an independent
+energy-dependent Coulomb matrix in two elemental controls. A separate
+[static-window test](docs/STATIC_WINDOW.md) asks which instabilities
+survive arbitrary repulsion under a flat frequency projection, with
+integer witnesses for 15 structures at 10 K and two at 20 K across
+both spectral representations.
+
 ## Run the controls
 
 Use Python 3.11 or later in a fresh virtual environment. From the checkout run
@@ -47,6 +54,7 @@ python -m pytest -q
 | `slow-pair` | [Slow phonons and repulsion](docs/SLOW_PAIR.md) using all phonon numbers in two trial states. The example uses synthetic ratios. |
 | `two-electrons` | [Two-electron sources, phase and magnetic exchange](docs/TWO_ELECTRONS.md). Separate scripts test [dynamic screening](docs/ENVIRONMENT.md) and [finite doping](docs/DOPED.md). |
 | `exchange` | [Spin exchange and singlet spectra](docs/EXCHANGE.md) on four and eight sites. The [Y/Ba calculation](docs/YBCO_CAGE.md) and ten-site check have separate replay scripts. |
+| `screened-onset` | [Finite-band controls](docs/SCREENED_ONSET.md) with independent DOS, phonons and static W. |
 | `spectrum-scan` | [Multi-frequency pairing intervals](docs/BROAD_SCAN.md) from two checksum-pinned archives, with explicit exclusions and temperature queries. |
 | `loop-check` | [Matched pairing kernels](docs/LOOP_KERNEL.md) at four frequency cutoffs for nine systems. See the [80-bin YBCO check](docs/YBCO_SPECTRUM.md) for the separate s and d projections. |
 | `physics-constrained` | Explicit quantities with units and provenance. The synthetic example includes a uniform XY simulation. Inspect every crossing report before interpreting the curves. |

@@ -1,0 +1,294 @@
+{
+  "theory_version": "4f438aa0d9bcdf55de6793cc0fc144c73ff8b8e228602be25c6edfe9fde47da4",
+  "material_tc_k": null,
+  "cases": [
+    {
+      "element": "Nb",
+      "phonons": "Nb_IsoME",
+      "modes": [
+        {
+          "lower_k": 8.457429867432879,
+          "upper_k": 8.462896855065349,
+          "modes": 128,
+          "max_normal_residual": 9.455058957996698e-11
+        },
+        {
+          "lower_k": 8.450163361249114,
+          "upper_k": 8.460163361249114,
+          "modes": 256,
+          "max_normal_residual": 1.8546053581758315e-11
+        },
+        {
+          "lower_k": 8.445163361249113,
+          "upper_k": 8.455163361249113,
+          "modes": 512,
+          "max_normal_residual": 1.8563373060942467e-11
+        },
+        {
+          "lower_k": 8.440163361249114,
+          "upper_k": 8.450163361249114,
+          "modes": 1024,
+          "max_normal_residual": 1.856659270771388e-11
+        },
+        {
+          "lower_k": 8.445163361249115,
+          "upper_k": 8.455163361249115,
+          "modes": 2048,
+          "max_normal_residual": 1.8567369863831118e-11
+        }
+      ],
+      "cells": [
+        {
+          "subdivisions": 2,
+          "lower_k": 8.445163361249113,
+          "upper_k": 8.455163361249113,
+          "modes": 256,
+          "max_normal_residual": 1.854627562636324e-11
+        },
+        {
+          "subdivisions": 4,
+          "lower_k": 8.410163361249115,
+          "upper_k": 8.420163361249115,
+          "modes": 256,
+          "max_normal_residual": 1.8372969812219253e-11
+        },
+        {
+          "subdivisions": 8,
+          "lower_k": 8.395163361249114,
+          "upper_k": 8.405163361249114,
+          "modes": 256,
+          "max_normal_residual": 1.832956009195641e-11
+        }
+      ],
+      "symmetry": [
+        {
+          "triangle": "lower",
+          "lower_k": 8.450163361249114,
+          "upper_k": 8.460163361249114,
+          "modes": 256,
+          "max_normal_residual": 1.8546608693270628e-11
+        },
+        {
+          "triangle": "upper",
+          "lower_k": 8.440163361249114,
+          "upper_k": 8.450163361249114,
+          "modes": 256,
+          "max_normal_residual": 1.8546608693270628e-11
+        }
+      ],
+      "joint": {
+        "subdivisions": 8,
+        "phonons_only": {
+          "lower_k": 17.256614893873785,
+          "upper_k": 17.261614893873784,
+          "modes": 1024,
+          "max_normal_residual": 1.8802404078144264e-11
+        },
+        "screened": {
+          "lower_k": 8.390163361249114,
+          "upper_k": 8.400163361249113,
+          "modes": 1024,
+          "max_normal_residual": 1.8349766151004587e-11
+        },
+        "screened_loop": {
+          "lower_k": 8.390163361249114,
+          "upper_k": 8.400163361249113,
+          "modes": 1024,
+          "max_normal_residual": 1.834987717330705e-11
+        }
+      }
+    },
+    {
+      "element": "Nb",
+      "phonons": "JVASP-934",
+      "modes": [
+        {
+          "lower_k": 7.534899406114262,
+          "upper_k": 7.541090777853057,
+          "modes": 128,
+          "max_normal_residual": 4.934697095393403e-11
+        },
+        {
+          "lower_k": 7.51799509198366,
+          "upper_k": 7.52799509198366,
+          "modes": 256,
+          "max_normal_residual": 2.4633739492685436e-11
+        },
+        {
+          "lower_k": 7.51299509198366,
+          "upper_k": 7.52299509198366,
+          "modes": 512,
+          "max_normal_residual": 2.4672042187035004e-11
+        },
+        {
+          "lower_k": 7.51799509198366,
+          "upper_k": 7.52799509198366,
+          "modes": 1024,
+          "max_normal_residual": 2.4678703525182755e-11
+        },
+        {
+          "lower_k": 7.51299509198366,
+          "upper_k": 7.52299509198366,
+          "modes": 2048,
+          "max_normal_residual": 2.4679924770509842e-11
+        }
+      ],
+      "cells": [
+        {
+          "subdivisions": 2,
+          "lower_k": 7.52299509198366,
+          "upper_k": 7.5329950919836595,
+          "modes": 256,
+          "max_normal_residual": 2.4633295403475586e-11
+        },
+        {
+          "subdivisions": 4,
+          "lower_k": 7.477995091983661,
+          "upper_k": 7.48799509198366,
+          "modes": 256,
+          "max_normal_residual": 2.4406920928754516e-11
+        },
+        {
+          "subdivisions": 8,
+          "lower_k": 7.462995091983661,
+          "upper_k": 7.472995091983661,
+          "modes": 256,
+          "max_normal_residual": 2.4348634219961696e-11
+        }
+      ],
+      "symmetry": [
+        {
+          "triangle": "lower",
+          "lower_k": 7.51799509198366,
+          "upper_k": 7.52799509198366,
+          "modes": 256,
+          "max_normal_residual": 2.4633295403475586e-11
+        },
+        {
+          "triangle": "upper",
+          "lower_k": 7.51799509198366,
+          "upper_k": 7.52799509198366,
+          "modes": 256,
+          "max_normal_residual": 2.4633295403475586e-11
+        }
+      ],
+      "joint": {
+        "subdivisions": 8,
+        "phonons_only": {
+          "lower_k": 18.4474360120437,
+          "upper_k": 18.452436012043698,
+          "modes": 1024,
+          "max_normal_residual": 2.44573250540725e-11
+        },
+        "screened": {
+          "lower_k": 7.457995091983661,
+          "upper_k": 7.467995091983661,
+          "modes": 1024,
+          "max_normal_residual": 2.4393487230156552e-11
+        },
+        "screened_loop": {
+          "lower_k": 7.457995091983661,
+          "upper_k": 7.467995091983661,
+          "modes": 1024,
+          "max_normal_residual": 2.4393487230156552e-11
+        }
+      }
+    },
+    {
+      "element": "Al",
+      "phonons": "JVASP-816",
+      "modes": [
+        {
+          "lower_k": 1.247746335368321,
+          "upper_k": 1.2540480845368478,
+          "modes": 128,
+          "max_normal_residual": 3.8466119178792724e-11
+        },
+        {
+          "lower_k": 1.0858972099525843,
+          "upper_k": 1.0908972099525842,
+          "modes": 256,
+          "max_normal_residual": 1.4245049584360459e-11
+        },
+        {
+          "lower_k": 1.0283972099525842,
+          "upper_k": 1.033397209952584,
+          "modes": 512,
+          "max_normal_residual": 1.5296652833285407e-11
+        },
+        {
+          "lower_k": 1.0108972099525841,
+          "upper_k": 1.015897209952584,
+          "modes": 1024,
+          "max_normal_residual": 1.5411893983241498e-11
+        },
+        {
+          "lower_k": 1.003397209952584,
+          "upper_k": 1.0083972099525842,
+          "modes": 2048,
+          "max_normal_residual": 1.538458249683572e-11
+        }
+      ],
+      "cells": [
+        {
+          "subdivisions": 2,
+          "lower_k": 1.0883972099525843,
+          "upper_k": 1.0933972099525842,
+          "modes": 256,
+          "max_normal_residual": 1.3566925360919413e-11
+        },
+        {
+          "subdivisions": 4,
+          "lower_k": 1.0858972099525843,
+          "upper_k": 1.0908972099525842,
+          "modes": 256,
+          "max_normal_residual": 1.3569367851573588e-11
+        },
+        {
+          "subdivisions": 8,
+          "lower_k": 1.0883972099525843,
+          "upper_k": 1.0933972099525842,
+          "modes": 256,
+          "max_normal_residual": 1.3554268818438686e-11
+        }
+      ],
+      "symmetry": [
+        {
+          "triangle": "lower",
+          "lower_k": 1.0858972099525843,
+          "upper_k": 1.0908972099525842,
+          "modes": 256,
+          "max_normal_residual": 1.3553824729228836e-11
+        },
+        {
+          "triangle": "upper",
+          "lower_k": 1.0858972099525843,
+          "upper_k": 1.0908972099525842,
+          "modes": 256,
+          "max_normal_residual": 1.3553824729228836e-11
+        }
+      ],
+      "joint": {
+        "subdivisions": 8,
+        "phonons_only": {
+          "lower_k": 6.61944012529027,
+          "upper_k": 6.6294401252902695,
+          "modes": 1024,
+          "max_normal_residual": 1.532596272113551e-11
+        },
+        "screened": {
+          "lower_k": 1.0108972099525841,
+          "upper_k": 1.015897209952584,
+          "modes": 1024,
+          "max_normal_residual": 1.5403234243649422e-11
+        },
+        "screened_loop": {
+          "lower_k": 1.0108972099525841,
+          "upper_k": 1.015897209952584,
+          "modes": 1024,
+          "max_normal_residual": 1.5403012199044497e-11
+        }
+      }
+    }
+  ]
+}
